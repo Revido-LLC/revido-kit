@@ -5,6 +5,15 @@ import ThemedDrawer from "./kit-theme-scope.recipe";
 
 export const { meta, examples } = defineExamples({
   component: "KitThemeScope",
+  samples: {
+    KitThemeScope: `import { createKitThemeSnapshot, createTheme } from "@revido/kit/tokens";
+
+const theme = createKitThemeSnapshot(createTheme({ name: "forest", colors: { brand: "#136F53" } }), "light");
+
+<KitThemeScope theme={theme}>
+  <Button>Save</Button>
+</KitThemeScope>`,
+  },
   category: "layout",
   status: "beta",
   description: "Apply one Kit theme to a region and the overlays it opens.",

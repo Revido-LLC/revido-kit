@@ -8,6 +8,7 @@ import { Popover, PopoverTrigger } from "../popover/popover";
 import { examples, meta } from "./sidebar.examples";
 import {
   Sidebar,
+  SidebarAccount,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -490,7 +491,7 @@ describe("Sidebar examples", () => {
 
     fireEvent.click(expand);
     expect(sidebar()).toHaveAttribute("data-state", "expanded");
-    expect(screen.getByText("Acme")).toBeVisible();
+    expect(screen.getByText("Willow")).toBeVisible();
   });
 
   it("shows an expand control when the icon rail example starts collapsed", () => {
@@ -543,9 +544,9 @@ describe("SidebarItem counts and icon", () => {
     </SidebarProvider>
   );
 
-  it("shows a total as quiet text and as a solid chip on the current row; a needs-attention count stays solid everywhere", () => {
+  it("shows a total as quiet text, on the current row too; a needs-attention count is solid everywhere", () => {
     render(<Counts />);
-    expect(chip(/Orders/)).toHaveAttribute("data-tone", "attention");
+    expect(chip(/Orders/)).toHaveAttribute("data-tone", "quiet");
     expect(chip(/Drafts/)).toHaveAttribute("data-tone", "quiet");
     expect(chip(/Issues/)).toHaveAttribute("data-tone", "attention");
     // A total says something the label does not, so it is read with it.
@@ -667,5 +668,65 @@ describe("SidebarItem as a trigger", () => {
     fireEvent.click(item);
     expect(onPress).toHaveBeenCalledOnce();
     expect(document.querySelector("[data-mobile]")).not.toBeInTheDocument();
+  });
+
+  it("names the account by both lines that it shows", () => {
+    const menu = <Menu aria-label="Account"><MenuItem id="out">Sign out</MenuItem></Menu>;
+    const { rerender } = render(<KitProvider><SidebarProvider><SidebarAccount name="Ada Lovelace" description="North Studio" menu={menu} /></SidebarProvider></KitProvider>);
+    expect(screen.getByRole("button", { name: "Ada Lovelace North Studio" })).toBeInTheDocument();
+    rerender(<KitProvider><SidebarProvider><SidebarAccount name="Ada Lovelace" description="North Studio" aria-label="Account of Ada Lovelace, North Studio" menu={menu} /></SidebarProvider></KitProvider>);
+    expect(screen.getByRole("button", { name: "Account of Ada Lovelace, North Studio" })).toBeInTheDocument();
+  });
+});
+
+it("takes the heading level of a group from the page", () => {
+  const { rerender } = render(<SidebarProvider><SidebarGroup label="Workspace">x</SidebarGroup></SidebarProvider>);
+  expect(screen.getByRole("heading", { name: "Workspace", level: 2 })).toBeVisible();
+  rerender(<SidebarProvider><SidebarGroup label="Workspace" headingLevel={3}>x</SidebarGroup></SidebarProvider>);
+  expect(screen.getByRole("heading", { name: "Workspace", level: 3 })).toBeVisible();
+  expect(screen.getByRole("region", { name: "Workspace" })).toBeVisible();
+});
+
+it("leaves the capitals of a group label to the theme", () => {
+  render(<SidebarProvider><Sidebar><SidebarContent><SidebarGroup label="Your work">{null}</SidebarGroup></SidebarContent></Sidebar></SidebarProvider>);
+  const label = screen.getByRole("heading", { name: "Your work" });
+  expect(label).toHaveClass("label-case");
+  expect(label).not.toHaveClass("uppercase");
+});
+
+describe("the names beside the rail", () => {
+  const nav = (collapsed: boolean) => <SidebarProvider collapsed={collapsed}><Sidebar aria-label="Main"><SidebarContent>
+    <SidebarItem href="/home" icon={<svg />}>Home</SidebarItem>
+    <SidebarItem asChild icon={<svg />}><AppLink href="/inbox">Inbox</AppLink></SidebarItem>
+    <SidebarItem icon={<svg />} tooltip="3 drafts"><b>Drafts</b></SidebarItem>
+    <SidebarItem icon={<svg />} isDisabled disabledReason="Ask an owner">Billing</SidebarItem>
+    <SidebarSection icon={<svg />} label="Admin"><SidebarItem href="/users">Users</SidebarItem></SidebarSection>
+  </SidebarContent></Sidebar></SidebarProvider>;
+
+  it("show one at a time on keyboard focus, and Escape hides them", () => {
+    render(nav(true));
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    for (const [role, name, text] of [["link", "Home", "Home"], ["link", "Inbox", "Inbox"], ["button", "Drafts", "3 drafts"], ["button", "Admin", "Admin"]] as const) {
+      const row = screen.getByRole(role, { name });
+      act(() => row.focus());
+      expect(screen.getByRole("tooltip")).toHaveTextContent(text);
+      expect(row).toHaveAccessibleDescription(text);
+    }
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    act(() => screen.getByRole("button", { name: "Billing" }).focus());
+    expect(screen.getAllByRole("tooltip")).toHaveLength(1);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Ask an owner");
+  });
+
+  it("stay away at full width, and the rows stay the same elements when it changes", () => {
+    const { rerender } = render(nav(false));
+    const home = screen.getByRole("link", { name: "Home" });
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => home.focus());
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    rerender(nav(true));
+    expect(screen.getByRole("link", { name: "Home" })).toBe(home);
+    expect(home).toHaveFocus();
   });
 });

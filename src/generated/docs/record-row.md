@@ -11,7 +11,7 @@ Two-line record opener for lists of mixed records. Use a plain ListRow for selec
 
 ## When to use
 
-- Show mixed record summaries in a Rev reply or read-only record section.
+- Show mixed record summaries in an assistant reply or read-only record section.
 - Show records of your own types, such as invoices or patients: name them in `recordTypes` of RecordProvider.
 
 ## When not to use
@@ -33,11 +33,25 @@ Two-line record opener for lists of mixed records. Use a plain ListRow for selec
 | `density` | `"compact" \| "default"` | `"compact"` | Row spacing for the record row; use compact in dense lists and default or comfortable where space allows. |
 | `onOpen` | `((summary: RecordSummary) => void)` |  | Called with the record when the row is pressed. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecordRow } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecordRow summary={{ type: "project", id: "p1", title: "Website redesign", identifier: "WEB-1", leading: { kind: "status", category: "in-progress" }, status: { label: "In progress", category: "in-progress" }, fields: [] }} />
+  );
+}
+```
+
 ## Examples
 
 ### Compact rows and card
 
-Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows compact rows and card with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -47,12 +61,12 @@ Usage fragment · Supply the application values shown below.
 
 ### Preview body
 
-Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows preview body with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<div className="w-(--popover-width-md)"><RecordPreview summary={summary} /></div>
+<div className="w-(--popover-width-md) max-w-full"><RecordPreview summary={summary} /></div>
 ```
 
 ### Default density rows
@@ -67,7 +81,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Long meeting title and metric
 
-Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -77,7 +91,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Loaded list
 
-Shows loaded list with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows loaded list with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -87,7 +101,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Unavailable contact
 
-Shows unavailable contact with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+Shows unavailable contact with RecordRow. Use it to show mixed record summaries in an assistant reply or read-only record section.
 
 Usage fragment · Supply the application values shown below.
 
@@ -139,7 +153,7 @@ const recordTypes = {
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -519,7 +533,7 @@ const recordTypes = {
 
 ## Candidates
 
-- `record-row/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
+- `record-row/sample` — A short, complete RecordRow.
 
 ## Unsupported props
 

@@ -1,13 +1,13 @@
 # CardAction
 
-> Top-right slot in a CardHeader for a button or menu.
+> Top-right slot in a CardHeader for a button, menu or status.
 
 - Status: **stable**
 - Category: Layout
 - Import: `import { CardAction } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/card-action
 
-Top-right slot in a CardHeader for a button or menu. Two or more buttons move below the text in a narrow card and share its width.
+Top-right slot in a CardHeader for a button, menu or status. Everything is centered on the first line of the title. Two or more buttons move below the text in a narrow card and share its width.
 
 ## When to use
 
@@ -59,7 +59,7 @@ Usage fragment · Supply the application values shown below.
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <span className="text-2xl font-semibold tabular-nums">€62,000</span>
       <Badge variant="soft" tone="success">+12% vs last month</Badge>
     </div>
     <div className="flex items-center justify-between">

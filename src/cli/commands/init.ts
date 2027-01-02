@@ -1,6 +1,7 @@
 /**
- * `revido init`: points an app's global stylesheet at the Kit, and adds the
- * Kit's lint rules, its provider and a script for `revido check` (./setup).
+ * `revido init`: installs the Kit when the app does not list it, points the
+ * app's global stylesheet at it, and adds the Kit's lint rules, its provider
+ * and a script for `revido check` (./setup).
  *
  * Detects Next.js vs Vite and the package manager from lockfiles, prints the
  * file changes, then idempotently adds `@import "@revido/kit/css";` (never a
@@ -184,6 +185,9 @@ export function ensureKitCssImport(css: string): EnsureImportResult {
 interface PackageJson {
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
+  workspaces?: unknown;
+  /** Such as `pnpm@9.15.0`. */
+  packageManager?: string;
 }
 
 function readPackageJson(cwd: string): PackageJson | null {
@@ -200,12 +204,18 @@ function hasDependency(pkg: PackageJson | null, name: string): boolean {
   return Boolean(pkg?.dependencies?.[name] ?? pkg?.devDependencies?.[name]);
 }
 
+/** The folder of the app and those above it, up to the root of its repository, which is also where a workspace ends. */
+function foldersOfRepository(cwd: string): string[] {
+  const folders: string[] = [];
+  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
+    folders.push(dir);
+    if (existsSync(join(dir, ".git")) || dir === dirname(dir)) return folders;
+  }
+}
+
 /** A package is listed by the app, or by a package.json above it (a workspace root). */
 function isInstalled(cwd: string, name: string): boolean {
-  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
-    if (hasDependency(readPackageJson(dir), name)) return true;
-    if (dir === dirname(dir)) return false;
-  }
+  return foldersOfRepository(cwd).some((dir) => hasDependency(readPackageJson(dir), name));
 }
 
 const TAILWIND_PACKAGES: Record<Framework, string> = {
@@ -233,17 +243,54 @@ const LOCKFILES: ReadonlyArray<readonly [string, PackageManager]> = [
 ];
 
 export function detectPackageManager(cwd: string): PackageManager {
-  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
+  for (const dir of foldersOfRepository(cwd)) {
     const found = LOCKFILES.find(([file]) => existsSync(join(dir, file)));
     if (found) return found[1];
-    // The lockfile of a workspace sits at the repository's root.
-    if (existsSync(join(dir, ".git")) || dir === dirname(dir)) return "npm";
+    // A new app may name its package manager before it has a lockfile.
+    const named = LOCKFILES.find(([, manager]) => String(readPackageJson(dir)?.packageManager).startsWith(`${manager}@`));
+    if (named) return named[1];
   }
+  // An app that says nothing yet has the one that runs this: `pnpm dlx`, `yarn dlx` and `bunx` set `pnpm/9.15.0 npm/? …`.
+  const runner = process.env.npm_config_user_agent?.split("/")[0];
+  return LOCKFILES.find(([, manager]) => manager === runner)?.[1] ?? "npm";
 }
 
 const INSTALL: Record<PackageManager, string> = { pnpm: "pnpm add -D", npm: "npm install -D", yarn: "yarn add -D", bun: "bun add -d" };
 
 export const installCommand = (cwd: string, packages: string[]): string => `${INSTALL[detectPackageManager(cwd)]} ${packages.join(" ")}`;
+
+const KIT_PACKAGE = "@revido/kit";
+
+const kitPackage = () => JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string; peerDependencies: Record<string, string> };
+
+/** The version of the Kit that this command is part of. */
+export const kitVersion = (): string => kitPackage().version;
+
+/**
+ * The packages that every screen of the Kit needs beside React and Tailwind, where the app does not list them. npm, pnpm
+ * and Bun add them by themselves, and Yarn does not. By major version, such as `motion@14`.
+ */
+function missingPeers(cwd: string): string[] {
+  if (detectPackageManager(cwd) !== "yarn") return [];
+  const { peerDependencies } = kitPackage();
+  return ["lucide-react", "motion"].filter((name) => !isInstalled(cwd, name)).map((name) => `${name}@${/\d+/.exec(peerDependencies[name]!)![0]}`);
+}
+
+/** The command that adds the Kit to the app itself, in exactly the version that is running, as the README has it. */
+export function addKitCommand(cwd: string): { command: PackageManager; args: string[] } {
+  const command = detectPackageManager(cwd);
+  const args = {
+    npm: ["install", "--save-exact"],
+    // At the root of a workspace, pnpm and Yarn 1 add a package only when told that the root is meant.
+    pnpm: ["add", "--save-exact", ...(existsSync(join(cwd, "pnpm-workspace.yaml")) ? ["--workspace-root"] : [])],
+    yarn: ["add", "--exact", ...(isYarnOneRoot(cwd) ? ["--ignore-workspace-root-check"] : [])],
+    bun: ["add", "--exact"],
+  }[command];
+  return { command, args: [...args, `${KIT_PACKAGE}@${kitVersion()}`, ...missingPeers(cwd)] };
+}
+
+/** Later versions of Yarn do not know the option. */
+const isYarnOneRoot = (cwd: string) => readPackageJson(cwd)?.workspaces !== undefined && readIfPresent(join(cwd, "yarn.lock")).includes("# yarn lockfile v1");
 
 const NEXT_CSS = [
   "app/globals.css",
@@ -305,6 +352,11 @@ export function renderBox(title: string, lines: string[]): string {
 const readIfPresent = (path: string) => existsSync(path) ? readFileSync(path, "utf8") : "";
 
 export async function initProject(options: InitOptions, io: CliIO): Promise<InitResult> {
+  const add = isInstalled(options.cwd, KIT_PACKAGE) ? undefined : addKitCommand(options.cwd);
+  const addText = add && [add.command, ...add.args].join(" ");
+  if (add && !readPackageJson(options.cwd)) {
+    throw new Error(`${options.cwd} has no package.json that can be read, so the Kit cannot be added. Nothing was changed. In the folder of your app, run: ${addText}\nThen run init again.`);
+  }
   const framework = detectFramework(options.cwd);
   const packageManager = detectPackageManager(options.cwd);
   const globalFile = findGlobalCssFile(options.cwd, framework);
@@ -333,13 +385,14 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   const isCssChanged = ensured.changed || tailwind.changed;
   const steps = [lintStep(options.cwd, cssFile), providerStep(options.cwd, framework), scriptStep(options.cwd)].filter((step) => step !== undefined);
   const edits = steps.flatMap(({ edit }) => (edit ? [edit] : []));
-  const changed = isCssChanged || edits.length > 0;
+  const changed = add !== undefined || isCssChanged || edits.length > 0;
 
   const summary = [
     `Framework       ${FRAMEWORK_LABEL[framework]}`,
     `Package manager ${packageManager}`,
     `${exists ? "Update" : "Create"}          ${cssFile}`,
   ];
+  if (add) summary.splice(2, 0, `+ ${addText}`);
   if (tailwind.changed) summary.push(`+ ${TAILWIND_CSS_IMPORT}`);
   if (ensured.changed) summary.push(`+ ${KIT_CSS_IMPORT}`);
   if (ensured.removedDuplicates) summary.push(`- ${ensured.removedDuplicates} duplicate import(s)`);
@@ -355,6 +408,9 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
   if (!isInstalled(options.cwd, "tailwindcss")) {
     io.err(`Tailwind CSS is not in package.json. The Kit is nearly unstyled without it: install ${TAILWIND_PACKAGES[framework]} (version 4) and add the plugin to your build. See https://tailwindcss.com/docs/installation`);
   }
+
+  const peers = add ? [] : missingPeers(options.cwd);
+  if (peers.length) io.err(`The Kit needs packages that Yarn does not add by itself. Run: yarn add ${peers.join(" ")}`);
 
   for (const { manual } of steps) if (manual) io.out(manual);
   const missing = ["eslint", "eslint-plugin-better-tailwindcss", ...(needsParser(options.cwd, edits) ? ["typescript-eslint"] : [])].filter((name) => !isInstalled(options.cwd, name));
@@ -377,17 +433,32 @@ export async function initProject(options: InitOptions, io: CliIO): Promise<Init
     io.out("Dry run: no files written.");
     return result;
   }
-  if (!options.yes && !(await io.confirm("Apply these changes?"))) {
-    io.out("Aborted. Re-run with --yes to apply without prompting.");
-    return { ...result, skipped: true };
+  if (!options.yes) {
+    const answer = await io.confirm("Apply these changes?");
+    // An agent reads the exit code: nothing done is not success.
+    if (answer === undefined) throw new Error("init asks before it changes anything, and there is no terminal to ask in. Nothing was changed. To apply these changes, run it again with --yes.");
+    if (!answer) {
+      io.out("Aborted. Re-run with --yes to apply without prompting.");
+      return { ...result, skipped: true };
+    }
   }
 
+  if (add) {
+    // Before the files: an app never imports a package it does not have.
+    if (!io.run(add.command, add.args, options.cwd) || !isInstalled(options.cwd, KIT_PACKAGE)) {
+      throw new Error(`The Kit was not installed, so init wrote no files. Run: ${addText}\nThen run init again.`);
+    }
+    io.out(`Added ${add.args.filter((arg) => !arg.startsWith("-") && arg !== "add" && arg !== "install").join(", ")}.`);
+  }
   if (isCssChanged) {
     mkdirSync(dirname(cssPath), { recursive: true });
     writeFileSync(cssPath, tailwind.content);
     io.out(`Updated ${cssFile}.`);
   }
-  for (const { file, content, isNew } of edits) {
+  // The package manager has just written package.json, so the script goes into the new one.
+  const script = add ? scriptStep(options.cwd)?.edit : undefined;
+  const files = add ? [...edits.filter(({ file }) => file !== "package.json"), ...(script ? [script] : [])] : edits;
+  for (const { file, content, isNew } of files) {
     writeFileSync(join(options.cwd, file), content);
     io.out(`${isNew ? "Created" : "Updated"} ${file}.`);
   }

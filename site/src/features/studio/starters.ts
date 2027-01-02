@@ -12,7 +12,7 @@ export const quickProjectEdits = [
 ] as const;
 
 export const starterGallery = [
-  {id:'projects',number:'01',title:studioStarters.projects.title,category:'PROJECTS',description:'Keep the big picture and the next task in one place.',metric:'Tasks complete',value:'8 / 12',detail:'Across the launch checklist',rows:[['Approve the site navigation','Done'],['Build the homepage','In progress'],['Check keyboard navigation','In review']]},
-  {id:'clients',number:'02',title:studioStarters.clients.title,category:'CLIENTS',description:'Give every relationship a clear, useful home.',metric:'Active clients',value:'12',detail:'4 in review',rows:[['Northstar Studio','In review'],['Goodland Co.','On track'],['Fable & Field','Onboarding']]},
-  {id:'billing',number:'03',title:studioStarters.billing.title,category:'FINANCE',description:'Bring invoices and revenue into focus at a glance.',metric:'Revenue this month',value:'€42,800',detail:'12 invoices paid',rows:[['Northstar Studio','Paid'],['Fable & Field','Sent'],['Goodland Co.','Draft']]},
+  {id:'projects',title:studioStarters.projects.title,description:'The goal, the progress and the next task on one page.',metric:'Tasks complete',value:'8 / 12',detail:'Across the launch checklist',rows:[['Approve the site navigation','Done'],['Build the homepage','In progress'],['Check keyboard navigation','In review']]},
+  {id:'clients',title:studioStarters.clients.title,description:'See every client, and open one for the details.',metric:'Active clients',value:'12',detail:'4 in review',rows:[['Trailhead','In review'],['Willow','On track'],['Petal & Stem','Onboarding']]},
+  {id:'billing',title:studioStarters.billing.title,description:'What came in this month, and what is still open.',metric:'Revenue this month',value:'€42,800',detail:'12 invoices paid',rows:[['Trailhead','Paid'],['Petal & Stem','Sent'],['Willow','Draft']]},
 ] as const;

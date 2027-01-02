@@ -63,7 +63,7 @@ describe('page metadata',()=>{
 
  it('states the component and part counts in the components index description',()=>{
   const meta=componentsIndexMetadata({components:139,parts:132});
-  expect(meta.title).toBe('Components — React UI components for Revido products | Revido Kit');
+  expect(meta.title).toBe('Components — React UI components | Revido Kit');
   expect(meta.description).toContain('139 components');
   expect(meta.description).toContain('132 parts');
   expect(meta.alternates).toEqual({canonical:'/components'});

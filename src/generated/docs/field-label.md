@@ -13,8 +13,8 @@ Standalone, pass `htmlFor`. Not for headings or section titles.
 
 ## When to use
 
-- Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields.
-- Most of the time you don't: Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props.
+- Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields.
+- Most of the time you don't: TextField, Select, ComboBox, NumberField, SearchField and DatePicker take `label`, `description` and `errorMessage` props.
 
 ## When not to use
 
@@ -29,6 +29,7 @@ Standalone, pass `htmlFor`. Not for headings or section titles.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` that the label shows in a required field. |
 | `elementType` | `string` |  |  |
 | `render` | `DOMRenderFunction<"label", undefined>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `children` | `ReactNode` |  |  |
@@ -38,49 +39,50 @@ Standalone, pass `htmlFor`. Not for headings or section titles.
 
 ### Help text
 
-Connect a visible instruction to its field so it is announced when the input receives focus.
+Connect a visible instruction to a bare Input so it is announced when the input receives focus. TextField does this itself with `label` and `description`.
 
 Runnable example
 
 ```tsx
 "use client";
 
-import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
+import { useId } from "react";
+import { FieldDescription, FieldLabel, fieldStyles, Input } from "@revido/kit";
 
 export default function InvoiceReference() {
+  const id = useId();
   return (
-  <TextField className={fieldStyles.root + " w-full max-w-(--size-step-72)"} defaultValue="INV-26">
-    <FieldLabel>Invoice reference</FieldLabel>
-    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>
-    <FieldDescription>Shown on the PDF.</FieldDescription>
-  </TextField>
+  <div className={fieldStyles.root + " w-full max-w-(--size-step-72)"}>
+    <FieldLabel htmlFor={id}>Invoice reference</FieldLabel>
+    <Input id={id} aria-describedby={id + "-help"} defaultValue="INV-26" />
+    <FieldDescription id={id + "-help"}>Shown on the PDF.</FieldDescription>
+  </div>
   );
 }
 ```
 
 ### Field anatomy
 
-Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.
+A field the Kit has none for: label, control, description and error, wired by the React Aria field around them.
 
 Runnable example
 
 ```tsx
 "use client";
 
-import { Input, TextField } from "react-aria-components";
-import { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from "@revido/kit";
+import { ColorField, Input } from "react-aria-components";
+import { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "@revido/kit";
 
-export default function InvalidReference() {
+export default function InvalidColor() {
   return (
-  <TextField className={fieldStyles.root + " w-(--size-step-72)"} defaultValue="INV-" isInvalid>
-    <FieldLabel>Invoice reference</FieldLabel>
+  <ColorField className={fieldStyles.root + " w-(--size-step-72) max-w-full"} isInvalid>
+    <FieldLabel>Brand color</FieldLabel>
     <div className={fieldControlVariants()}>
-      <Input className={fieldInputClassName} />
+      <Input className={fieldInputClassName} placeholder="#4460E6" />
     </div>
-    <FieldDescription>Shown on the PDF.</FieldDescription>
-    <FieldError>Enter a full reference.</FieldError>
-  </TextField>
+    <FieldDescription>Shown on your invoices.</FieldDescription>
+    <FieldError>Enter a full color code.</FieldError>
+  </ColorField>
   );
 }
 ```
@@ -92,7 +94,9 @@ export default function InvalidReference() {
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<div className={fieldControlVariants({ size: "compact" })}>…</div>
+<div className={fieldControlVariants({ size: "compact" })}>
+  <input aria-label="Filter" className={fieldInputClassName} placeholder="Filter…" />
+</div>
 ```
 
 ### Label for a custom control
@@ -123,7 +127,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // Inside a field with isInvalid; on its own it shows nothing.
-<FieldError>Choose a billing contact before you send the invoice.</FieldError>
+<FieldError>Choose a brand color before you send the invoice.</FieldError>
 ```
 
 ## Tokens
@@ -156,6 +160,11 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` that the label shows in a required field.",
+      "default": false
+    },
     "children": {
       "x-kit": "node"
     },

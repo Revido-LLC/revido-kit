@@ -45,6 +45,7 @@ notes (TextField).
 | `defaultValue` | `string` |  | The initial E.164 value (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the field. |
 | `errorMessage` | `string \| ((validation: PhoneFieldValidation) => ReactNode)` |  | Error text while invalid. A string replaces every message; a function receives why the field is invalid, so apps can translate `"required"` and `"invalid"` separately. Defaults come from the Kit catalog: `Enter a phone number.` and `Enter a valid phone number.` |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `isDisabled` | `boolean` |  | Disables the country picker and the number input. |
 | `isInvalid` | `boolean` |  | Forces the invalid state (server errors). Otherwise the field validates itself when it is left or its form is submitted, never mid-typing. |
 | `isReadOnly` | `boolean` |  | Shows the value without allowing edits. |
@@ -135,6 +136,11 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "className": {
       "type": "string",
       "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."

@@ -35,6 +35,20 @@ The Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML y
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { Prose } from "@revido/kit";
+
+export function Example() {
+  return (
+    <Prose>Orders leave the same day.</Prose>
+  );
+}
+```
+
 ## Examples
 
 ### Document
@@ -44,7 +58,7 @@ Document scale for headings, links, inline code, lists and quotations.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Prose><h1>Release notes</h1><p>Read the <a href="https://example.com/guide">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>
+<Prose><h1>Release notes</h1><p>Read the <a href="https://trailhead.example/guide">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>
 ```
 
 ### Conversation reply
@@ -54,7 +68,7 @@ A final answer starts with a lead, then a heading, list and framed five-column m
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>
+<Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Nora</td></tr></tbody></table></Prose>
 ```
 
 ### Readable measure
@@ -104,7 +118,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -157,7 +171,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `prose/document` — Document scale for headings, links, inline code, lists and quotations. (documented: Element h1 is outside the Kit catalog.)
+- `prose/sample` — A short, complete Prose.
 
 ## Unsupported props
 

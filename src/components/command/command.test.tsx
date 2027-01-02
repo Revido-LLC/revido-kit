@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   Command,
@@ -275,5 +277,65 @@ describe("Command listbox structure", () => {
     expect(listbox.querySelector("[cmdk-separator]")).toHaveAttribute("aria-hidden", "true");
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "open" } });
     expect(listbox.querySelector("[cmdk-separator]")).toBeNull();
+  });
+});
+
+describe("CommandItem height", () => {
+  it("has room above and below two lines, and keeps the row height of one", () => {
+    render(<Command label="Go to"><CommandList>
+      <CommandItem>Home</CommandItem>
+      <CommandItem description="Everything you sent">Invoices</CommandItem>
+      <CommandItem disabled disabledReason="Ask an admin">Billing</CommandItem>
+      <CommandItem disabledReason="Ask an admin">Team</CommandItem>
+    </CommandList></Command>);
+    const item = (text: string) => screen.getByText(text).closest('[data-slot="command-item"]');
+    expect(item("Invoices")).toHaveClass("py-1");
+    expect(item("Billing")).toHaveClass("py-1");
+    expect(item("Home")).not.toHaveClass("py-1");
+    expect(item("Team")).not.toHaveClass("py-1");
+  });
+});
+
+describe("CommandDialog width and preview", () => {
+  const palette = (props: object) => <CommandDialog isOpen label="Search" {...props}><CommandInput /><CommandList><CommandItem>Projects</CommandItem></CommandList></CommandDialog>;
+  const size = () => document.querySelector('[data-slot="dialog"]')!.getAttribute("data-size");
+
+  it("is medium, as wide as asked, and wide by itself beside a preview", () => {
+    const { rerender } = render(palette({}));
+    expect(size()).toBe("md");
+    expect(document.querySelector('[data-slot="command-columns"]')).toBeNull();
+    rerender(palette({ width: "lg" }));
+    expect(size()).toBe("lg");
+    // null: nothing to show yet, but the place is kept.
+    rerender(palette({ preview: null }));
+    expect(size()).toBe("xl");
+    expect(document.querySelector('[data-slot="command-preview"]')).toBeEmptyDOMElement();
+  });
+
+  it("leaves the keys of a control in the preview to that control", () => {
+    const onSelect = vi.fn();
+    render(<CommandDialog isOpen label="Search" preview={<button type="button">Pin</button>}><CommandInput /><CommandList><CommandItem onSelect={onSelect}>Projects</CommandItem></CommandList></CommandDialog>);
+    fireEvent.keyDown(screen.getByText("Pin"), { key: "Enter" });
+    expect(onSelect).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+    expect(onSelect).toHaveBeenCalledOnce();
+  });
+});
+
+describe("CommandEmpty", () => {
+  it("is not in the page a server sends, and shows once a search finds nothing", async () => {
+    const list = <Command><CommandInput /><CommandList><CommandEmpty>Nothing found</CommandEmpty><CommandItem>Projects</CommandItem></CommandList></Command>;
+    const host = document.body.appendChild(document.createElement("div"));
+    host.innerHTML = renderToString(list);
+    expect(host).toHaveTextContent("Projects");
+    expect(host).not.toHaveTextContent("Nothing found");
+    const onRecoverableError = vi.fn();
+    const root = await act(async () => hydrateRoot(host, list, { onRecoverableError }));
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(host).not.toHaveTextContent("Nothing found");
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "zzz" } });
+    await waitFor(() => expect(host).toHaveTextContent("Nothing found"));
+    act(() => root.unmount());
+    host.remove();
   });
 });

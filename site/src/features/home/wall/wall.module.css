@@ -1,0 +1,59 @@
+.section{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2vw,28px)}
+.head{display:grid;gap:16px 48px;align-items:end;inline-size:100%;max-inline-size:var(--site-frame-width);justify-self:center;padding-inline:var(--inset)}
+.head h2{font:var(--type-section);letter-spacing:var(--track-title);text-wrap:balance}
+.head p{max-inline-size:60ch;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}
+@media(min-width:1024px){.head{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
+
+.bar{--focus-clear:0px;position:sticky;inset-block-start:calc(var(--site-nav-height) + 8px);z-index:var(--layer-sticky);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;justify-self:center;inline-size:calc(100% - 2*var(--inset));max-inline-size:calc(var(--site-frame-width) - 2*var(--inset));padding:10px;border-radius:18px;background:var(--background-raised);box-shadow:0 0 0 1px var(--border-subtle),var(--shadow-popover)}
+.colors,.choices,.tools{display:flex;align-items:center;gap:8px;min-inline-size:0}
+.select{inline-size:146px}
+.wide{inline-size:180px}
+.swatch{display:block;flex:none;inline-size:18px;block-size:18px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px var(--border);forced-color-adjust:none}
+.corner{display:block;inline-size:13px;block-size:13px;border-block-start:2px solid currentColor;border-inline-start:2px solid currentColor}
+
+/* Clear of the theme bar above, which has two rows on most screens. */
+.examples{--focus-clear:calc(var(--site-nav-height) + 138px);position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+/* Like the skip link of the page: there for the Tab key, and in view once it is reached. */
+.skip{position:absolute;inset-block-start:12px;inset-inline-start:var(--inset);z-index:var(--layer-raised)}
+.skip:not(:focus-within){clip-path:inset(50%);pointer-events:none}
+.scope{display:grid;grid-template-columns:minmax(0,1fr);background:transparent}
+.ground{--gap:16px;display:grid;grid-template-columns:minmax(0,1fr);justify-self:center;inline-size:calc(100% - 2*var(--bleed));border-radius:var(--site-round);background:var(--background-canvas);color:var(--foreground);padding-block-start:clamp(8px,1.6vw,28px);padding-inline:calc(var(--inset) - var(--bleed));padding-block-end:clamp(0px,.6vw,12px);font-family:var(--font-sans),sans-serif}
+.wall{inline-size:100%;max-inline-size:calc(var(--site-frame-width) - 2*var(--inset));justify-self:center;display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--gap)}
+.block,.column,.rail,.row{display:flex;flex-direction:column;min-inline-size:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--gap)}
+.tile{display:flex;flex-direction:column;min-inline-size:0}
+.tile[data-grows]{flex:1 0 auto}
+/* A kanban column has a width of its own on a board; here the tile decides. */
+.tile[data-tile=kanban-column]{--kanban-column-width:100%}
+/* The card in a tile fills it, in both directions. */
+.body{display:grid;grid-template-columns:minmax(0,1fr);flex:1}
+.parts{display:flex;flex-wrap:wrap;gap:0 12px;padding-inline:4px;font-size:14px;line-height:20px;color:var(--foreground-secondary)}
+.parts a{padding-block:6px 10px}
+@media(pointer:coarse){.parts a{padding-block:12px}}
+@media(max-width:699px){
+  .tile[data-desktop]{display:none}
+  .examples{--focus-clear:calc(var(--site-nav-height) + 16px)}
+  .bar{position:static;display:grid;grid-template-columns:minmax(0,1fr);inline-size:calc(100% - 2*var(--bleed));padding:8px}
+  .colors{flex-wrap:wrap;gap:4px;overflow:clip;overflow-clip-margin:6px}
+  .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(.select,.wide){inline-size:100%}
+  .tools{flex-wrap:wrap;justify-content:space-between}
+}
+@media(min-width:700px) and (max-width:1419px){
+  .choices{inline-size:100%}
+  :is(.select,.wide){flex:1}
+}
+@media(min-width:700px){
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(.rail,.row){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap)}
+}
+@media(min-width:1240px){
+  .wall{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .block{grid-column:span 2}
+  :is(.rail,.row){grid-column:1/-1;grid-template-columns:subgrid}
+}
+@media(min-width:1760px){
+  .wall{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .rail{grid-column:auto;display:flex}
+  .row>:first-child{grid-column:span 2}
+}

@@ -60,7 +60,7 @@ export function listShortcuts(scope?: ShortcutScope): ShortcutDefinition[] {
   });
 }
 
-/** Built-in Kit / ERP core set — apps call this once near the root. */
+/** Built-in core set — apps call this once near the root. */
 export const CORE_SHORTCUTS: ShortcutDefinition[] = [
   { shortcut: "mod+k", label: "Command palette", group: "Navigation", scope: "global" },
   { shortcut: "?", label: "Keyboard shortcuts", group: "Navigation", scope: "global", description: "Open this help dialog" },

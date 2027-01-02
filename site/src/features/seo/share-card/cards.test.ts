@@ -1,9 +1,12 @@
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import registry from '@revido/kit/registry.json';
 import {describe, expect, it} from 'vitest';
 import {workflowExamples} from '../../examples/workflow-examples';
 import coverage from './fonts/coverage.json';
-import {cardText, importLines, shareCardAlt, shareCardPath, shareCards} from './cards';
-import {codeSize, titleSize} from './render';
+import {cardText, shareCardAlt, shareCardPath, shareCards} from './cards';
+import {POSTERS} from './posters';
+import {titleSize} from './render';
 import {generateStaticParams} from '../../../app/og/[card]/route';
 
 describe('share cards', () => {
@@ -13,7 +16,7 @@ describe('share cards', () => {
     const ids = new Set(cards.map(card => card.id));
     for (const component of registry.components) expect(ids.has(`components-${component.slug}`), component.slug).toBe(true);
     for (const example of workflowExamples) expect(ids.has(`examples-${example.slug}`), example.slug).toBe(true);
-    for (const page of ['components', 'examples', 'docs', 'build']) expect(ids.has(page), page).toBe(true);
+    for (const page of ['home', 'colors', 'components', 'examples', 'docs', 'build']) expect(ids.has(page), page).toBe(true);
   });
 
   it('uses unique, URL-safe ids that the static route writes as .png files', () => {
@@ -32,22 +35,29 @@ describe('share cards', () => {
     }
   });
 
-  it('sizes a title by its longest word so names that cannot wrap still fit the column', () => {
-    expect(titleSize('Button')).toBe(112);
-    const long = titleSize('ConversationOutlineButton');
-    expect(long * 0.5 * 'ConversationOutlineButton'.length).toBeLessThanOrEqual(720);
+  it('draws every title as large as it fits: a short name fills the card, a long one is never cut off', () => {
+    expect(titleSize('Button')).toBe(208);
     for (const card of cards) {
-      const longestWord = Math.max(...card.title.split(/\s+/).map(word => word.length));
-      expect(titleSize(card.title) * 0.5 * longestWord, card.id).toBeLessThanOrEqual(720);
+      const size = titleSize(card.title, card.lines);
+      const longest = Math.max(...(card.lines ?? card.title.split(/\s+/)).map(text => text.length));
+      // 1200 minus the edges. Half the font size is the measured average width of a letter.
+      expect(size * 0.5 * longest, card.id).toBeLessThanOrEqual(1072);
+      // Shown 360px wide in a chat, a title is still at least as large as body text.
+      expect(size * 0.3, card.id).toBeGreaterThanOrEqual(20);
+      if (card.lines) expect(card.lines.join(' '), card.id).toBe(card.title);
     }
   });
 
-  it('prints imports the way Prettier does and shrinks code text for long names', () => {
-    const text = (name: string) => importLines(name).map(line => line.map(token => token.text).join(''));
-    expect(text('Button')).toEqual(['import { Button }', 'from "@revido/kit"']);
-    expect(text('ConversationOutlineButton')).toEqual(['import {', '  ConversationOutlineButton', '} from "@revido/kit"']);
-    expect(codeSize(importLines('Button'))).toBe(19);
-    expect(codeSize(importLines('ConversationOutlineButton'))).toBeLessThan(19);
+  it('uses poster colors whose ink is readable on them, and the same values as the site', () => {
+    const css = readFileSync(fileURLToPath(new URL('../../../app/globals.css', import.meta.url)), 'utf8');
+    const luminance = (hex: string) => [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16) / 255).map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4).reduce((sum, value, index) => sum + value * [.2126, .7152, .0722][index]!, 0);
+    for (const [name, {ground, ink, shade}] of Object.entries(POSTERS)) {
+      expect(css).toContain(`--poster-${name}: ${ground}; --poster-${name}-ink: ${ink};`);
+      for (const back of [ground, shade]) {
+        const [light, dark] = [luminance(back), luminance(ink)].sort((a, b) => b - a) as [number, number];
+        expect((light + .05) / (dark + .05), `${name} on ${back}`).toBeGreaterThan(4.5);
+      }
+    }
   });
 
   it('only uses characters the card fonts can draw, so the build never fetches fonts over the network', () => {
@@ -56,8 +66,8 @@ describe('share cards', () => {
     const bricolage = covered('bricolage-760');
     const missing = (text: string, fonts: Set<number>[]) => [...text].filter(ch => fonts.some(font => !font.has(ch.codePointAt(0)!)));
     for (const card of cards) {
-      expect(missing([card.eyebrow, card.description, ...card.code.flat().map(token => token.text)].join(''), inter), card.id).toEqual([]);
-      expect(missing(card.title + (card.kicker ?? ''), [bricolage]), card.id).toEqual([]);
+      expect(missing(card.kicker + card.description, inter), card.id).toEqual([]);
+      expect(missing(card.title, [bricolage]), card.id).toEqual([]);
     }
     expect(cardText('Open the \u22ef menu')).toBe('Open the \u00b7\u00b7\u00b7 menu');
   });

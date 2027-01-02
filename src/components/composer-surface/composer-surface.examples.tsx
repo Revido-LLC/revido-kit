@@ -11,6 +11,11 @@ const REPLY = "Hi Hanna,\n\nYour bike is ready. We replaced the chain and both b
 export const { meta, examples } = defineExamples(
   {
     component: "ComposerSurface",
+    samples: {
+      ComposerSurface: `<ComposerSurface header="New message">
+  <Textarea aria-label="Message" variant="ghost" />
+</ComposerSurface>`,
+    },
     category: "layout",
     status: "beta",
     description: "The composer's sheet without an editor, for a prepared reply shown as text.",

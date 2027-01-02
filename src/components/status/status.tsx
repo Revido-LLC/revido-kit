@@ -14,7 +14,7 @@ export interface StatusProps extends Omit<HTMLAttributes<HTMLSpanElement>, "chil
    * @default "label" for a workflow (a status with a `category`), otherwise "badge"
    */
   variant?: "badge" | "label";
-  /** Height of the badge. @default "md" */
+  /** Height of the badge. @default "md", and for a label "sm", the height of a line of text */
   size?: BadgeSize;
 }
 
@@ -27,7 +27,7 @@ export function Status({ of, value, variant, size, ...props }: StatusProps) {
   const look = variant ?? (category ? "label" : "badge");
   if (look === "label" && category) return <StatusLabel {...props} data-status={value} category={category} color={color} progress={progress}>{label}</StatusLabel>;
   return (
-    <Badge {...props} data-status={value} tone={tone} size={size} variant={look === "label" ? "plain" : undefined} icon={category ? <StatusIcon category={category} color={color} progress={progress} /> : undefined}>
+    <Badge {...props} data-status={value} tone={tone} size={size ?? (look === "label" ? "sm" : undefined)} variant={look === "label" ? "plain" : undefined} icon={category ? <StatusIcon category={category} color={color} progress={progress} /> : undefined}>
       {label}
     </Badge>
   );

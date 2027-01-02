@@ -30,6 +30,20 @@ A quiet event between sender groups; event sentences are consumer-owned and shou
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { ChatSystemNotice } from "@revido/kit";
+
+export function Example() {
+  return (
+    <ChatSystemNotice>Alex joined the conversation.</ChatSystemNotice>
+  );
+}
+```
+
 See [ChatThread](https://kit.revido.co/components/chat-thread.md) for the complete composition.
 
 ## Examples
@@ -66,7 +80,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -96,7 +110,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-system-notice/bubble-states` — Delivery states, retry, missing content and an unsent reply. (documented: Parent example does not contain ChatSystemNotice.)
+- `chat-system-notice/sample` — A short, complete ChatSystemNotice.
 
 ## Unsupported props
 

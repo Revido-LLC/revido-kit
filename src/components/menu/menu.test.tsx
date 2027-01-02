@@ -6,6 +6,8 @@ import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
 import { Button } from "../button/button";
+import { DialogTrigger } from "../dialog/dialog";
+import { Popover } from "../popover/popover";
 import { Sheet } from "../sheet/sheet";
 import {
   ContextMenu,
@@ -41,6 +43,11 @@ function Actions({ onAction }: { onAction?: (key: Key) => void }) {
 }
 
 describe("Menu", () => {
+  it("has items 44px high on touch", () => {
+    render(<MenuTrigger defaultOpen><Button>Actions</Button><Menu aria-label="Actions"><MenuItem>Archive</MenuItem></Menu></MenuTrigger>);
+    expect(screen.getByRole("menuitem", { name: "Archive" })).toHaveClass("min-h-control-compact", "pointer-coarse:min-h-(--size-step-11)");
+  });
+
   it.each(["mouse", "touch"])("runs a real %s action once", (pointerType) => {
     const onAction = vi.fn();
     render(<MenuTrigger defaultOpen><Button>Actions</Button><Menu aria-label="Actions" onAction={onAction}><MenuItem id="archive">Archive</MenuItem></Menu></MenuTrigger>);
@@ -204,6 +211,37 @@ describe("Menu", () => {
     expect(screen.getByRole("menuitem", { name: "Move to" })).toHaveAttribute("aria-haspopup", "menu");
   });
 
+  it("keeps the submenu keys of the language where the reading direction is unknown, as in some versions of jsdom", () => {
+    const real = window.getComputedStyle.bind(window);
+    const unknown = vi.spyOn(window, "getComputedStyle").mockImplementation((...args) => new Proxy(real(...args), {
+      get(style, name) {
+        if (name === "direction") return "";
+        const value: unknown = Reflect.get(style, name, style);
+        return typeof value === "function" ? value.bind(style) : value;
+      },
+    }));
+    try {
+      render(
+        <MenuTrigger defaultOpen>
+          <Button>Open</Button>
+          <Menu>
+            <SubmenuTrigger>
+              <MenuItem id="move">Move to</MenuItem>
+              <Menu><MenuItem id="archive">Archive</MenuItem></Menu>
+            </SubmenuTrigger>
+          </Menu>
+        </MenuTrigger>,
+      );
+      const item = screen.getByRole("menuitem", { name: "Move to" });
+      fireEvent.keyDown(item, { key: "ArrowLeft" });
+      expect(screen.queryByRole("menuitem", { name: "Archive" })).toBeNull();
+      fireEvent.keyDown(item, { key: "ArrowRight" });
+      expect(screen.getByRole("menuitem", { name: "Archive" })).toBeInTheDocument();
+    } finally {
+      unknown.mockRestore();
+    }
+  });
+
   it("opens submenus beside their item, not below it (root menus keep bottom start)", () => {
     render(
       <MenuTrigger defaultOpen>
@@ -297,5 +335,31 @@ describe("ContextMenu", () => {
     fireEvent.contextMenu(screen.getByTestId("row"), { clientX: 10, clientY: 10 });
     fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  });
+});
+
+describe("Menu inside a Popover", () => {
+  const items = [<MenuItem key="edit" id="edit">Edit</MenuItem>, <SubmenuTrigger key="move"><MenuItem id="move">Move to</MenuItem><Menu><MenuItem id="archive">Archive</MenuItem></Menu></SubmenuTrigger>];
+
+  it.each([["MenuTrigger", MenuTrigger], ["DialogTrigger", DialogTrigger]] as const)("is the list of that popover in a %s, and closes it", async (_, Trigger) => {
+    const onAction = vi.fn();
+    const onClose = vi.fn();
+    render(<Trigger><Button>Actions</Button><Popover aria-label="Actions"><Menu onAction={onAction} onClose={onClose}>{items}</Menu></Popover></Trigger>);
+    fireEvent.click(screen.getByRole("button", { name: "Actions" }));
+    expect(screen.getAllByRole("menu")).toHaveLength(1);
+    expect(document.querySelector('[data-slot="popover"]')).toContainElement(screen.getByRole("menu"));
+    expect(document.querySelector('[data-slot="menu-popover"]')).toBeNull();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
+    expect(onAction.mock.calls[0]![0]).toBe("edit");
+    expect(onClose).toHaveBeenCalledOnce();
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  });
+
+  it("names the dialog around it after the trigger, and still opens a submenu", () => {
+    render(<MenuTrigger><Button>Actions</Button><Popover><Menu>{items}</Menu></Popover></MenuTrigger>);
+    fireEvent.click(screen.getByRole("button", { name: "Actions" }));
+    expect(screen.getByRole("dialog", { name: "Actions" })).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("menuitem", { name: "Move to" }), { key: "ArrowRight" });
+    expect(screen.getByRole("menuitem", { name: "Archive" })).toBeInTheDocument();
   });
 });

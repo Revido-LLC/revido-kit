@@ -3,7 +3,7 @@
   "name": "peek-title",
   "type": "registry:ui",
   "title": "PeekTitle",
-  "description": "PeekTitle is a part of Peek.",
+  "description": "Names the record in a Peek, and names the panel for screen readers.",
   "dependencies": [
     "@revido/kit"
   ],

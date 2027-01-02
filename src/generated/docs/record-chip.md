@@ -16,7 +16,7 @@ Read-only inline record reference for message and document prose.
 ## When not to use
 
 - Unavailable records: render the saved label as plain text.
-- Composer references: use ReferenceChip.
+- References while writing: use Editor with its reference sources.
 
 ## Keyboard
 
@@ -66,7 +66,7 @@ Shows long label in prose with RecordChip. Use it for name a known, available re
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<p>Please review <RecordChip type="proposal" displayId="ACME-P2" label={proposal.title} /> before Friday.</p>
+<p>Please review <RecordChip type="proposal" displayId="WIL-P2" label={proposal.title} /> before Friday.</p>
 ```
 
 ### Compact anatomy
@@ -76,7 +76,7 @@ One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinte
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<RecordChip type="deal" displayId="ACME-D2" label="Renewal" href="/deals/2" />
+<RecordChip type="deal" displayId="WIL-D2" label="Renewal" href="/deals/2" />
 ```
 
 ### Light and dark
@@ -105,7 +105,7 @@ Usage fragment · Supply the application values shown below.
 
 - [RecordPreview](https://kit.revido.co/components/record-preview.md)
 - [HoverCard](https://kit.revido.co/components/hover-card.md)
-- ReferenceChip (not in the Kit yet)
+- [Editor](https://kit.revido.co/components/editor.md)
 
 ## Agent readiness
 
@@ -184,6 +184,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `record-chip/every-record-type` — Shows every record type with RecordChip. Use it for name a known, available record or person inside a message.
+- `record-chip/preview-and-loading` — Shows preview and loading with RecordChip. Use it for name a known, available record or person inside a message.
 - `record-chip/compact-anatomy` — One 24px chip: semantic icon, muted tabular ID, crisp title, and a primary-tinted hover/press lift when interactive.
 - `record-chip/light-and-dark` — Shows light and dark with RecordChip. Use it for name a known, available record or person inside a message.
 

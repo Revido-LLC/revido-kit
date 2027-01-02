@@ -146,13 +146,13 @@ const usersSource: ReferenceSource = {
 
 ### Composer triggers
 
-A Rev-style composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.
+An assistant's composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 import { EditorComposer } from "@revido/kit/editor";
-<EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />
+<EditorComposer aria-label="Message to the assistant" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />
 ```
 
 ### Per-project setup

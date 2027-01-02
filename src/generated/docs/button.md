@@ -79,7 +79,7 @@ props merged in. That keeps it usable both inside React Aria triggers
 
 ### Variants
 
-Compare all seven variants across the four text-button sizes.
+Compare all eight variants across the four text-button sizes.
 
 Usage fragment · Supply the application values shown below.
 
@@ -90,6 +90,7 @@ Usage fragment · Supply the application values shown below.
 <Button size="lg">Save</Button>
 <Button variant="secondary">Cancel</Button>
 <Button variant="outline">Export</Button>
+<Button variant="primary-outline">Assign</Button>
 <Button variant="ghost">More</Button>
 <Button variant="quiet">Edit</Button>
 <Button variant="danger">Delete</Button>
@@ -174,14 +175,14 @@ const [confirmed, setConfirmed] = useState(0);
 
 ### Toggle (pressed)
 
-`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).
+`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (for example the assistant button in an app header).
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 const [open, setOpen] = useState(false);
 <Button variant="ghost" aria-pressed={open} onPress={() => setOpen(!open)}>
-  <Sparkles /> Rev
+  <Sparkles /> Assistant
 </Button>
 ```
 
@@ -204,9 +205,9 @@ Usage fragment · Supply the application values shown below.
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Button href="/api/xero/connect" reloadDocument>Connect Xero</Button>
+<Button href="/api/tally/connect" reloadDocument>Connect Tally</Button>
 <Button variant="outline" href="/exports/invoices.csv" reloadDocument download>Download CSV</Button>
-<Button variant="outline" href="https://login.xero.com" reloadDocument target="_blank">Open Xero <ArrowUpRight /></Button>
+<Button variant="outline" href="https://login.tally.example" reloadDocument target="_blank">Open Tally <ArrowUpRight /></Button>
 ```
 
 ### Link button in a tooltip
@@ -474,16 +475,17 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `button/variants#xs` — Compare all seven variants across the four text-button sizes.
-- `button/variants#sm` — Compare all seven variants across the four text-button sizes.
-- `button/variants#primary` — Compare all seven variants across the four text-button sizes.
-- `button/variants#lg` — Compare all seven variants across the four text-button sizes.
-- `button/variants#secondary` — Compare all seven variants across the four text-button sizes.
-- `button/variants#outline` — Compare all seven variants across the four text-button sizes.
-- `button/variants#ghost` — Compare all seven variants across the four text-button sizes.
-- `button/variants#quiet` — Compare all seven variants across the four text-button sizes.
-- `button/variants#danger` — Compare all seven variants across the four text-button sizes.
-- `button/variants#link` — Compare all seven variants across the four text-button sizes.
+- `button/variants#xs` — Compare all eight variants across the four text-button sizes.
+- `button/variants#sm` — Compare all eight variants across the four text-button sizes.
+- `button/variants#primary` — Compare all eight variants across the four text-button sizes.
+- `button/variants#lg` — Compare all eight variants across the four text-button sizes.
+- `button/variants#secondary` — Compare all eight variants across the four text-button sizes.
+- `button/variants#outline` — Compare all eight variants across the four text-button sizes.
+- `button/variants#primary-outline` — Compare all eight variants across the four text-button sizes.
+- `button/variants#ghost` — Compare all eight variants across the four text-button sizes.
+- `button/variants#quiet` — Compare all eight variants across the four text-button sizes.
+- `button/variants#danger` — Compare all eight variants across the four text-button sizes.
+- `button/variants#link` — Compare all eight variants across the four text-button sizes.
 - `button/sizes#sm` — Use MD by default and SM for toolbars and dense tables.
 - `button/sizes#primary` — Use MD by default and SM for toolbars and dense tables.
 - `button/sizes#lg` — Use MD by default and SM for toolbars and dense tables.

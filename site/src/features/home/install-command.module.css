@@ -1,0 +1,5 @@
+.command{display:flex;align-items:center;gap:8px;min-inline-size:0;max-inline-size:100%;padding-block:5px;padding-inline:14px 6px;border-radius:999px;background:var(--background-raised);color:var(--foreground);box-shadow:0 0 0 1px var(--border)}
+.command pre{flex:1;min-inline-size:0;font:500 13px/1.5 var(--font-mono),ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.command span{display:block;padding-inline-start:2ch;text-indent:-2ch}
+.command[data-lines]{padding-block:10px;padding-inline:16px 10px;border-radius:clamp(12px,1.3vw,18px)}
+.command[data-lines] pre{line-height:1.7}

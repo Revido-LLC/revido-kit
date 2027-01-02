@@ -12,7 +12,8 @@ rail (`--sidebar-width-collapsed`) where every item keeps its label as a
 tooltip. A collapsed sidebar can *peek* — open at full width over the
 content — from a section icon; it closes on Escape, on leaving it or after
 navigating.
-Below the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.
+Below the md breakpoint (of the window, or of the `KitViewportScope` around it) it renders as an off-canvas sheet
+opened by `SidebarTrigger`; items close it after navigating.
 
 Compose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /
 `SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a
@@ -83,7 +84,7 @@ Usage fragment · Supply the application values shown below.
 <SidebarProvider>
   <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
     <SidebarTrigger className="inline-flex" />
-    <span>Acme</span>
+    <span>Willow</span>
   </div>
   <SidebarColumn><Sidebar aria-label="Main">
     <Brand />
@@ -119,7 +120,7 @@ Usage fragment · Supply the application values shown below.
 
 ### Totals and attention
 
-A quiet total is text that turns into a solid chip on the current row. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.
+A quiet total is plain text, on the current row too. A plain `count` needs attention, so it is solid on every row. A row can open a popover or a menu.
 
 Usage fragment · Supply the application values shown below.
 
@@ -154,9 +155,9 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <SidebarFooter>
   <SidebarAccount
-    name="Ada Lovelace"
-    description="Acme Logistics"
-    aria-label="Account menu for Ada Lovelace"
+    name="Nora Lind"
+    description="Willow Logistics"
+    aria-label="Account menu for Nora Lind"
     menu={<Menu><MenuItem id="logout" tone="danger">Log out</MenuItem></Menu>}
   />
 </SidebarFooter>
@@ -170,10 +171,10 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
-<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label="Assistant"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
-### Rev empty recents
+### Assistant empty recents
 
 The empty state appears only when there are no saved chats.
 

@@ -1,4 +1,4 @@
-import {clampToSrgb, defineTokens, revidoTheme, scaleEntries, type Mode, type ThemeInput} from '@revido/kit/tokens';
+import {clampToSrgb, defineTokens, hexToOklch, revidoTheme, scaleEntries, type Mode, type ThemeInput} from '@revido/kit/tokens';
 import {DEFAULT_STATE, MAIN_COLORS, serializePlayground, type Look} from '../playground/model';
 import {oklchToHex} from '../playground/readability';
 
@@ -35,6 +35,17 @@ const WHAT: Record<string, string> = {
   'destructive-foreground': 'Text on delete buttons', 'success-foreground': 'Text on a success fill', 'warning-foreground': 'Text on a warning fill', 'info-foreground': 'Text on an info fill',
   'chart-1': 'Charts, series 1', 'chart-2': 'Charts, series 2', 'chart-3': 'Charts, series 3', 'chart-4': 'Charts, series 4', 'chart-5': 'Charts, series 5',
 };
+/** The same in a word or two, for on the shade itself. The most telling one comes first. */
+const SHORT: readonly (readonly [role: string, word: string])[] = [
+  ['primary', 'Buttons'], ['primary-text', 'Links'], ['ring', 'Focus ring'], ['primary-text-hover', 'Link hover'],
+  ['background', 'Page'], ['background-raised', 'Cards'], ['background-canvas', 'App shell'], ['foreground', 'Text'], ['foreground-secondary', 'Soft text'], ['foreground-tertiary', 'Quiet text'],
+  ['foreground-quaternary', 'Disabled text'], ['border-graphic', 'Strong lines'], ['background-sunken', 'Table heads'], ['secondary', 'Gray buttons'], ['secondary-hover', 'Button hover'], ['muted', 'Chips'], ['background-input-subtle', 'Quiet fields'],
+  ['destructive', 'Text, delete'], ['success', 'Text, icons'], ['warning', 'Text, icons'], ['info', 'Text, icons'],
+  ['chart-1', 'Charts'], ['chart-2', 'Charts'], ['chart-3', 'Charts'], ['chart-4', 'Charts'], ['chart-5', 'Charts'],
+];
+/** What a shade is mostly used for in one mode, or undefined when no part needs it. */
+export const shortUse = (shade: Shade, mode: Mode): string | undefined => SHORT.find(([role]) => shade.uses[mode].some(use => use.role === role))?.[1];
+
 const LABELS = {brand: 'Brand', gray: 'Grays', success: 'Success', warning: 'Warning', error: 'Error', info: 'Info'} as const;
 
 export function hexOf(css: string): string {
@@ -81,3 +92,23 @@ export const whatIs = (role: string) => WHAT[role]!;
 
 /** A look as the end of an address. The theme editor and the Colors page read the same one, so a link moves between them. */
 export const lookSearch = (look: Look) => serializePlayground({...DEFAULT_STATE, look});
+
+/** The most of a hue a screen can show at this lightness, up to `c`. */
+function shown(l: number, c: number, h: number): string {
+  for (let chroma = c; chroma > 0; chroma -= 0.004) {
+    const hex = oklchToHex({l, c: chroma, h});
+    if (hex) return hex;
+  }
+  return oklchToHex({l, c: 0, h})!;
+}
+
+/** Where a color is on the wheel, and how light and strong it is. A gray has no place on it, so it starts from the Kit's own. */
+export function wheelOf(hex: string): {l: number; c: number; h: number} {
+  const {l, c, h} = hexToOklch(hex);
+  return c < 0.03 ? {l: 0.52, c: 0.16, h} : {l, c, h};
+}
+/** The same color with another hue: as light, and as strong as that hue can be. */
+export const withHue = ({l, c}: {l: number; c: number}, hue: number) => shown(l, c, hue);
+
+/** A gray with a little of a color in it, so pages and lines belong to the brand. */
+export const grayLike = (hex: string) => shown(0.6, Math.min(0.016, hexToOklch(hex).c), hexToOklch(hex).h);

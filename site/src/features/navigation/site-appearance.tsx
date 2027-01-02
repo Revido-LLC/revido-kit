@@ -1,33 +1,30 @@
 'use client';
 
-import {useState} from 'react';
-import {Button, Icon, Popover, PopoverTrigger} from '@revido/kit';
-import {SwatchBook} from 'lucide-react';
-import {BrandGuideDialog} from '../brand/brand-guide';
+import {useState, type ComponentProps} from 'react';
+import {Button, PopoverTrigger} from '@revido/kit';
+import type {BrandGuideDialog} from '../brand/brand-guide';
+import {laterPart} from '../loading/later-part';
 import {useStudio} from '../studio/provider';
-import {AppearancePanel} from './appearance-panel';
+import type {AppearancePopoverProps} from './appearance-popover';
+
+const usePopover = laterPart<AppearancePopoverProps>(() => import('./appearance-popover').then(({AppearancePopover}) => AppearancePopover));
+const useGuide = laterPart<ComponentProps<typeof BrandGuideDialog>>(() => import('../brand/brand-guide').then(({BrandGuideDialog: Dialog}) => Dialog), {isRare: true});
 
 export function SiteAppearance() {
-  const {brand, setBrand, theme, toggleTheme} = useStudio();
+  const {brand, setBrand} = useStudio();
   const [open, setOpen] = useState(false);
   const [adjusting, setAdjusting] = useState(false);
+  const popover = usePopover();
+  const guide = useGuide();
 
   return <>
-    <PopoverTrigger isOpen={open} onOpenChange={setOpen}>
+    <PopoverTrigger isOpen={open} onOpenChange={next => next ? popover.open(() => {setOpen(true); guide.prepare();}) : setOpen(false)}>
       <Button variant="ghost" size="icon" className="appearance-toggle" aria-label="Customize site theme">
-        <Icon as={SwatchBook} />
+        <span aria-hidden="true" className="theme-dots"><i /><i /><i /><i /></span>
       </Button>
       {/* Theme changes can cancel an exit animation before it releases focus. */}
-      {open && <Popover aria-label="Site appearance" size="md" placement="bottom end">
-        <div className="site-appearance-content">
-          <div>
-            <h2>Site appearance</h2>
-            <p>Try a Kit theme across this site.</p>
-          </div>
-          <AppearancePanel brand={brand} setBrand={setBrand} theme={theme} toggleTheme={toggleTheme} onFineTune={() => {setOpen(false); setAdjusting(true);}} />
-        </div>
-      </Popover>}
+      {open && popover.render({onFineTune: () => {setOpen(false); guide.open(() => setAdjusting(true));}, onOpenEditor: () => setOpen(false)})}
     </PopoverTrigger>
-    <BrandGuideDialog isOpen={adjusting} onOpenChange={setAdjusting} value={brand} onChange={setBrand} />
+    {guide.render({isOpen: adjusting, onOpenChange: setAdjusting, value: brand, onChange: setBrand})}
   </>;
 }

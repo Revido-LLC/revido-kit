@@ -14,6 +14,10 @@ describe("exampleComponent", () => {
     const file = build('const [open, setOpen] = useState(false);\n\n<Button onPress={() => setOpen(!open)}><Trash2 /> {label}</Button>');
     expect(file).toBe('"use client";\n\n// Docs\n// Supply your own: label\nimport { Button } from "@revido/kit";\nimport { Trash2 } from "lucide-react";\nimport { useState } from "react";\n\nexport function Example() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <Button onPress={() => setOpen(!open)}><Trash2 /> {label}</Button>\n  );\n}\n');
   });
+  it("imports a name that is only a type as a type", () => {
+    const file = exampleComponent("const [file, setFile] = useState<Attachment | null>(null);\n<Button onPress={() => setFile(null)}>A</Button>", { header: "", own: { name: "Button", path: "@revido/kit" }, sources: new Map([...sources, ["Attachment", "@revido/kit"]]) });
+    expect(file).toContain('import { Button, type Attachment } from "@revido/kit";');
+  });
   it("turns comments between elements into JSX comments", () => {
     const file = build("// first\n<Button>A</Button>\n\n// second\n<Button>B</Button>");
     expect(file).toContain("{/* first */}");

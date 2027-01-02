@@ -42,8 +42,8 @@ export const { meta, examples } = defineExamples(
         <section aria-labelledby="team-heading" className="flex w-full flex-col gap-3">
           <SectionHeading headingId="team-heading" title="Team" count={2} description="People who can open this project." actions={<Button size="sm" variant="outline"><Plus aria-hidden />Invite</Button>} />
           <Card padding="md">
-            <PersonName name="Ada Lovelace" description="Engineering lead" />
-            <PersonName name="Grace Hopper" description="Product designer" />
+            <PersonName name="Nora Lind" description="Engineering lead" />
+            <PersonName name="Priya Nair" description="Product designer" />
           </Card>
         </section>
       ),

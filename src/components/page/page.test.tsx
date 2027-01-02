@@ -18,7 +18,7 @@ beforeEach(() => {
   desktop = true;
   vi.stubGlobal("matchMedia", (query: string) => ({
     get matches() {
-      return query.includes("768px") ? desktop : false;
+      return query.includes("48rem") ? desktop : false;
     },
     media: query,
     addEventListener: (_: string, cb: () => void) => listeners.add(cb),
@@ -97,7 +97,7 @@ describe("PageBar", () => {
   });
   it("aligns its breadcrumb gutter with the shell content at both breakpoints", () => {
     render(<Shell />);
-    expect(screen.getByRole("banner").firstElementChild).toHaveClass("ps-4", "md:px-6");
+    expect(screen.getByRole("banner").firstElementChild).toHaveClass("ps-4", "at-md:px-6");
   });
   it("titles every page: the last crumb is the h1 even without a PageHeader", () => {
     render(<Shell crumbs={[{ label: "Settings", href: "/settings" }, { label: "Appearance" }]} />);
@@ -142,8 +142,8 @@ describe("PageBar", () => {
     render(<Shell crumbs={[{ label: "Proposals", href: "/proposals" }, { label: "New proposal" }]} />);
     const back = screen.getByRole("link", { name: "Back to Proposals" });
     expect(back).toHaveAttribute("href", "/proposals");
-    expect(back.className).toContain("md:hidden");
-    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveClass("hidden", "md:block");
+    expect(back.className).toContain("at-md:hidden");
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveClass("hidden", "at-md:block");
   });
 
   it("uses the PageHeader title and count; the count badge has a spoken label", () => {
@@ -521,5 +521,21 @@ describe("PageSummary", () => {
   it("renders nothing without items", () => {
     const { container } = render(<PageSummary items={[]} />);
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("PageBar landmark and room", () => {
+  it("is the banner of the page by its element alone, so inside main it is none", () => {
+    const { container } = render(<PageProvider><PageBar crumbs={[{ label: "Deals" }]} /></PageProvider>);
+    const bar = container.querySelector("[data-slot=page-bar]")!;
+    expect(bar.tagName).toBe("HEADER");
+    expect(bar).not.toHaveAttribute("role");
+  });
+  it("gives its controls a row of their own instead of hiding them", () => {
+    const { container } = render(<Shell><PageHeader title="Deals" secondaryActions={[{ label: "Export" }]} /></Shell>);
+    const slot = container.querySelector("[data-slot=page-bar-actions]")!;
+    expect(slot).toHaveClass("flex-wrap");
+    expect(slot).not.toHaveClass("overflow-x-auto");
+    expect(container.querySelector("[data-slot=page-bar]")!.firstElementChild).toHaveClass("flex-wrap", "min-h-(--header-height)");
   });
 });

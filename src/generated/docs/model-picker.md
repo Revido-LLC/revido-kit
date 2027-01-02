@@ -50,6 +50,32 @@ offers several models; a fixed model needs only a text label.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { ModelPicker } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [model, setModel] = useState("fast");
+
+  return (
+    <ModelPicker
+      value={model}
+      onChange={setModel}
+      models={[
+        { id: "fast", label: "Fast", vendor: "Example", description: "Short questions" },
+        { id: "thorough", label: "Thorough", vendor: "Example", description: "Long documents" },
+      ]}
+    />
+  );
+}
+```
+
 ## Examples
 
 ### Model choices
@@ -144,7 +170,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -332,7 +358,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `model-picker/model-choices` — Eight models across four vendors with search. The surrounding card owns the inset. (documented: Prop models is not a literal or binding.)
+- `model-picker/sample` — A short, complete ModelPicker.
 
 ## Unsupported props
 

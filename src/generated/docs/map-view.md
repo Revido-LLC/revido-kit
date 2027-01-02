@@ -46,6 +46,24 @@ every map created. Google's logo and terms stay visible, as its terms require.
 | `onPress` | `((at: LatLng) => void)` |  | Called with the place someone pressed on the map itself, not on a marker. |
 | `showTraffic` | `boolean` | `false` | Draw live traffic on the roads. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { MapView, MapProvider, MapMarker } from "@revido/kit/map";
+
+export function Example() {
+  return (
+    <MapProvider apiKey="your-maps-key" mapId="your-map-id">
+      <MapView label="Delivery stops" defaultCenter={{ lat: 52.37, lng: 4.9 }} defaultZoom={12}>
+        <MapMarker position={{ lat: 52.37, lng: 4.9 }} label="Warehouse" number={1} />
+      </MapView>
+    </MapProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Delivery day
@@ -123,7 +141,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/map`
 
@@ -246,7 +264,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `map-view/delivery-day` — Eighteen numbered stops with a start, an end, the route and live traffic. Put one MapProvider with your key and map ID around the app. For a line that follows the roads, pass the encoded polyline of your routing service to MapRoute instead of points. (documented: Prop apiKey is not a literal or binding.)
+- `map-view/sample` — A short, complete MapView.
 
 ## Unsupported props
 

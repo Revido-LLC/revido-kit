@@ -166,4 +166,16 @@ describe("EditableTitle", () => {
     const view = render(<EditableTitle mode="input" truncate disabled value="A very long locked name" onChange={() => {}} />);
     expect(view.container.querySelector('[data-slot="editable-title-ellipsis"]')).toHaveClass("opacity-50");
   });
+
+  it("follows the alignment of the text around it, and its own when it has one", () => {
+    for (const mode of ["clickToEdit", "input"] as const) {
+      const { rerender } = render(<EditableTitle mode={mode} value="Website" aria-label="Name" onChange={() => {}} />);
+      const title = () => screen.getByRole(mode === "input" ? "textbox" : "button");
+      expect(title()).toHaveClass("[text-align:inherit]");
+      rerender(<EditableTitle mode={mode} align="end" value="Website" aria-label="Name" onChange={() => {}} />);
+      expect(title()).toHaveClass("text-end");
+      expect(title()).not.toHaveClass("[text-align:inherit]");
+      cleanup();
+    }
+  });
 });

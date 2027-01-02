@@ -1,6 +1,6 @@
 # ColorPicker
 
-> A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
+> A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.
 
 - Status: **beta**
 - Category: Forms
@@ -12,6 +12,8 @@ and optional presets. Use for choosing an arbitrary color in a theme or
 appearance editor; use Select for named categories and Badge for status.
 
 Enter / Space opens, arrow keys adjust color channels, and Escape closes.
+`inline` shows the same controls in the page, for a panel that is about the color.
+
 The controlled API accepts and emits hex strings; React Aria supplies the
 color descriptions and keyboard behavior for each channel.
 
@@ -37,13 +39,14 @@ color descriptions and keyboard behavior for each channel.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `aria-label` (required) | `string` |  | Accessible name for the swatch trigger and its popover. |
+| `aria-label` (required) | `string` |  | Accessible name for the swatch trigger and its popover, or for the group of controls with `inline`. |
 | `onChange` (required) | `(hex: string) => void` |  | Called with an uppercase six-digit hex string when a color is picked. |
 | `value` (required) | `string` |  | Current color as a hex string. |
-| `className` | `string` |  | Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
-| `isDisabled` | `boolean` |  | Disables the swatch trigger. |
+| `className` | `string` |  | Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
+| `inline` | `boolean` | `false` | Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`, `variant`, `onOpenChange` and `ref` are about the button and do nothing then. |
+| `isDisabled` | `boolean` |  | Disables the swatch trigger, or the controls with `inline`. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when the popover opens or closes, for example to return focus to the content being edited. |
-| `presets` | `string[]` |  | Optional hex colors offered as quick picks inside the popover. |
+| `presets` | `string[]` |  | Optional hex colors offered as quick picks under the other controls. |
 | `size` | `ControlSize` | `"md"` | Control size for the color picker; choose a compact size in dense layouts or a larger size for touch targets. |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for the color picker; choose the variant that matches its context and emphasis. |
 
@@ -67,6 +70,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />
+```
+
+### In the page
+
+`inline` shows the controls without a button and a popover, for a settings panel that is about the color.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<ColorPicker inline aria-label="Accent color" value={color} onChange={setColor} presets={brandColors} />
 ```
 
 ### Client brand color
@@ -116,15 +129,20 @@ Usage fragment · Supply the application values shown below.
       "items": {
         "type": "string"
       },
-      "description": "Optional hex colors offered as quick picks inside the popover."
+      "description": "Optional hex colors offered as quick picks under the other controls."
+    },
+    "inline": {
+      "type": "boolean",
+      "description": "Shows the controls in the page itself, without a button and a popover, such as in a settings panel, as wide as its place. `size`,\n`variant`, `onOpenChange` and `ref` are about the button and do nothing then.",
+      "default": false
     },
     "className": {
       "type": "string",
-      "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
+      "description": "Classes for the swatch trigger, or for the group of controls with `inline`. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
     },
     "isDisabled": {
       "type": "boolean",
-      "description": "Disables the swatch trigger."
+      "description": "Disables the swatch trigger, or the controls with `inline`."
     },
     "size": {
       "type": "string",

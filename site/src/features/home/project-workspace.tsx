@@ -70,13 +70,13 @@ export function ProjectWorkspace() {
   return (
     <section id="curated-example" aria-label="Website refresh project" className="flex min-w-0 rounded-card border border-border-subtle bg-sidebar shadow-card">
       <SidebarProvider>
-        <Sidebar aria-label="Project workspace">
+        <Sidebar role="region" aria-label="Project workspace">
           <SidebarHeader>
             <RevidoMark size={18} className="group-data-rail/sidebar:hidden" />
             <span className="min-w-0 flex-1 truncate text-sm font-semibold group-data-rail/sidebar:hidden">Project workspace</span>
             <SidebarToggle />
           </SidebarHeader>
-          <SidebarContent>
+          <SidebarContent aria-label="Pages of the project workspace">
             <SidebarGroup label="Views">
               <SidebarItem icon={<Icon as={LayoutDashboard} size="sm" />} isActive={view === 'overview'} onPress={() => setView('overview')}>Overview</SidebarItem>
               <SidebarItem icon={<Icon as={ListTodo} size="sm" />} isActive={view === 'tasks'} onPress={() => setView('tasks')}>Tasks</SidebarItem>
@@ -150,8 +150,8 @@ export function ProjectWorkspace() {
                   <div><dt className="text-foreground-secondary">Owner</dt><dd>{editing.owner}</dd></div>
                   <div><dt className="text-foreground-secondary">Due</dt><dd>{editing.due}</dd></div>
                 </dl>
-                <TextField name="name" label="Task name" defaultValue={editing.name} isRequired autoFocus />
-                <Select name="status" label="Status" items={statusOptions} defaultSelectedKey={editing.status} isRequired />
+                <TextField name="name" label="Task name" defaultValue={editing.name} isRequired hideRequiredMark autoFocus />
+                <Select name="status" label="Status" items={statusOptions} defaultSelectedKey={editing.status} isRequired hideRequiredMark />
               </SheetBody>
               <SheetFooter>
                 <SheetClose />

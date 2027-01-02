@@ -19,7 +19,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 ## Find a component
 
 - `npx @revido/kit find <words>` searches the installed Kit; `npx @revido/kit docs <Component>` prints its page. Both read the version in node_modules.
-- `npx @revido/kit init` sets up an app: stylesheet, lint rules, provider and check script. `npx @revido/kit check` scores how far the app uses the Kit, lists each place that does not with its fix, and fails on new ones.
+- `npx @revido/kit init --yes` sets up an app: the package, stylesheet, lint rules, provider and check script. `npx @revido/kit check` scores how far the app uses the Kit, lists each place that does not with its fix, and fails on new ones.
 - `@revido/kit/skill/references/components.md` lists when to use, and when not to use, every component.
 
 ## Tokens
@@ -56,7 +56,7 @@ fill that grows across the button while you hold.
 - [Checkbox](https://kit.revido.co/components/checkbox.md): 18px checkbox with a defined resting outline and an accent fill when selected. A dash shows a mixed selection.
 - [CheckboxGroup](https://kit.revido.co/components/checkbox-group.md): A labelled set of checkboxes whose selected `value`s are one string array.
 - [CheckboxIndicator](https://kit.revido.co/components/checkbox-indicator.md): Check / dash glyph for a checkbox box — used by DataTable selection slots.
-- [ColorPicker](https://kit.revido.co/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
+- [ColorPicker](https://kit.revido.co/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.
 - [ComboBox](https://kit.revido.co/components/combo-box.md): Text input with a filtered option list, same rows as Select, an empty state and an async mode.
 - [CountrySelect](https://kit.revido.co/components/country-select.md) [beta]: Searchable country picker: the flag shows on every option and before the selected name; the value is an ISO 3166-1 alpha-2 code and names are localized.
 - [CurrencyField](https://kit.revido.co/components/currency-field.md) [beta]: Amount field for a currency or a plain unit: groups digits while you type, reports a number on every edit, and never turns a text it refuses into another number.
@@ -89,10 +89,11 @@ fill that grows across the button while you hold.
 - [Radio](https://kit.revido.co/components/radio.md): One option of a RadioGroup: a 16px circle that fills cobalt with a white dot
 when selected.
 - [RadioCard](https://kit.revido.co/components/radio-card.md) [beta]: Radio options as cards with a leading logo, a title, a description and a trailing price.
-- [RadioCardGroup](https://kit.revido.co/components/radio-card-group.md) [beta]: A RadioGroup whose options are full-width cards (`RadioCard`).
+- [RadioCardGroup](https://kit.revido.co/components/radio-card-group.md) [beta]: A RadioGroup whose options are cards (`RadioCard`), stacked or side by side
+(`orientation="horizontal"`).
 - [RadioGroup](https://kit.revido.co/components/radio-group.md): Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.
-- [RadioGroupItem](https://kit.revido.co/components/radio-group-item.md): Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
-paired with a sibling `<label htmlFor>`).
+- [RadioGroupItem](https://kit.revido.co/components/radio-group-item.md): Radix-compatible name for `Radio` (`<RadioGroupItem value id />`
+with your own `<label htmlFor>`).
 - [RangeCalendar](https://kit.revido.co/components/range-calendar.md): Calendar for picking a start and end date: cobalt caps at the ends joined
 by a soft cobalt band (previewed while you hover after the first click).
 - [RecipientField](https://kit.revido.co/components/recipient-field.md) [beta]: One line of people with an e-mail address, as chips.
@@ -203,12 +204,12 @@ property slots.
 - [StatusIcon](https://kit.revido.co/components/status-icon.md): Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.
 - [StatusLabel](https://kit.revido.co/components/status-label.md): Status icon + status name — the standard way to show a work item's status.
 - [Table](https://kit.revido.co/components/table.md): A plain semantic table with the same light header band and rows as DataTable and DataGrid.
-- [TableBody](https://kit.revido.co/components/table-body.md): TableBody is a part of Table.
-- [TableCell](https://kit.revido.co/components/table-cell.md): TableCell is a part of Table.
-- [TableFooter](https://kit.revido.co/components/table-footer.md): TableFooter is a part of Table.
-- [TableHead](https://kit.revido.co/components/table-head.md): TableHead is a part of Table.
-- [TableHeader](https://kit.revido.co/components/table-header.md): TableHeader is a part of Table.
-- [TableRow](https://kit.revido.co/components/table-row.md): TableRow is a part of Table.
+- [TableBody](https://kit.revido.co/components/table-body.md): The data rows of a Table.
+- [TableCell](https://kit.revido.co/components/table-cell.md): One value in a row of a Table.
+- [TableFooter](https://kit.revido.co/components/table-footer.md): The closing rows of a Table, for totals.
+- [TableHead](https://kit.revido.co/components/table-head.md): The name of a column.
+- [TableHeader](https://kit.revido.co/components/table-header.md): The header rows of a Table: one TableRow with a TableHead for each column.
+- [TableRow](https://kit.revido.co/components/table-row.md): One row of a Table, with the same hover and selected tint as a DataTable row.
 - [TableTitle](https://kit.revido.co/components/table-title.md): First cell of a row that carries two lines: the title, a Link or text, over a quieter detail.
 - [Timeline](https://kit.revido.co/components/timeline.md): Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.
 - [TimelineItem](https://kit.revido.co/components/timeline-item.md): Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list.
@@ -266,12 +267,12 @@ at a specific image (`index`).
 Space or ArrowDown.
 - [OverlayHost](https://kit.revido.co/components/overlay-host.md): Portal boundary that keeps Kit overlays inside a foreign modal's content.
 - [Peek](https://kit.revido.co/components/peek.md): Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset.
-- [PeekBody](https://kit.revido.co/components/peek-body.md): PeekBody is a part of Peek.
-- [PeekClose](https://kit.revido.co/components/peek-close.md): PeekClose is a part of Peek.
-- [PeekDescription](https://kit.revido.co/components/peek-description.md): PeekDescription is a part of Peek.
-- [PeekFooter](https://kit.revido.co/components/peek-footer.md): PeekFooter is a part of Peek.
-- [PeekHeader](https://kit.revido.co/components/peek-header.md): PeekHeader is a part of Peek.
-- [PeekTitle](https://kit.revido.co/components/peek-title.md): PeekTitle is a part of Peek.
+- [PeekBody](https://kit.revido.co/components/peek-body.md): The content of a Peek.
+- [PeekClose](https://kit.revido.co/components/peek-close.md): A button that closes the Peek, for a Cancel or Done in its footer.
+- [PeekDescription](https://kit.revido.co/components/peek-description.md): One line under the title of a Peek, read out as its description.
+- [PeekFooter](https://kit.revido.co/components/peek-footer.md): Actions at the bottom of a Peek, under a line: open the full record, or save.
+- [PeekHeader](https://kit.revido.co/components/peek-header.md): Top row of a Peek: the title, the description and the actions beside them.
+- [PeekTitle](https://kit.revido.co/components/peek-title.md): Names the record in a Peek, and names the panel for screen readers.
 - [Popover](https://kit.revido.co/components/popover.md): Floating panel anchored to a trigger for quick edits, pickers and previews.
 - [PopoverTrigger](https://kit.revido.co/components/popover-trigger.md): Opens a `Popover` placed after its trigger.
 - [RecordCommentStream](https://kit.revido.co/components/record-comment-stream.md): One chronological conversation after the record body: quiet interleaved events, expandable history, composer last.
@@ -295,7 +296,7 @@ added automatically), the second the nested `Menu`.
 
 - [Breadcrumbs](https://kit.revido.co/components/breadcrumbs.md): Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu.
 - [Command](https://kit.revido.co/components/command.md): Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
-- [CommandDialog](https://kit.revido.co/components/command-dialog.md): The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+- [CommandDialog](https://kit.revido.co/components/command-dialog.md): The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.
 - [CommandEmpty](https://kit.revido.co/components/command-empty.md): Shown when nothing matches the search.
 - [CommandGroup](https://kit.revido.co/components/command-group.md): A titled group of items (`heading` renders as a small label).
 - [CommandInput](https://kit.revido.co/components/command-input.md): The search field (36px row with a search icon).
@@ -349,7 +350,7 @@ side.
 - [AppFrame](https://kit.revido.co/components/app-frame.md) [beta]: The outer layout of an app: a sidebar beside the page, edge to edge or as one raised sheet, from the theme.
 - [AuthLayout](https://kit.revido.co/components/auth-layout.md) [beta]: Responsive sign-in and setup frame with readable form widths and consistent spacing between panels.
 - [Card](https://kit.revido.co/components/card.md): Surface that groups related content: 8px radius, border, soft shadow in light mode.
-- [CardAction](https://kit.revido.co/components/card-action.md): Top-right slot in a CardHeader for a button or menu.
+- [CardAction](https://kit.revido.co/components/card-action.md): Top-right slot in a CardHeader for a button, menu or status.
 - [CardContent](https://kit.revido.co/components/card-content.md): Main body of a Card.
 - [CardDescription](https://kit.revido.co/components/card-description.md): Secondary line under the CardTitle.
 - [CardFooter](https://kit.revido.co/components/card-footer.md): Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
@@ -367,9 +368,10 @@ side.
 - [KanbanCardTags](https://kit.revido.co/components/kanban-card-tags.md): Wrapping row for the priority badge and tags.
 - [KanbanCardTitle](https://kit.revido.co/components/kanban-card-title.md): Card title: body text, clamped to two lines.
 - [KanbanColumn](https://kit.revido.co/components/kanban-column.md): A status lane with a labelled header and independently scrolling body.
-- [KanbanEmptyState](https://kit.revido.co/components/kanban-empty-state.md): Empty lane hint or creation action; drop feedback takes precedence over the action.
+- [KanbanEmptyState](https://kit.revido.co/components/kanban-empty-state.md): Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.
 - [KitProvider](https://kit.revido.co/components/kit-provider.md): Root context for Kit messages, locale, navigation, icons and motion.
 - [KitThemeScope](https://kit.revido.co/components/kit-theme-scope.md) [beta]: Apply one Kit theme to a region and the overlays it opens.
+- [KitViewportScope](https://kit.revido.co/components/kit-viewport-scope.md) [beta]: Lets an app shown in a part of a page take its layout from the width of that part.
 - [MapSplit](https://kit.revido.co/components/map-split.md) [beta]: A list and a map of the same places: side by side from 1024 px, one at a time with a switch on smaller screens. The map needs your own Google Maps key; without one it shows a designed “not set up” state, as the live examples here do. Import: `import { MapSplit } from "@revido/kit/map";`
 - [Page](https://kit.revido.co/components/page.md): The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.
 - [PageBar](https://kit.revido.co/components/page-bar.md): The app shell's compact top bar: breadcrumb trail ending in the page title (the
@@ -391,7 +393,7 @@ one (a layout's header under a page's header).
 - [PageTitle](https://kit.revido.co/components/page-title.md): Names the page in the `PageBar` (title, count, accessory, ancestors) and
 renders nothing — for record pages whose body shows its own record heading
 (an editable title, a hero).
-- [PropertyGrid](https://kit.revido.co/components/property-grid.md): One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
+- [PropertyGrid](https://kit.revido.co/components/property-grid.md): One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
 - [RecordSection](https://kit.revido.co/components/record-section.md): Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step.
 - [ResizableGroup](https://kit.revido.co/components/resizable-group.md) [beta]: Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.
 - [ResizableHandle](https://kit.revido.co/components/resizable-handle.md) [beta]: The divider between panels: a 1px line with a grip, a 12px-wide hit area and

@@ -9,7 +9,8 @@
 
 The outer layout of an app: navigation beside the content. The theme's `frame` value sets the look. By default
 the content is edge to edge; with an `inset` it is one raised sheet on the frame background, with its own
-corners, a soft ring and a shadow. Below `md` the content always fills the screen.
+corners, a soft ring and a shadow. Below `md` the content always fills the screen. Inside a `KitViewportScope` `md` is
+the width of that region.
 
 It fills a flex parent that has a height (`<div className="flex h-dvh">`), inside `SidebarProvider`. It adds no
 header or padding of its own. The content scrolls inside the sheet, so sticky headers stick to its top. Use it once per app; not for a panel inside a page (use Card).
@@ -38,6 +39,24 @@ header or padding of its own. The content scrolls inside the sheet, so sticky he
 | `sidebar` | `ReactNode` |  | App navigation at the starting side, normally a `Sidebar`. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { AppFrame, SidebarProvider, Sidebar, SidebarContent, SidebarItem, PageContent, Page, PageHeader } from "@revido/kit";
+
+export function Example() {
+  return (
+    <SidebarProvider>
+      <AppFrame sidebar={<Sidebar aria-label="Main"><SidebarContent><SidebarItem href="/projects" isActive>Projects</SidebarItem></SidebarContent></Sidebar>}>
+        <PageContent><Page><PageHeader title="Projects" /></Page></PageContent>
+      </AppFrame>
+    </SidebarProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Edge to edge
@@ -65,7 +84,7 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 // The theme sets the look; the app's code stays the same.
-createTheme({ name: "acme", surface: { page: 0 }, frame: { inset: 8, radius: 16 }, sidebar: { current: "raised" } });
+createTheme({ name: "willow", surface: { page: 0 }, frame: { inset: 8, radius: 16 }, sidebar: { current: "raised" } });
 ```
 
 ### Beside the icon rail
@@ -98,7 +117,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -153,7 +172,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `app-frame/edge-to-edge` — The default look: the page fills everything beside the sidebar and scrolls on its own. (documented: Element div is outside the Kit catalog.)
+- `app-frame/sample` — A short, complete AppFrame.
 
 ## Unsupported props
 

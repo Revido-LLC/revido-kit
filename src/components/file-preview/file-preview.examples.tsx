@@ -8,7 +8,10 @@ const image = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http:
 const text = "data:text/plain;charset=utf-8," + encodeURIComponent("Order 1042\nQuantity: 3\nDelivery: Friday");
 
 export const { meta, examples } = defineExamples({
-  component: "FilePreview", category: "data-display", status: "stable",
+  component: "FilePreview",
+  samples: {
+    FilePreview: `<FilePreview src="/files/report.pdf" name="report.pdf" type="application/pdf" maxPages={3} />`,
+  }, category: "data-display", status: "stable",
   keyboard: ["Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons.", "Without a PDF loader the browser's own viewer handles keys inside its frame."],
   description: "In-app previewer for PDFs (browser viewer, or full pages with zoom once setPdfLoader is called), images (click to zoom), video, audio and text.",
   whenToUse: ["Previewing an attachment or uploaded file inside a Dialog or pane without leaving the app."],

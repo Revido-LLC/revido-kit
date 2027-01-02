@@ -31,7 +31,7 @@ describe("FileDropZone", () => {
     choose(container, files);
     expect(onFiles).toHaveBeenCalledExactlyOnceWith(files);
     expect(screen.queryByRole("alert")).toBeNull();
-    expect(screen.getByRole("button", { name: "Choose files for Attachments" })).toHaveAccessibleDescription(/Accepted: .pdf.*Maximum 10 bytes/);
+    expect(screen.getByRole("button", { name: "Choose files for Attachments" })).toHaveAccessibleDescription(/Accepted: .pdf.*Maximum 10 B per file/);
   });
   it("rejects an invalid batch atomically and clears errors after a valid selection", () => {
     const onFiles = vi.fn();
@@ -39,11 +39,21 @@ describe("FileDropZone", () => {
     choose(container, [buildFile("valid.png", "image/png"), buildFile("bad.pdf", "application/pdf", 6)]);
     expect(onFiles).not.toHaveBeenCalled();
     expect(screen.getByRole("alert", { name: "Attachments errors" })).toHaveTextContent("bad.pdf: file type is not accepted");
-    expect(screen.getByRole("alert")).toHaveTextContent("bad.pdf: exceeds the 5 byte size limit");
+    expect(screen.getByRole("alert")).toHaveTextContent("bad.pdf: larger than 5 B.");
     expect(screen.getByRole("button", { name: "Choose files for Attachments" })).toHaveAccessibleDescription(/bad.pdf/);
     choose(container, [buildFile("valid.png", "image/png", 5)]);
     expect(onFiles).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("alert")).toBeNull();
+  });
+  it("writes the size limit as people read it, also in an app that still translates the earlier messages", () => {
+    const zone = <FileDropZone label="Import" maxSize={5_000_000} onFiles={vi.fn()} />;
+    const { rerender } = render(<KitProvider motion={false} locale="en-US">{zone}</KitProvider>);
+    const button = () => screen.getByRole("button", { name: "Choose files for Import" });
+    expect(button()).toHaveAccessibleDescription("All file types. Maximum 5 MB per file.");
+    rerender(<KitProvider motion={false} messages={{ "Maximum {maxSize} bytes per file.": "Maximaal {maxSize} bytes." }}>{zone}</KitProvider>);
+    expect(button()).toHaveAccessibleDescription("All file types. Maximaal 5000000 bytes.");
+    rerender(<KitProvider motion={false} messages={{ "Maximum {maxSize} bytes per file.": "Maximaal {maxSize} bytes.", "Maximum {size} per file.": "Maximaal {size}." }}>{zone}</KitProvider>);
+    expect(button()).toHaveAccessibleDescription("All file types. Maximaal 5 MB.");
   });
   it("enforces single selection and ignores canceled selections", () => {
     const onFiles = vi.fn();

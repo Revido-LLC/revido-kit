@@ -10,8 +10,10 @@
  *
  *   scroll-fade-y     The same for a region that scrolls up and down.
  *
- * The fades are scroll-driven animations (no JS); browsers without scroll
- * timelines (Firefox today) simply show no fade.
+ * The fades are scroll-driven animations (no JS). In a browser without scroll
+ * timelines the Kit's own components set them with `useScrollFade`; an element
+ * of an app with only the class shows no fade there, or sets --kit-fade-start
+ * and --kit-fade-end itself.
  */
 
 @property --kit-fade-start {
@@ -48,30 +50,63 @@
   --safe-bottom: max(0px, env(safe-area-inset-bottom, 0px) - var(--keyboard));
 }
 
+/*
+ * The place and look of a panel that floats --panel-inset from the edges of the screen, and further in where a notch or
+ * home bar is. Only variables: the panel names the ones it uses, so classes of an app still win. Goes with `screen-insets`.
+ * With --drawer-flush 1 the panel fills the screen from edge to edge: --panel-open is then 0 instead of very large, which
+ * takes away the gap, the corners and the line, and the room for the notch is inside the panel instead of around it.
+ */
+@utility panel-insets {
+  --panel-inset: var(--drawer-inset);
+  --panel-open: calc((1 - var(--drawer-flush, 0)) * 9999px);
+  --panel-gap: min(var(--panel-inset), var(--panel-open));
+  --panel-top: min(max(var(--panel-inset), var(--safe-top)), var(--panel-open));
+  --panel-right: min(max(var(--panel-inset), var(--safe-right)), var(--panel-open));
+  --panel-bottom: min(max(var(--panel-inset), var(--safe-bottom)), var(--panel-open));
+  --panel-left: min(max(var(--panel-inset), var(--safe-left)), var(--panel-open));
+  --panel-pad-top: max(0px, var(--safe-top) - var(--panel-open));
+  --panel-pad-right: max(0px, var(--safe-right) - var(--panel-open));
+  --panel-pad-bottom: max(0px, var(--safe-bottom) - var(--panel-open));
+  --panel-pad-left: max(0px, var(--safe-left) - var(--panel-open));
+  --panel-radius: min(var(--radius-dialog), var(--panel-open));
+  --panel-line: min(1px, var(--panel-open));
+}
+
+/* Both fades are 0 until something sets them, so the mask alone hides nothing. */
 @utility scroll-fade-x {
-  /* Without scroll timelines the animation would jump to its last frame (left fade only). */
-  @supports (animation-timeline: scroll()) {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--kit-fade-start),
+    #000 calc(100% - var(--kit-fade-end)),
+    transparent
+  );
+  /* The scroll starts at the right there, so the start of the fade does too. */
+  &:dir(rtl) {
     mask-image: linear-gradient(
-      to right,
+      to left,
       transparent,
       #000 var(--kit-fade-start),
       #000 calc(100% - var(--kit-fade-end)),
       transparent
     );
+  }
+  /* Without scroll timelines the animation would jump to its last frame (left fade only). */
+  @supports (animation-timeline: scroll()) {
     animation: kit-scroll-fade linear both;
     animation-timeline: scroll(self inline);
   }
 }
 
 @utility scroll-fade-y {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--kit-fade-start),
+    #000 calc(100% - var(--kit-fade-end)),
+    transparent
+  );
   @supports (animation-timeline: scroll()) {
-    mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      #000 var(--kit-fade-start),
-      #000 calc(100% - var(--kit-fade-end)),
-      transparent
-    );
     animation: kit-scroll-fade linear both;
     animation-timeline: scroll(self block);
   }
@@ -137,6 +172,112 @@
   }
 }
 
+/* sm, md, lg, max-sm and max-md that follow the KitViewportScope around an element. Without a scope they follow the window. */
+@custom-variant at-sm {
+  @media (width >= 40rem) {
+    &:not(:where([data-slot="kit-viewport-scope"] *)) {
+      @slot;
+    }
+  }
+  @container kit-viewport (width >= 40rem) {
+    @slot;
+  }
+}
+@custom-variant at-md {
+  @media (width >= 48rem) {
+    &:not(:where([data-slot="kit-viewport-scope"] *)) {
+      @slot;
+    }
+  }
+  @container kit-viewport (width >= 48rem) {
+    @slot;
+  }
+}
+@custom-variant at-lg {
+  @media (width >= 64rem) {
+    &:not(:where([data-slot="kit-viewport-scope"] *)) {
+      @slot;
+    }
+  }
+  @container kit-viewport (width >= 64rem) {
+    @slot;
+  }
+}
+@custom-variant below-sm {
+  @media (width < 40rem) {
+    &:not(:where([data-slot="kit-viewport-scope"] *)) {
+      @slot;
+    }
+  }
+  @container kit-viewport (width < 40rem) {
+    @slot;
+  }
+}
+
+@custom-variant below-md {
+  @media (width < 48rem) {
+    &:not(:where([data-slot="kit-viewport-scope"] *)) {
+      @slot;
+    }
+  }
+  @container kit-viewport (width < 48rem) {
+    @slot;
+  }
+}
+
+/* The variants below have a name because their selectors are long and their classes stand on every cell, card or field: written
+   out, they are a large part of the HTML that a server sends. */
+
+/* The states of a field that can be used and, for a hover or a press, changed. React Aria's own `hover:` and `focus:`
+   need its data attributes; these also work on a plain input. */
+@custom-variant field-hover {
+  @media (hover: hover) {
+    &:hover:not(:focus):not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly]) {
+      @slot;
+    }
+  }
+}
+@custom-variant field-active (&:active:not(:disabled):not([data-disabled]):not(:read-only):not([data-readonly]));
+@custom-variant field-focus (&:focus:not(:disabled):not([data-disabled]));
+@custom-variant field-focus-visible (&:focus-visible:not(:disabled):not([data-disabled]));
+
+/* The icons in a control that have no tone of their own. */
+@custom-variant plain-icon (& [data-slot="icon"][data-tone="default"]);
+/* A Badge that stands alone in the cell of a table. */
+@custom-variant cell-badge {
+  & > [data-slot="badge"] {
+    @slot;
+  }
+  & > [data-slot="data-table-value"] > [data-slot="badge"] {
+    @slot;
+  }
+}
+/* A value of a stacked row that another value with something to see follows. */
+@custom-variant before-meta (&:has(~ [data-narrow="meta"] > :not(:empty, [data-empty])));
+
+/* Set on a CardHeader. A title alone beside one button, or beside several: */
+@custom-variant title-by-action {
+  &:has(> [data-slot="card-action"]:not([data-several]) :is(button, a)):not(:has(> :not([data-slot="card-title"], [data-slot="card-action"]))) > [data-slot="card-title"] {
+    @slot;
+  }
+}
+@custom-variant title-by-actions {
+  &:has(> [data-slot="card-action"][data-several] :is(button, a)):not(:has(> :not([data-slot="card-title"], [data-slot="card-action"]))) > [data-slot="card-title"] {
+    @slot;
+  }
+}
+/* One action, or several, beside a title with a second line under it: */
+@custom-variant action-by-lines {
+  &:has(> [data-slot="card-title"]):has(> :not([data-slot="card-title"], [data-slot="card-action"])) > [data-slot="card-action"]:not([data-several]) {
+    @slot;
+  }
+}
+@custom-variant actions-by-lines {
+  &:has(> [data-slot="card-title"]):has(> :not([data-slot="card-title"], [data-slot="card-action"])) > [data-slot="card-action"][data-several] {
+    @slot;
+  }
+}
+
 @custom-variant row-actions-idle {
   @media (hover: hover) and (pointer: fine) {
     [data-slot="conversation-row"]:not(:hover, [data-focus-visible], [data-focus-visible-within]):not(:has([aria-expanded="true"])) & {
@@ -171,6 +312,47 @@
   &:has(:is([contenteditable="true"], input, textarea):focus) {
     --composer-ring: var(--ring);
   }
+}
+
+/* How far the invisible area to press of `touchTarget` and `touchTargetBlock` reaches: to 44px, and not past `--touch-reach`. */
+@utility touch-area {
+  inset: max(calc(var(--touch-reach, var(--size-step-11)) * -1), min(0px, calc((100% - var(--size-step-11)) / 2)));
+}
+@utility touch-strip {
+  height: clamp(0px, calc((var(--size-step-11) - 100%) / 2), var(--touch-reach, var(--size-step-11)));
+}
+
+/*
+ * Forced colors: Windows high contrast and the like, where the person picks the few colors a page may use.
+ *
+ * The browser takes every background and shadow away and keeps text, borders and icons. So a shape that is only a
+ * background disappears, and it says with one of these what it is. Without forced colors none of them does anything.
+ *
+ *   forced-mark    A neutral mark: a dot, a grip, the thumb of a switch.
+ *   forced-on      A mark that says "this much", "this one" or "on": the fill of a slider or a meter, a new-message dot.
+ *   forced-on-mark A mark on top of `forced-on`: the thumb of a switch that is on.
+ *   forced-track   The groove under a fill: a line around it.
+ *   forced-chosen  The chosen one of several things with text in them: a segment, a day, a row.
+ *   forced-data    A shape whose own color is the information: a series in a chart, a category, a color to pick. It keeps
+ *                  that color, with a line around it so it shows on any background.
+ */
+@utility forced-mark {
+  @media (forced-colors: active) { background-color: CanvasText; }
+}
+@utility forced-on {
+  @media (forced-colors: active) { background-color: Highlight; }
+}
+@utility forced-on-mark {
+  @media (forced-colors: active) { background-color: HighlightText; }
+}
+@utility forced-track {
+  @media (forced-colors: active) { outline: 1px solid CanvasText; }
+}
+@utility forced-chosen {
+  @media (forced-colors: active) { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+@utility forced-data {
+  @media (forced-colors: active) { forced-color-adjust: none; outline: 1px solid CanvasText; outline-offset: -1px; }
 }
 
 /* Chat widths apply to the article, so text, media and metadata share one limit. */

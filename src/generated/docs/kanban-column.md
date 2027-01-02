@@ -9,8 +9,9 @@
 
 A status lane with a labelled header and independently scrolling body.
 Width is the --kanban-column-width token, defaulting to 80 spacing units
-(320px in the Kit theme). Override the token for a whole board, not each
-column's width utility. App drag/drop refs and state are optional.
+(320px in the Kit theme). Directly in a board that is narrower than that, as on a
+small phone, it is less, so the edge of the next lane shows; a width of your own
+stays as it is. Override the token for a whole board, not each column's width utility. App drag/drop refs and state are optional.
 
 ## When to use
 
@@ -34,7 +35,7 @@ column's width utility. App drag/drop refs and state are optional.
 | `name` (required) | `string` |  | Column name, shown as its heading. |
 | `addAction` | `KanbanColumnAddAction` |  | Shows a + button that adds a card to this column. |
 | `bodyClassName` | `string` |  | Placement classes for the column's body. |
-| `children` | `ReactNode` |  | The cards, or a `KanbanEmptyState`. |
+| `children` | `ReactNode` |  | The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper. |
 | `isOver` | `boolean` | `false` | A card is dragged over the column: highlights its body. |
 | `secondaryCount` | `{ value: number \| string; label: string; }` |  | A different measure; its label is available to assistive tech and in a tooltip. |
 | `setNodeRef` | `((node: HTMLElement) => void)` |  | Attach the app's droppable ref to the column body. |
@@ -187,7 +188,7 @@ Usage fragment · Supply the application values shown below.
     },
     "children": {
       "x-kit": "node",
-      "description": "The cards, or a `KanbanEmptyState`."
+      "description": "The cards, 8px apart, or a `KanbanEmptyState`. Cards in a wrapper of your own are spaced by that wrapper."
     },
     "className": {
       "type": "string",

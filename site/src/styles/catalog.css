@@ -1,0 +1,160 @@
+/* Component list, its side navigation and the frame of the component pages. */
+/* The catalog stands on the site's edges. The Kit gives the page a gutter and the names in the rail an inset of their own,
+   so the shell adds only what is missing: the names start under the logo, and the page ends under the header's icons. */
+.site{--catalog-gutter:24px;--rail-inset:16px}
+.components-shell{display:flex;align-items:flex-start;max-inline-size:var(--site-frame-width);padding-inline:max(0px,var(--site-edge) - var(--rail-inset)) max(0px,var(--site-edge) - var(--catalog-gutter))}
+@media(max-width:767px){.site{--catalog-gutter:16px}.components-shell{padding-inline:max(0px,var(--site-edge) - var(--catalog-gutter))}}
+.components-main{flex:1;min-inline-size:0;container:catalog / inline-size}
+.catalog-content{gap:16px;overflow:visible;padding-block:clamp(20px,3vw,36px) 96px}
+.components-mobilebar{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+@media(min-width:768px){.components-mobilebar{display:none}}
+
+/* Side navigation: on the page's own ground, without a line. */
+.components-rail{position:sticky;inset-block-start:var(--site-nav-height);align-self:flex-start;block-size:calc(100dvh - var(--site-nav-height));border:0}
+.catalog-sidebar{--sidebar:var(--background);--sidebar-accent:color-mix(in srgb,var(--primary-text) 10%,var(--background));--sidebar-accent-foreground:var(--primary-text);display:flex;flex:1;min-block-size:0;flex-direction:column;background:var(--sidebar)}
+/* The Kit's sidebar has no option for these three, so they are set from here: names of 14px as in the rest of the navigation
+   (its own are 13px), a list that fades at both ends, and a list that does not scroll the page behind it. */
+.catalog-sidebar [data-slot=sidebar-content]{overscroll-behavior:contain;padding-block:12px 48px;mask-image:linear-gradient(to bottom,transparent,var(--foreground) 16px calc(100% - 40px),transparent)}
+.catalog-group-name{overflow:hidden;padding-block-end:2px;padding-inline:8px;font-size:14px;font-weight:600;line-height:20px;text-overflow:ellipsis;white-space:nowrap}
+.catalog-sidebar [data-slot=sidebar-item]{font-size:14px}
+/* In the sheet and under a finger the names are full touch targets. The Kit gives that room by the pointer alone, and a small
+   window or a remote phone can report a mouse. */
+@media(max-width:767px),(pointer:coarse){.catalog-sidebar [data-slot=sidebar-item]{min-block-size:44px;font-size:15px}}
+.catalog-item{display:flex;flex-direction:column;gap:2px;min-inline-size:0}
+.catalog-part-links{display:flex;flex-direction:column;gap:2px;padding-inline-start:16px}
+.catalog-none{padding:12px;color:var(--foreground-secondary);font-size:14px}
+
+/* The gallery. */
+.components-overview{display:flex;flex-direction:column;--gallery-bar:72px;--gallery-clear:calc(var(--site-nav-height) + var(--gallery-bar))}
+.gallery-intro{display:flex;flex-direction:column;gap:14px;padding-block:clamp(8px,1.6vw,20px) 20px}
+.gallery-intro h1{font:var(--type-title);letter-spacing:var(--track-title)}
+.gallery-intro p{max-inline-size:60ch;text-wrap:pretty;font:var(--type-lead);color:var(--foreground-secondary)}
+.gallery-start{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;padding-block-end:16px;font-size:15px}
+.gallery-start h2{font-size:15px;font-weight:600}
+.gallery-start ul{display:flex;flex-wrap:wrap;gap:4px 20px}
+
+/* One row that follows. It stands on the page's ground and lets the tiles fade out beneath it. */
+.gallery-toolbar{--focus-clear:0px;position:sticky;inset-block-start:var(--site-nav-height);z-index:var(--layer-sticky);display:flex;align-items:center;gap:8px 20px;min-block-size:var(--gallery-bar);background:var(--background)}
+.gallery-toolbar::after{content:"";position:absolute;inset-inline:0;inset-block-start:100%;block-size:12px;background:linear-gradient(var(--background),transparent);pointer-events:none}
+.gallery-search{flex:0 1 260px;min-inline-size:0}
+.gallery-found{flex:1;min-inline-size:0;font-size:14px;color:var(--foreground-secondary)}
+.gallery-jumps{flex:1;min-inline-size:0}
+.gallery-jumps ul{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;padding-block:4px}
+.gallery-jumps li{border-radius:var(--radius-pill,999px);font-size:14px;white-space:nowrap;transition:background-color 150ms}
+.gallery-jumps li:has([aria-current]){font-weight:600}
+.gallery-jumps a{display:flex;align-items:center;min-block-size:36px;padding-inline:10px}
+@media(hover:hover){.gallery-jumps li:not(:has([aria-current])):hover{background:var(--background-hover)}}
+@media(pointer:coarse){.gallery-jumps a{min-block-size:44px}}
+.gallery-filter-count{display:grid;place-items:center;min-inline-size:18px;block-size:18px;border-radius:999px;background:var(--primary);color:var(--primary-foreground);font-size:12px;font-weight:600}
+@media(min-width:768px){.gallery-menu{display:none}}
+@container catalog (max-width:720px){
+  .gallery-toolbar{gap:8px}
+  .gallery-filter-word{display:none}
+  .gallery-search{flex-basis:200px}
+  .gallery-toolbar .gallery-jumps ul{padding-inline-end:24px;mask-image:linear-gradient(to right,var(--foreground) calc(100% - 24px),transparent)}
+}
+/* A phone: two rows. The menu, the search and the filter scroll away; the groups stay under the header. */
+@container catalog (max-width:500px){
+  .components-overview{--gallery-bar:60px}
+  .gallery-start{display:none}
+  .gallery-toolbar{--search-row:56px;flex-wrap:wrap;gap:0 8px;inset-block-start:calc(var(--site-nav-height) - var(--search-row))}
+  /* While somebody searches there are no groups to jump to, and the field they use stays. */
+  .gallery-toolbar:is([data-searching],:has(:is(.gallery-menu,.gallery-search,[aria-expanded]) :focus,[aria-expanded]:focus)){inset-block-start:var(--site-nav-height)}
+  .gallery-toolbar>:not(button,.gallery-jumps){display:grid;align-content:center;min-block-size:var(--search-row)}
+  .gallery-search{flex:1}
+  .gallery-found{flex:none}
+  .gallery-toolbar .gallery-jumps{order:1;flex:0 0 100%;padding-block-start:8px}
+  .gallery-toolbar .gallery-jumps li:has([aria-current]){background:var(--background-active)}
+  .gallery-toolbar .gallery-jumps a{min-block-size:44px;padding-inline:14px}
+}
+
+.gallery-body{display:flex;flex-direction:column;gap:var(--site-section-gap);padding-block-start:28px;scroll-margin-block-start:var(--gallery-clear)}
+.gallery-group{display:flex;flex-direction:column;gap:28px;scroll-margin-block-start:calc(var(--gallery-clear) + 16px)}
+.gallery-group>header{display:flex;flex-direction:column;gap:8px}
+.gallery-group>header h2{font:var(--type-section);letter-spacing:var(--track-title)}
+.gallery-group>header h2:focus{outline:none}
+.gallery-group>header p{max-inline-size:60ch;font:var(--type-lead);color:var(--foreground-secondary)}
+
+/* Twelve columns that wrap: a tile never gets narrower than its share of a small desktop, so a row breaks before its
+   previews are squeezed. The stage has the row's height from the start, so nothing moves when a preview arrives. */
+.gallery-rows{display:flex;flex-direction:column;gap:32px}
+.gallery-row{display:flex;flex-wrap:wrap;gap:32px 16px}
+.gallery-tile,.gallery-rest{flex:var(--span) 1 max(var(--span)*60px,var(--min,0px));min-inline-size:0}
+.gallery-rest{block-size:0}
+.gallery-tile{position:relative;display:flex;flex-direction:column;gap:12px}
+.gallery-stage{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:safe center center;block-size:var(--row-height);overflow:clip;contain:layout paint;content-visibility:auto;border-radius:var(--radius-dialog);background:var(--site-stage);color:var(--foreground);pointer-events:none;transition:box-shadow 200ms cubic-bezier(.23,1,.32,1)}
+.gallery-stage[data-crop]{align-items:start}
+/* Three quiet lines hold the place of a tile until it is drawn. */
+.gallery-stage[data-thumbnail=pending]::before{content:"";place-self:center;inline-size:220px;max-inline-size:60%;aspect-ratio:220/64;background:var(--foreground);opacity:.1;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 64'%3E%3Cpath d='M66 6h88M6 32h208M39 58h142' stroke='%23000' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.gallery-picture{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;inline-size:100%;padding:24px;animation:gallery-in 240ms cubic-bezier(.23,1,.32,1)}
+.gallery-stage[data-crop] .gallery-picture{padding-block-start:32px}
+.gallery-stage[data-width] .preview-stage{inline-size:min(100%,var(--preview-width));text-align:start}
+.gallery-stage[data-fill] .gallery-picture{block-size:100%;padding:0}
+.gallery-stage[data-fill] .preview-stage{block-size:100%}
+.gallery-words{padding:24px;font-size:14px;color:var(--foreground-secondary);text-align:center}
+@keyframes gallery-in{from{opacity:0}}
+.gallery-link{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-inline-size:0;padding-inline:4px;text-decoration:none;scroll-margin-block:calc(var(--gallery-clear) + 24px) 24px}
+.gallery-link::after{content:"";position:absolute;inset:0}
+.gallery-tile:has(.gallery-link:focus-visible) .gallery-stage{box-shadow:0 0 0 2px var(--ring)}
+.gallery-name{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--foreground)}
+.gallery-name strong{font-weight:600}
+.gallery-line{overflow:hidden;font-size:14px;color:var(--foreground-secondary);text-overflow:ellipsis;white-space:nowrap}
+@media(hover:hover){
+  .gallery-tile:hover .gallery-stage{box-shadow:0 0 0 2px var(--primary)}
+  .gallery-tile:hover .gallery-name strong{color:var(--primary-text)}
+}
+
+/* The one big live thing of a group stands on a poster color. */
+.gallery-stage[data-poster]{border-radius:var(--site-round);block-size:calc(var(--row-height) + 64px)}
+.gallery-stage[data-poster=cobalt]{background:var(--poster-cobalt)}
+.gallery-stage[data-poster=mint]{background:var(--poster-mint)}
+.gallery-stage[data-poster=lime]{background:var(--poster-lime)}
+.gallery-stage[data-poster=coral]{background:var(--poster-coral)}
+.gallery-stage[data-poster] .gallery-picture{padding:clamp(16px,4vw,48px)}
+.gallery-stage[data-poster][data-crop] .gallery-picture{padding-block-end:0}
+
+/* On a small desktop a name has the whole width of its tile. One that is still too long breaks between its words (index-card.tsx). */
+@container catalog (max-width:1060px){.gallery-link{padding-inline:0}}
+/* A phone or a small tablet: little tiles, each with its preview at real size (gallery-fit.ts). What is too big for one
+   takes the whole width, and the first of a group is large, so every group opens with something to look at. */
+@container catalog (max-width:720px){
+  .gallery-body{gap:48px}
+  .gallery-group{gap:20px}
+  .gallery-rows,.related-tiles{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}
+  .gallery-row{display:contents}
+  .gallery-rest{display:none}
+  .gallery-tile{gap:8px}
+  :is([data-on-phone=wide],[data-on-phone=low],[data-on-phone=window]){grid-column:span 2}
+  .gallery-stage,.gallery-stage[data-poster]{--gallery-fit:1;place-items:center;block-size:108px;padding:12px;border-radius:var(--radius-card)}
+  :is([data-on-phone=wide],[data-on-phone=low],[data-on-phone=window])>.gallery-stage{block-size:var(--phone-height,148px);padding:16px}
+  [data-on-phone=low]>.gallery-stage{block-size:var(--phone-height,116px)}
+  /* A few related tiles have the room the long gallery has not: each large one is as high as its own row in the gallery, so a window or a sheet fits with its buttons. */
+  .related-tiles>[data-on-phone=wide]>.gallery-stage{block-size:max(248px,var(--own-height))}
+  .gallery-stage[data-tall]{align-items:start}
+  .gallery-stage .gallery-picture,.gallery-stage[data-crop] .gallery-picture,.gallery-stage[data-poster] .gallery-picture,.gallery-stage[data-poster][data-crop] .gallery-picture{inline-size:min(100%,var(--preview-width,100%));padding:0}
+  [data-on-phone=start]>.gallery-stage{justify-items:start;align-items:start}
+  /* A quarter more room, and then the smallest size that gallery-fit.ts knows: the whole width of the component fits. */
+  [data-on-phone=start]>.gallery-stage .gallery-picture{inline-size:124%}
+  .gallery-stage[data-width] .preview-stage{inline-size:100%}
+  .gallery-picture>.preview-stage{scale:var(--fit,1);transform-origin:center}
+  .gallery-stage[data-tall] .preview-stage{transform-origin:top center}
+  .gallery-stage[data-broad] .preview-stage{transform-origin:top left}
+  .gallery-stage[data-broad]:dir(rtl) .preview-stage{transform-origin:top right}
+  [data-on-phone=start]>.gallery-stage .preview-stage{transform-origin:top left}
+  [data-on-phone=start]>.gallery-stage:dir(rtl) .preview-stage{transform-origin:top right}
+  .gallery-stage[data-fill]{padding:0}
+  .gallery-stage[data-fill] .gallery-picture{inline-size:100%;block-size:100%}
+  .gallery-words{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;padding:0;font-size:12px}
+  /* The name alone. "Beta" moves under a long name, and is never left out. */
+  .gallery-name{flex-wrap:wrap;gap:0 4px;font-size:14px}
+  .gallery-tile:not([data-part]) .gallery-line{display:none}
+  .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child:not([data-part]){grid-column:1/-1}
+  .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child .gallery-stage{block-size:220px;padding:16px;border-radius:var(--site-round)}
+}
+/* The name and its "Beta" need the whole width of a little tile, and the longest names still fit on one line of a 320px screen. */
+@container catalog (max-width:570px){.gallery-tile:not([data-part]) .gallery-name{letter-spacing:-.01em}}
+@container catalog (max-width:350px){.gallery-tile:not([data-part]) .gallery-name{font-size:13px;letter-spacing:-.02em}}
+@container catalog (max-width:440px){.gallery-rows,.related-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* From here an app shows its sidebar, so its picture is as wide as an app with one. */
+@media(min-width:768px){@container catalog (max-width:720px){[data-on-phone=window]{grid-column:1/-1}[data-on-phone=window]>.gallery-stage .gallery-picture{inline-size:608px}}}
+@media(prefers-reduced-motion:reduce){.gallery-stage,.gallery-jumps li{transition:none}.gallery-picture{animation:none}}

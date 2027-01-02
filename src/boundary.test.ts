@@ -68,14 +68,13 @@ describe("Kit boundary", () => {
     expect(importPath("generated/manifest.agent.ts", "manifest/types.ts")).toBeUndefined();
   });
 
-  it("keeps the core framework-agnostic and app-independent", () => {
-    const violations: string[] = [];
-    for (const file of files(SRC)) {
-      const rel = relative(SRC, file);
-      const source = readFileSync(file, "utf8");
-      violations.push(...boundaryViolations(rel, source));
-    }
-    expect(violations).toEqual([]);
+  // Every file is parsed, so each folder is a test of its own: together they need more than one test has on a busy computer.
+  const sources = files(SRC).map((file) => relative(SRC, file).replaceAll("\\", "/"));
+  const folders = [...new Set(sources.map((file) => file.includes("/") ? file.slice(0, file.indexOf("/")) : "."))];
+  it.each(folders)("keeps the core framework-agnostic and app-independent: %s", (folder) => {
+    const own = sources.filter((file) => folder === "." ? !file.includes("/") : file.startsWith(`${folder}/`));
+    expect(own.length).toBeGreaterThan(0);
+    expect(own.flatMap((file) => boundaryViolations(file, readFileSync(join(SRC, file), "utf8")))).toEqual([]);
   });
 });
 

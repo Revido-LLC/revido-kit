@@ -243,64 +243,74 @@ export function ComboChart({
         </div>
 
         {lineSeries.length > 0 && (
-          <svg
-            aria-hidden="true"
-            data-slot="combo-chart-overlay"
-            viewBox={`0 0 ${svgWidth} ${SVG_HEIGHT}`}
-            preserveAspectRatio="none"
-            className={
-              // position-exception: chart marks and gridlines overlay the numeric plot
-              "pointer-events-none absolute inset-x-0 top-0 h-(--size-step-40) w-full overflow-visible"
-            }
-          >
-            {/* A page-coloured edge under every line keeps it readable where it crosses a bar. */}
-            {lineSeries.map((item) => (
-              <polyline
-                key={item.id}
-                data-slot="combo-chart-line-edge"
-                fill="none"
-                className="stroke-background"
-                strokeWidth={5}
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-                points={pointsAttribute(linePoints(item))}
-              />
-            ))}
-            {lineSeries.map((item) => {
-              const toneIndex = seriesIndexById.get(item.id) ?? 0;
-              const tone = CHART_TONE_CLASS[chartToneFor(item.tone, toneIndex)];
-              const points = linePoints(item);
-              return (
-                <g key={item.id} className={tone.text}>
+          // Cut off sideways, or the half gaps would make a plot that fits scroll.
+          <div className={
+            // position-exception: chart marks and gridlines overlay the numeric plot
+            "pointer-events-none absolute inset-x-0 top-0 h-(--size-step-40) overflow-x-clip"
+          }>
+            <svg
+              aria-hidden="true"
+              data-slot="combo-chart-overlay"
+              viewBox={`0 0 ${svgWidth} ${SVG_HEIGHT}`}
+              preserveAspectRatio="none"
+              className={
+                // Half a gap wider than the columns at both ends, so each point is at the center of its column. Mirrored where they are.
+                // position-exception: chart marks and gridlines overlay the numeric plot
+                "absolute -inset-x-1 top-0 h-full w-[calc(100%+var(--size-step-2))] overflow-visible rtl:-scale-x-100"
+              }
+            >
+              {/* A page-coloured edge under every line and point keeps them readable on a bar of the same hue. */}
+              {lineSeries.map((item) => (
+                <g key={item.id} className="fill-background stroke-background">
                   <polyline
-                    data-slot="combo-chart-line"
-                    data-series={item.id}
+                    data-slot="combo-chart-line-edge"
                     fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
+                    strokeWidth={6}
                     strokeLinejoin="round"
                     strokeLinecap="round"
-                    strokeDasharray={item.dashed ? "5 3" : undefined}
                     vectorEffect="non-scaling-stroke"
-                    points={pointsAttribute(points)}
+                    points={pointsAttribute(linePoints(item))}
                   />
-                  {points.map((pt, pointIndex) => (
-                    <circle
-                      key={`${item.id}-${pointIndex}`}
-                      data-slot="combo-chart-dot"
-                      data-series={item.id}
-                      cx={pt.x}
-                      cy={pt.y}
-                      r={3}
-                      fill="currentColor"
-                      vectorEffect="non-scaling-stroke"
-                    />
+                  {linePoints(item).map((pt, pointIndex) => (
+                    <circle key={pointIndex} data-slot="combo-chart-dot-edge" cx={pt.x} cy={pt.y} r={3} strokeWidth={4} vectorEffect="non-scaling-stroke" />
                   ))}
                 </g>
-              );
-            })}
-          </svg>
+              ))}
+              {lineSeries.map((item) => {
+                const toneIndex = seriesIndexById.get(item.id) ?? 0;
+                const tone = CHART_TONE_CLASS[chartToneFor(item.tone, toneIndex)];
+                const points = linePoints(item);
+                return (
+                  <g key={item.id} className={tone.text}>
+                    <polyline
+                      data-slot="combo-chart-line"
+                      data-series={item.id}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                      strokeDasharray={item.dashed ? "5 3" : undefined}
+                      vectorEffect="non-scaling-stroke"
+                      points={pointsAttribute(points)}
+                    />
+                    {points.map((pt, pointIndex) => (
+                      <circle
+                        key={`${item.id}-${pointIndex}`}
+                        data-slot="combo-chart-dot"
+                        data-series={item.id}
+                        cx={pt.x}
+                        cy={pt.y}
+                        r={3}
+                        fill="currentColor"
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    ))}
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
         )}
       </VerticalPlot>
     </ChartFrame>

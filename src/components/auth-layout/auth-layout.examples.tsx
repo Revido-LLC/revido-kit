@@ -8,6 +8,12 @@ import { AuthLayout } from "./auth-layout";
 export const { meta, examples } = defineExamples(
   {
     component: "AuthLayout",
+    samples: {
+      AuthLayout: `<AuthLayout title="Sign in" description="Use your work email." layout="centered">
+  <TextField label="Email" type="email" />
+  <Button type="submit">Continue</Button>
+</AuthLayout>`,
+    },
     keyboard: ["The layout adds no focus stop; Tab moves through the supplied form controls and links."],
     category: "layout",
     status: "beta",
@@ -67,6 +73,21 @@ export const { meta, examples } = defineExamples(
         </AuthLayout>
       ),
       code: '<AuthLayout title="Welcome back" eyebrow="Sign in" description="Continue to your workspace." header={<Brand />} footer={<PrivacyLinks />}>\n  <SignInCard />\n</AuthLayout>',
+    },
+    {
+      name: "Centered",
+      description: "`layout=\"centered\"` keeps the title and the form in one column in the middle at every width, for a short form with nothing beside it.",
+      render: () => (
+        <AuthLayout layout="centered" headingLevel={4} title="Check your email" description="Enter the address you signed up with." header={<strong>Example app</strong>}>
+          <Card>
+            <CardContent className="flex flex-col gap-4">
+              <TextField label="Email" type="email" isRequired hideRequiredMark />
+              <Button>Send link</Button>
+            </CardContent>
+          </Card>
+        </AuthLayout>
+      ),
+      code: '<AuthLayout layout="centered" title="Check your email" description="Enter the address you signed up with." header={<Brand />}>\n  <EmailForm />\n</AuthLayout>',
     },
     {
       name: "Multiple setup panels",

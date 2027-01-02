@@ -34,6 +34,7 @@
 | `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
 | `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when the surface closes (e.g., if the trigger unmounted). |
 | `initialFocusRef` | `RefObject<HTMLElement>` |  | Element to focus when the surface opens instead of the first tabbable element. |
+| `inline` | `boolean` | `false` | Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
@@ -129,7 +130,7 @@ Usage fragment · Supply the application values shown below.
   <Sheet size="lg">
     <SheetHeader>
       <SheetTitle>Website redesign</SheetTitle>
-      <SheetDescription>Deal · Acme Corp</SheetDescription>
+      <SheetDescription>Deal · Willow Clinic</SheetDescription>
     </SheetHeader>
     <SheetBody>…</SheetBody>
     <SheetFooter>
@@ -150,6 +151,26 @@ Usage fragment · Supply the application values shown below.
 <Sheet modal={false} isOpen={open} onOpenChange={setOpen} aria-label="Peek">…</Sheet>
 ```
 
+### Open in the page
+
+`inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Sheet inline size="sm">
+  <SheetHeader>
+    <SheetTitle>Website redesign</SheetTitle>
+    <SheetDescription>Deal · Willow Clinic</SheetDescription>
+  </SheetHeader>
+  <SheetBody>Stage: Proposal sent</SheetBody>
+  <SheetFooter>
+    <SheetClose />
+    <Button>Save changes</Button>
+  </SheetFooter>
+</Sheet>
+```
+
 ## Tokens
 
 - `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -160,6 +181,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
 - `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
+- `--drawer-flush` — 0 or 1. 1 lets the drawers at the side (Sheet, Peek, RecordDrawer) go from edge to edge of the screen, without gap, corners and border; 0 floats them. For phones only, set it in a media query. (0)
 - `z-overlay`
 
 ## Related
@@ -260,6 +282,11 @@ Usage fragment · Supply the application values shown below.
       "description": "Maximum height of a bottom sheet. Defaults to `95dvh`; an open keyboard takes its part off.",
       "default": "95dvh"
     },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the sheet open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. It is as high as its place. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`.",
+      "default": false
+    },
     "className": {
       "type": "string",
       "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -301,6 +328,7 @@ Usage fragment · Supply the application values shown below.
 - `sheet/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet/sides` — Right is the default; bottom suits mobile-first flows.
 - `sheet/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 

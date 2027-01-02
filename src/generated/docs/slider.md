@@ -15,7 +15,10 @@ Use for approximate values where the position matters more than the exact
 number (zoom, thresholds, budgets in a filter). For exact amounts use
 NumberField.
 
-Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
+`formatOptions` writes the value as money, a percentage or a unit that `Intl.NumberFormat` knows; `valueFormat`
+writes it in any other way.
+
+Accepts the Radix props of the older wrapper (`value: number[]`, `defaultValue`,
 `onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so
 `components/ui/slider` can re-export it.
 
@@ -49,6 +52,7 @@ Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
 | `onValueCommit` | `((value: number[]) => void)` |  | Radix compatibility: always receives an array. Prefer `onChangeEnd`. |
 | `showValue` | `boolean` | `false` | Show the formatted value next to the label. |
 | `value` | `SliderValue` |  | A number for one thumb, an array for one thumb per entry (a range). |
+| `valueFormat` | `((value: number) => string)` |  | Writes a value as text, next to the label and for screen readers, such as `(value) => value + " px"`. For what `formatOptions` cannot write: `Intl.NumberFormat` has no pixels, for example. It wins over `formatOptions`. |
 | `formatOptions` | `NumberFormatOptions` |  | The display format of the value label. |
 | `render` | `DOMRenderFunction<"div", SliderRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
@@ -73,6 +77,17 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <Slider label="Budget" defaultValue={[2000, 8000]} max={10000} step={500}
   formatOptions={{ style: "currency", currency: "EUR" }} showValue />
+```
+
+### Pixels
+
+Write the value yourself with valueFormat when Intl.NumberFormat has no such unit, such as pixels.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<Slider label="Column width" showValue defaultValue={320} min={160} max={640} step={10}
+  valueFormat={(value) => `${value} px`} />
 ```
 
 ### Disabled
@@ -123,6 +138,10 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "Show the formatted value next to the label.",
       "default": false
+    },
+    "valueFormat": {
+      "x-kit-unsupported": "Function or render prop; needs app code.",
+      "description": "Writes a value as text, next to the label and for screen readers, such as `(value) => value + \" px\"`. For what\n`formatOptions` cannot write: `Intl.NumberFormat` has no pixels, for example. It wins over `formatOptions`."
     },
     "value": {
       "anyOf": [
@@ -253,6 +272,7 @@ Usage fragment · Supply the application values shown below.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire events in the app.
 - `ref` — DOM escape hatch or mounted reference; not settable.
+- `valueFormat` — Function or render prop; needs app code.
 - `onChange` — Event handler; use component events/actions with an app binding.
 - `onChangeEnd` — Event handler; use component events/actions with an app binding.
 - `onValueChange` — Event handler; use component events/actions with an app binding.

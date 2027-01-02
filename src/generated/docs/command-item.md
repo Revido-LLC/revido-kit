@@ -33,7 +33,7 @@ One result. `onSelect` runs on click or Enter; `keywords` widen matching.
 | `description` | `ReactNode` |  | Supporting line below the text. |
 | `disabledReason` | `string` |  | Why the option cannot be chosen; shown below the text. |
 | `isSelected` | `boolean` |  | Shows the option as selected. |
-| `leading` | `OptionLeading` |  | Icon, avatar, status or other visual before the text. |
+| `leading` | `LeadingVisual` |  | Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size. |
 | `selectionMode` | `"none" \| "single" \| "multiple"` |  | Selection mark that matches the owning picker. |
 | `shortcut` | `string` |  | Trailing shortcut hint, e.g. "G P" or `formatShortcut("mod+n")`. Display only — bind the key yourself. |
 | `tone` | `"default" \| "danger"` |  | Colour by intent: `danger` for a destructive action. |
@@ -90,7 +90,7 @@ Usage fragment · Supply the application values shown below.
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
-- Slots: `description`, `trailing`, `children`
+- Slots: `description`, `leading`, `trailing`, `children`
 
 ### Props schema
 
@@ -112,7 +112,10 @@ Usage fragment · Supply the application values shown below.
       "description": "Supporting line below the text."
     },
     "leading": {
-      "oneOf": [
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
         {
           "type": "object",
           "properties": {
@@ -291,7 +294,7 @@ Usage fragment · Supply the application values shown below.
           "additionalProperties": false
         }
       ],
-      "description": "Icon, avatar, status or other visual before the text."
+      "description": "Icon, avatar, status or other visual before the text. An element of your own, such as an `Avatar`, keeps its size."
     },
     "disabledReason": {
       "type": "string",

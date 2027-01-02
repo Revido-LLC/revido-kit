@@ -7,12 +7,12 @@ const real=items.filter(item=>!item.isPart);
 const avatar=items.find(item=>item.slug==='avatar')!;
 const rail=(page:Page)=>page.locator('aside[data-slot="sidebar"]');
 const header=(page:Page)=>page.locator('[data-component-header]');
-const sectionButtons=(page:Page)=>rail(page).locator('[data-slot="sidebar-section"] > button');
+const pager=(page:Page)=>page.getByRole('navigation',{name:'Previous and next component'});
 
 test.describe('components rail by job',()=>{
  test('offers no search on the index but one on every detail page',async({page})=>{
   await page.goto('/components');
-  await expect(rail(page).getByRole('button',{name:'Take actions',exact:true})).toBeVisible();
+  await expect(rail(page).getByRole('group',{name:'Take actions',exact:true})).toBeVisible();
   await expect(rail(page).getByRole('searchbox')).toHaveCount(0);
   for(const slug of ['button','avatar','avatar-fallback']){
    await page.goto(`/components/${slug}`);
@@ -22,12 +22,8 @@ test.describe('components rail by job',()=>{
 
  test('lists the real components only, parts being disclosed on their own pages',async({page})=>{
   await page.goto('/components');
-  const buttons=sectionButtons(page);
-  await expect(buttons).toHaveCount(9);
-  for(let i=0;i<9;i++){
-   const button=buttons.nth(i);
-   if(await button.getAttribute('aria-expanded')!=='true')await button.click();
-  }
+  await expect(rail(page).locator('[role=group][aria-labelledby]')).toHaveCount(9);
+  await expect(rail(page).getByRole('heading')).toHaveCount(0);
   await expect(rail(page).locator('a[data-slot="sidebar-item"]')).toHaveCount(real.length);
   await expect(rail(page).locator('a[href="/components/avatar-fallback"]')).toHaveCount(0);
   // A parent with parts says how many.
@@ -75,17 +71,17 @@ test.describe('components rail by job',()=>{
    const first=group.entries[0]!;
    const last=group.entries.at(-1)!;
    await page.goto(`/components/${first.slug}`);
-   await expect(header(page).getByRole('link',{name:/^Previous:/})).toHaveCount(0);
+   await expect(pager(page).getByRole('link',{name:/^Previous:/})).toHaveCount(0);
    expect(jobNeighbors(items,first.slug)!.next).not.toBeNull();
    await page.goto(`/components/${last.slug}`);
-   await expect(header(page).getByRole('link',{name:/^Next:/})).toHaveCount(0);
-   await expect(header(page).getByRole('link',{name:/^Previous:/})).toHaveCount(1);
+   await expect(pager(page).getByRole('link',{name:/^Next:/})).toHaveCount(0);
+   await expect(pager(page).getByRole('link',{name:/^Previous:/})).toHaveCount(1);
   }
  });
 
  test('next from a parent lands on its first part, whose breadcrumb names the parent',async({page})=>{
   await page.goto('/components/avatar');
-  await header(page).getByRole('link',{name:/^Next:/}).click();
+  await pager(page).getByRole('link',{name:/^Next:/}).click();
   await expect(page).toHaveURL(new RegExp(`/components/${avatar.parts[0]!.slug}$`));
   const crumbs=header(page).getByRole('navigation',{name:'Breadcrumbs'});
   await expect(crumbs.getByRole('link',{name:'Avatar',exact:true})).toHaveAttribute('href','/components/avatar');
@@ -106,9 +102,9 @@ test.describe('components rail by job',()=>{
   await expect(page.locator('main [data-slot="button"][data-variant="primary"]').first()).toBeVisible();
   const before=await primary();
   await page.getByRole('button',{name:'Customize site theme'}).click();
-  await page.getByRole('button',{name:'Grove',exact:true}).click();
+  await page.getByRole('dialog',{name:'Site appearance'}).getByText('Grove',{exact:true}).click();
   await expect.poll(primary).not.toBe(before);
-  // A Kit button fades between colours, so compare the settled value after a reload with the default, not a mid-fade read.
+  // A Kit button fades between colors, so compare the settled value after a reload with the default, not a mid-fade read.
   await page.reload();
   await expect(page.locator('main [data-slot="button"][data-variant="primary"]').first()).toBeVisible();
   await expect.poll(primary).not.toBe(before);
@@ -126,12 +122,18 @@ test.describe('components rail by job',()=>{
   expect(problems).toEqual([]);
  });
 
- test('the keyboard reaches the job sections right after the rail search',async({page})=>{
+ test('the keyboard goes from the rail search to the first names, and Enter opens one',async({page})=>{
   await page.goto('/components/button');
-  await rail(page).getByRole('searchbox',{name:'Search components'}).focus();
-  await page.keyboard.press('Tab');
-  const label=await page.evaluate(()=>document.activeElement?.textContent?.trim()??'');
-  expect(label.length).toBeGreaterThan(0);
-  expect(['Take actions','Collect input','Show records','Chart and measure','Chat and assistants','Navigate','Structure a page','Give feedback and status','Layer on top','Clear search']).toContain(label);
+  const field=rail(page).getByRole('searchbox',{name:'Search components'});
+  await expect(async()=>{
+   await field.fill('calendar');
+   await expect(rail(page).locator('a[href="/components/button"]')).toHaveCount(0,{timeout:1500});
+  }).toPass({timeout:20000});
+  await field.press('Tab');
+  // The scroll area itself may be a stop on the way.
+  for(let i=0;i<3&&!await page.evaluate(()=>document.activeElement?.matches('a[href^="/components/"]'));i++)await page.keyboard.press('Tab');
+  await expect(rail(page).locator('a[href="/components/calendar"]')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/components\/calendar$/);
  });
 });

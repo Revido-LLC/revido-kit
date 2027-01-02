@@ -24,6 +24,9 @@ export const siteUrl = (path) => new URL(path, SITE).href;
 export const liveRelease = () => json(siteUrl('/kit-release.json'), { cache: 'no-store' });
 export const npmInfo = () => json('https://registry.npmjs.org/@revido%2fkit', { headers: { accept: 'application/vnd.npm.install-v1+json' } });
 
+/** The package.json of the public starter that the docs link to. */
+export const starterPackage = () => json('https://raw.githubusercontent.com/Revido-LLC/revido-kit-starter-public/HEAD/package.json', { cache: 'no-store' });
+
 /** What the builder answers to a browser running this Kit version. */
 export async function builderFor(version) {
   const init = { headers: { 'X-Revido-Studio-Kit': version }, cache: 'no-store' };

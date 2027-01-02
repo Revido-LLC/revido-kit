@@ -31,6 +31,18 @@ function LimitsExample() {
 
 export const { meta, examples } = defineExamples({
   component: "TierStepper",
+  samples: {
+    TierStepper: `const [seats, setSeats] = useState(10);
+
+<TierStepper
+  label="Seats"
+  value={seats}
+  onChange={setSeats}
+  options={[{ value: 5, label: "5 seats" }, { value: 10, label: "10 seats" }, { value: 25, label: "25 seats" }]}
+  minReason="5 seats is the smallest plan"
+  maxReason="Contact us for more than 25 seats"
+/>`,
+  },
   category: "forms",
   status: "beta",
   description: "A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits.",

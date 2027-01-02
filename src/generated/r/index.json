@@ -181,7 +181,7 @@
       "name": "card-action",
       "type": "registry:ui",
       "title": "CardAction",
-      "description": "Top-right slot in a CardHeader for a button or menu."
+      "description": "Top-right slot in a CardHeader for a button, menu or status."
     },
     {
       "name": "card-content",
@@ -325,7 +325,7 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "ColorPicker",
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors."
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page."
     },
     {
       "name": "combo-box",
@@ -349,7 +349,7 @@
       "name": "command-dialog",
       "type": "registry:ui",
       "title": "CommandDialog",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh."
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh."
     },
     {
       "name": "command-empty",
@@ -823,7 +823,7 @@
       "name": "kanban-empty-state",
       "type": "registry:ui",
       "title": "KanbanEmptyState",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action."
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane."
     },
     {
       "name": "kbd",
@@ -848,6 +848,12 @@
       "type": "registry:ui",
       "title": "KitThemeScope",
       "description": "Apply one Kit theme to a region and the overlays it opens."
+    },
+    {
+      "name": "kit-viewport-scope",
+      "type": "registry:ui",
+      "title": "KitViewportScope",
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part."
     },
     {
       "name": "label",
@@ -1147,37 +1153,37 @@
       "name": "peek-body",
       "type": "registry:ui",
       "title": "PeekBody",
-      "description": "PeekBody is a part of Peek."
+      "description": "The content of a Peek."
     },
     {
       "name": "peek-close",
       "type": "registry:ui",
       "title": "PeekClose",
-      "description": "PeekClose is a part of Peek."
+      "description": "A button that closes the Peek, for a Cancel or Done in its footer."
     },
     {
       "name": "peek-description",
       "type": "registry:ui",
       "title": "PeekDescription",
-      "description": "PeekDescription is a part of Peek."
+      "description": "One line under the title of a Peek, read out as its description."
     },
     {
       "name": "peek-footer",
       "type": "registry:ui",
       "title": "PeekFooter",
-      "description": "PeekFooter is a part of Peek."
+      "description": "Actions at the bottom of a Peek, under a line: open the full record, or save."
     },
     {
       "name": "peek-header",
       "type": "registry:ui",
       "title": "PeekHeader",
-      "description": "PeekHeader is a part of Peek."
+      "description": "Top row of a Peek: the title, the description and the actions beside them."
     },
     {
       "name": "peek-title",
       "type": "registry:ui",
       "title": "PeekTitle",
-      "description": "PeekTitle is a part of Peek."
+      "description": "Names the record in a Peek, and names the panel for screen readers."
     },
     {
       "name": "person-name",
@@ -1243,7 +1249,7 @@
       "name": "property-grid",
       "type": "registry:ui",
       "title": "PropertyGrid",
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
     },
     {
       "name": "property-link",
@@ -1297,7 +1303,7 @@
       "name": "radio-card-group",
       "type": "registry:ui",
       "title": "RadioCardGroup",
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`)."
     },
     {
       "name": "radio-group",
@@ -1309,7 +1315,7 @@
       "name": "radio-group-item",
       "type": "registry:ui",
       "title": "RadioGroupItem",
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`)."
+      "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`)."
     },
     {
       "name": "range-calendar",
@@ -1735,37 +1741,37 @@
       "name": "table-body",
       "type": "registry:ui",
       "title": "TableBody",
-      "description": "TableBody is a part of Table."
+      "description": "The data rows of a Table."
     },
     {
       "name": "table-cell",
       "type": "registry:ui",
       "title": "TableCell",
-      "description": "TableCell is a part of Table."
+      "description": "One value in a row of a Table."
     },
     {
       "name": "table-footer",
       "type": "registry:ui",
       "title": "TableFooter",
-      "description": "TableFooter is a part of Table."
+      "description": "The closing rows of a Table, for totals."
     },
     {
       "name": "table-head",
       "type": "registry:ui",
       "title": "TableHead",
-      "description": "TableHead is a part of Table."
+      "description": "The name of a column."
     },
     {
       "name": "table-header",
       "type": "registry:ui",
       "title": "TableHeader",
-      "description": "TableHeader is a part of Table."
+      "description": "The header rows of a Table: one TableRow with a TableHead for each column."
     },
     {
       "name": "table-row",
       "type": "registry:ui",
       "title": "TableRow",
-      "description": "TableRow is a part of Table."
+      "description": "One row of a Table, with the same hover and selected tint as a DataTable row."
     },
     {
       "name": "table-title",

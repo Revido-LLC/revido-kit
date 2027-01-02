@@ -40,6 +40,7 @@ PINs that must stay hidden, or variable-length references (use TextField).
 | `description` | `ReactNode` |  | Help text. |
 | `errorMessage` | `ReactNode` |  | Shown while invalid. |
 | `groupSize` | `number` |  | Boxes per visual group (3: `123 456`). |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `isDisabled` | `boolean` | `false` | Disable every box. |
 | `isInvalid` | `boolean` | `false` | Error state. |
 | `isRequired` | `boolean` | `false` | Mark as required. |
@@ -112,6 +113,11 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "length": {
       "type": "number",
       "description": "Number of boxes. Default 6.",

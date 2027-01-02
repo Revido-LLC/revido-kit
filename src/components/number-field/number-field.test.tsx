@@ -455,3 +455,20 @@ describe("NumberField reading and stepping", () => {
     expect(new FormData(form).get("seats")).toBe("2");
   });
 });
+
+it("lets each step button reach no further than the middle of the gap on touch screens", () => {
+  render(<NumberField aria-label="Hours" showStepper />);
+  expect(screen.getByRole("button", { name: "Decrease Hours" })).toHaveClass("static", "pointer-coarse:after:-end-px");
+  expect(screen.getByRole("button", { name: "Increase Hours" })).toHaveClass("static", "pointer-coarse:after:-start-px");
+});
+
+it("can leave out the mark of a required field, which stays required", () => {
+  const field = (more: { hideRequiredMark?: boolean }) => <NumberField label="Plan" isRequired {...more} />;
+  const { container, rerender } = render(field({}));
+  const label = () => container.querySelector('[data-slot="field-label"]');
+  expect(label()).toHaveClass("group-data-[required]/field:after:content-['*']");
+  rerender(field({ hideRequiredMark: true }));
+  expect(label()).not.toHaveClass("group-data-[required]/field:after:content-['*']");
+  expect(label()).toHaveClass("group-data-[required]/field:after:content-none");
+  expect(container.querySelector('[data-slot="number-field"]')).toHaveAttribute("data-required", "true");
+});

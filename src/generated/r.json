@@ -183,7 +183,7 @@
         "name": "card-action",
         "type": "registry:ui",
         "title": "CardAction",
-        "description": "Top-right slot in a CardHeader for a button or menu."
+        "description": "Top-right slot in a CardHeader for a button, menu or status."
       },
       {
         "name": "card-content",
@@ -327,7 +327,7 @@
         "name": "color-picker",
         "type": "registry:ui",
         "title": "ColorPicker",
-        "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors."
+        "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page."
       },
       {
         "name": "combo-box",
@@ -351,7 +351,7 @@
         "name": "command-dialog",
         "type": "registry:ui",
         "title": "CommandDialog",
-        "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh."
+        "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh."
       },
       {
         "name": "command-empty",
@@ -825,7 +825,7 @@
         "name": "kanban-empty-state",
         "type": "registry:ui",
         "title": "KanbanEmptyState",
-        "description": "Empty lane hint or creation action; drop feedback takes precedence over the action."
+        "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane."
       },
       {
         "name": "kbd",
@@ -850,6 +850,12 @@
         "type": "registry:ui",
         "title": "KitThemeScope",
         "description": "Apply one Kit theme to a region and the overlays it opens."
+      },
+      {
+        "name": "kit-viewport-scope",
+        "type": "registry:ui",
+        "title": "KitViewportScope",
+        "description": "Lets an app shown in a part of a page take its layout from the width of that part."
       },
       {
         "name": "label",
@@ -1149,37 +1155,37 @@
         "name": "peek-body",
         "type": "registry:ui",
         "title": "PeekBody",
-        "description": "PeekBody is a part of Peek."
+        "description": "The content of a Peek."
       },
       {
         "name": "peek-close",
         "type": "registry:ui",
         "title": "PeekClose",
-        "description": "PeekClose is a part of Peek."
+        "description": "A button that closes the Peek, for a Cancel or Done in its footer."
       },
       {
         "name": "peek-description",
         "type": "registry:ui",
         "title": "PeekDescription",
-        "description": "PeekDescription is a part of Peek."
+        "description": "One line under the title of a Peek, read out as its description."
       },
       {
         "name": "peek-footer",
         "type": "registry:ui",
         "title": "PeekFooter",
-        "description": "PeekFooter is a part of Peek."
+        "description": "Actions at the bottom of a Peek, under a line: open the full record, or save."
       },
       {
         "name": "peek-header",
         "type": "registry:ui",
         "title": "PeekHeader",
-        "description": "PeekHeader is a part of Peek."
+        "description": "Top row of a Peek: the title, the description and the actions beside them."
       },
       {
         "name": "peek-title",
         "type": "registry:ui",
         "title": "PeekTitle",
-        "description": "PeekTitle is a part of Peek."
+        "description": "Names the record in a Peek, and names the panel for screen readers."
       },
       {
         "name": "person-name",
@@ -1245,7 +1251,7 @@
         "name": "property-grid",
         "type": "registry:ui",
         "title": "PropertyGrid",
-        "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
+        "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
       },
       {
         "name": "property-link",
@@ -1299,7 +1305,7 @@
         "name": "radio-card-group",
         "type": "registry:ui",
         "title": "RadioCardGroup",
-        "description": "A RadioGroup whose options are full-width cards (`RadioCard`)."
+        "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`)."
       },
       {
         "name": "radio-group",
@@ -1311,7 +1317,7 @@
         "name": "radio-group-item",
         "type": "registry:ui",
         "title": "RadioGroupItem",
-        "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`)."
+        "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`)."
       },
       {
         "name": "range-calendar",
@@ -1737,37 +1743,37 @@
         "name": "table-body",
         "type": "registry:ui",
         "title": "TableBody",
-        "description": "TableBody is a part of Table."
+        "description": "The data rows of a Table."
       },
       {
         "name": "table-cell",
         "type": "registry:ui",
         "title": "TableCell",
-        "description": "TableCell is a part of Table."
+        "description": "One value in a row of a Table."
       },
       {
         "name": "table-footer",
         "type": "registry:ui",
         "title": "TableFooter",
-        "description": "TableFooter is a part of Table."
+        "description": "The closing rows of a Table, for totals."
       },
       {
         "name": "table-head",
         "type": "registry:ui",
         "title": "TableHead",
-        "description": "TableHead is a part of Table."
+        "description": "The name of a column."
       },
       {
         "name": "table-header",
         "type": "registry:ui",
         "title": "TableHeader",
-        "description": "TableHeader is a part of Table."
+        "description": "The header rows of a Table: one TableRow with a TableHead for each column."
       },
       {
         "name": "table-row",
         "type": "registry:ui",
         "title": "TableRow",
-        "description": "TableRow is a part of Table."
+        "description": "One row of a Table, with the same hover and selected tint as a DataTable row."
       },
       {
         "name": "table-title",
@@ -2082,7 +2088,7 @@
         {
           "path": "components/alert-dialog.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\n// Supply your own: api, comment\nimport { AlertDialog, useConfirm, toast } from \"@revido/kit\";\n\nexport function example() {\n  const confirm = useConfirm();\n\n  async function removeComment() {\n    const isDeleted = await confirm({\n      danger: true,\n      title: \"Delete this comment?\",\n      description: \"It is removed for everyone. This can't be undone.\",\n      onConfirm: () => api.deleteComment(comment.id),\n    });\n    if (isDeleted) toast.success(\"Comment deleted\");\n  }\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/alert-dialog\n// Supply your own: api, comment, listRef\nimport { AlertDialog, useConfirm, toast } from \"@revido/kit\";\n\nexport function example() {\n  const confirm = useConfirm();\n\n  async function removeComment() {\n    const isDeleted = await confirm({\n      danger: true,\n      title: \"Delete this comment?\",\n      description: \"It is removed for everyone. This can't be undone.\",\n      onConfirm: () => api.deleteComment(comment.id),\n      onError: () => toast.error(\"Couldn't delete the comment. Try again.\"), // optional\n      finalFocusRef: listRef, // optional: where focus goes when the button that asked is gone\n    });\n    if (isDeleted) toast.success(\"Comment deleted\");\n  }\n}\n"
         }
       ],
       "meta": {
@@ -2287,7 +2293,7 @@
         {
           "path": "components/attachment-preview.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-preview\n// Supply your own: file, fileText, setOpen\nimport { AttachmentPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }} onOpenChange={setOpen} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/attachment-preview\n// Supply your own: fileText\nimport { AttachmentPreview, type AttachmentItem } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [file, setFile] = useState<AttachmentItem | null>(null);\n\n  return (\n    <AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }}\n      onOpenChange={(open) => { if (!open) setFile(null); }} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2370,7 +2376,7 @@
         {
           "path": "components/avatar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar\nimport { Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Avatar name=\"Ada Lovelace\" size=\"md\" />\n      <Avatar name=\"Acme Corp\" shape=\"company\" size=\"lg\" />\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/avatar\nimport { Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Avatar name=\"Nora Lind\" size=\"md\" />\n      <Avatar name=\"Willow Clinic\" shape=\"company\" size=\"lg\" />\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2618,7 +2624,7 @@
         {
           "path": "components/button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/button\nimport { Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Button size=\"xs\">Save</Button>\n      <Button size=\"sm\">Save</Button>\n      <Button>Save</Button>\n      <Button size=\"lg\">Save</Button>\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button variant=\"outline\">Export</Button>\n      <Button variant=\"ghost\">More</Button>\n      <Button variant=\"quiet\">Edit</Button>\n      <Button variant=\"danger\">Delete</Button>\n      <Button variant=\"link\">Learn more</Button>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/button\nimport { Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      <Button size=\"xs\">Save</Button>\n      <Button size=\"sm\">Save</Button>\n      <Button>Save</Button>\n      <Button size=\"lg\">Save</Button>\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button variant=\"outline\">Export</Button>\n      <Button variant=\"primary-outline\">Assign</Button>\n      <Button variant=\"ghost\">More</Button>\n      <Button variant=\"quiet\">Edit</Button>\n      <Button variant=\"danger\">Delete</Button>\n      <Button variant=\"link\">Learn more</Button>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2730,7 +2736,7 @@
         {
           "path": "components/card.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card\nimport { Card, CardHeader, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card\nimport { Card, CardHeader, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2745,7 +2751,7 @@
       "name": "card-action",
       "type": "registry:ui",
       "title": "CardAction",
-      "description": "Top-right slot in a CardHeader for a button or menu.",
+      "description": "Top-right slot in a CardHeader for a button, menu or status.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -2757,7 +2763,7 @@
         {
           "path": "components/card-action.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-action\nimport { CardAction, Card, CardHeader, CardTitle, CardDescription, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-action\nimport { CardAction, Card, CardHeader, CardTitle, CardDescription, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2784,7 +2790,7 @@
         {
           "path": "components/card-content.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-content\nimport { CardContent, Card, CardHeader, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-content\nimport { CardContent, Card, CardHeader, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2811,7 +2817,7 @@
         {
           "path": "components/card-description.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-description\nimport { CardDescription, Card, CardHeader, CardTitle, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-description\nimport { CardDescription, Card, CardHeader, CardTitle, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2838,7 +2844,7 @@
         {
           "path": "components/card-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-footer\nimport { CardFooter, Card, CardHeader, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-footer\nimport { CardFooter, Card, CardHeader, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2865,7 +2871,7 @@
         {
           "path": "components/card-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-header\nimport { CardHeader, Card, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-header\nimport { CardHeader, Card, CardTitle, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2892,7 +2898,7 @@
         {
           "path": "components/card-title.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-title\nimport { CardTitle, Card, CardHeader, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/card-title\nimport { CardTitle, Card, CardHeader, CardDescription, CardAction, MenuTrigger, Button, Menu, MenuItem, MenuSeparator, CardContent, Badge, AvatarGroup, Avatar, CardFooter } from \"@revido/kit\";\nimport { MoreHorizontal, Pencil, Copy, Trash2 } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3352,7 +3358,7 @@
         {
           "path": "components/chip.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chip\n// Supply your own: remove\nimport { Chip, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Chip leading={<Avatar name=\"Ada Lovelace\" size=\"sm\" />} onRemove={remove}>Ada Lovelace</Chip>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chip\n// Supply your own: remove\nimport { Chip, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Chip leading={<Avatar name=\"Nora Lind\" size=\"sm\" />} onRemove={remove}>Nora Lind</Chip>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3379,7 +3385,7 @@
         {
           "path": "components/citation-marker.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/citation-marker\n// Supply your own: openSource\nimport { CitationMarker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CitationMarker number={1} title=\"ACME-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/citation-marker\n// Supply your own: openSource\nimport { CitationMarker } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <CitationMarker number={1} title=\"WIL-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3422,7 +3428,7 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "ColorPicker",
-      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors, or the same controls in the page.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -3535,7 +3541,7 @@
       "name": "command-dialog",
       "type": "registry:ui",
       "title": "CommandDialog",
-      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.",
+      "description": "The ⌘K palette: a `Command` in a `Dialog` (`width`), top-aligned at 15vh.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -3923,7 +3929,7 @@
         {
           "path": "components/conversation.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation\n// Supply your own: sentAt, repliedAt, steps, rows, columns\nimport { Conversation, Message, Button, WorkSteps, Prose, DataTable } from \"@revido/kit\";\nimport { Copy } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Conversation>\n      <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n      <Message from=\"assistant\" author=\"Rev\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n        <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n        <Prose density=\"compact\"><p>One of ten projects reports a health status.</p></Prose>\n        <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n      </Message>\n    </Conversation>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/conversation\n// Supply your own: sentAt, repliedAt, steps, rows, columns\nimport { Conversation, Message, Button, WorkSteps, Prose, DataTable } from \"@revido/kit\";\nimport { Copy } from \"lucide-react\";\n\nexport function Example() {\n  return (\n    <Conversation>\n      <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n      <Message from=\"assistant\" author=\"Assistant\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n        <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n        <Prose density=\"compact\"><p>One of ten projects reports a health status.</p></Prose>\n        <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n      </Message>\n    </Conversation>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4382,7 +4388,7 @@
         {
           "path": "components/description-list.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/description-list\nimport { DescriptionList, Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Xero</CardTitle>\n        <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <DescriptionList\n          items={[\n            { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n            { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n            { term: \"Connected by\", details: \"sam@example.com\" },\n            { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n          ]}\n        />\n      </CardContent>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/description-list\nimport { DescriptionList, Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Tally</CardTitle>\n        <CardDescription>The accounting organisation invoices are sent to.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <DescriptionList\n          items={[\n            { term: \"Organisation\", details: \"Revido Studio B.V.\" },\n            { term: \"Status\", details: <Badge tone=\"success\">Connected</Badge> },\n            { term: \"Connected by\", details: \"sam@trailhead.example\" },\n            { term: \"Last synced\", details: \"24 Nov 2026, 09:12\" },\n          ]}\n        />\n      </CardContent>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4725,7 +4731,7 @@
         {
           "path": "components/editable-title.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { EditableTitle } from \"@revido/kit\";\n\nexport default function PreviewTitle() {\n  const [value, setValue] = useState(\"Acme rollout\");\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\n  </div>;\n}"
+          "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { EditableTitle } from \"@revido/kit\";\n\nexport default function PreviewTitle() {\n  const [value, setValue] = useState(\"Willow rollout\");\n  return <div className=\"grid w-full max-w-(--size-step-80) justify-items-center\">\n    <EditableTitle size=\"sm\" commitMode=\"blur\" align=\"center\" value={value} onChange={setValue} placeholder=\"Project name\" className=\"w-full\" />\n  </div>;\n}"
         }
       ],
       "meta": {
@@ -4883,7 +4889,7 @@
         {
           "path": "components/email-message.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/email-message\nimport { EmailMessage, EmailThread } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmailThread subject=\"Delivery is late\" time=\"Today, 09:12\">\n      <EmailMessage sender=\"Anna Visser\" senderLabel=\"Team\" email=\"anna@example.com\" time=\"Yesterday\" text=\"The new delivery is confirmed for Friday.\" />\n      <EmailMessage isUnread sender=\"Mark de Boer\" email=\"mark@example.com\"\n        to={[{ email: \"support@example.com\", isMe: true }]} cc={[{ email: \"tom@example.com\", name: \"Tom\" }]}\n        time=\"Today, 09:12\" text=\"Friday works, but only before noon.\" />\n    </EmailThread>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/email-message\nimport { EmailMessage, EmailThread } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <EmailThread subject=\"Delivery is late\" time=\"Today, 09:12\">\n      <EmailMessage sender=\"Anna Visser\" senderLabel=\"Team\" email=\"anna@trailhead.example\" time=\"Yesterday\" text=\"The new delivery is confirmed for Friday.\" />\n      <EmailMessage isUnread sender=\"Mark de Boer\" email=\"mark@trailhead.example\"\n        to={[{ email: \"support@trailhead.example\", isMe: true }]} cc={[{ email: \"tom@trailhead.example\", name: \"Tom\" }]}\n        time=\"Today, 09:12\" text=\"Friday works, but only before noon.\" />\n    </EmailThread>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4970,7 +4976,7 @@
         {
           "path": "components/field-description.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\n\nimport { useId } from \"react\";\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  const id = useId();\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor={id}>Invoice reference</FieldLabel>\n    <Input id={id} aria-describedby={id + \"-help\"} defaultValue=\"INV-26\" />\n    <FieldDescription id={id + \"-help\"}>Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
         }
       ],
       "meta": {
@@ -4999,7 +5005,7 @@
         {
           "path": "components/field-error.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, FieldError } from \"@revido/kit\";\n\nexport default function InvalidReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-(--size-step-72)\"} defaultValue=\"INV-\" isInvalid>\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} />\n    </div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n    <FieldError>Enter a full reference.</FieldError>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\n\nimport { ColorField, Input } from \"react-aria-components\";\nimport { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvalidColor() {\n  return (\n  <ColorField className={fieldStyles.root + \" w-(--size-step-72) max-w-full\"} isInvalid>\n    <FieldLabel>Brand color</FieldLabel>\n    <div className={fieldControlVariants()}>\n      <Input className={fieldInputClassName} placeholder=\"#4460E6\" />\n    </div>\n    <FieldDescription>Shown on your invoices.</FieldDescription>\n    <FieldError>Enter a full color code.</FieldError>\n  </ColorField>\n  );\n}"
         }
       ],
       "meta": {
@@ -5028,7 +5034,7 @@
         {
           "path": "components/field-label.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\nimport { Input, TextField } from \"react-aria-components\";\nimport { FieldDescription, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  return (\n  <TextField className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"} defaultValue=\"INV-26\">\n    <FieldLabel>Invoice reference</FieldLabel>\n    <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n    <FieldDescription>Shown on the PDF.</FieldDescription>\n  </TextField>\n  );\n}"
+          "content": "\"use client\";\n\nimport { useId } from \"react\";\nimport { FieldDescription, FieldLabel, fieldStyles, Input } from \"@revido/kit\";\n\nexport default function InvoiceReference() {\n  const id = useId();\n  return (\n  <div className={fieldStyles.root + \" w-full max-w-(--size-step-72)\"}>\n    <FieldLabel htmlFor={id}>Invoice reference</FieldLabel>\n    <Input id={id} aria-describedby={id + \"-help\"} defaultValue=\"INV-26\" />\n    <FieldDescription id={id + \"-help\"}>Shown on the PDF.</FieldDescription>\n  </div>\n  );\n}"
         }
       ],
       "meta": {
@@ -5048,7 +5054,8 @@
         "@revido/kit"
       ],
       "registryDependencies": [
-        "button"
+        "button",
+        "attachment-chip"
       ],
       "files": [
         {
@@ -5362,6 +5369,7 @@
       ],
       "registryDependencies": [
         "file-preview",
+        "attachment-list",
         "dialog"
       ],
       "files": [
@@ -5389,13 +5397,14 @@
       ],
       "registryDependencies": [
         "file-preview",
+        "attachment-list",
         "dialog"
       ],
       "files": [
         {
           "path": "components/image-viewer-counter.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/image-viewer-counter\nimport { ImageViewerCounter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ImageViewerCounter />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/image-viewer-counter\nimport { ImageViewerCounter, ImageViewer, ImageViewerTrigger } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ImageViewer items={[{ src: \"/images/front.jpg\", alt: \"Front of the house\" }, { src: \"/images/garden.jpg\", alt: \"Garden\" }]}>\n      <ImageViewerTrigger>View photos</ImageViewerTrigger>\n      <ImageViewerCounter />\n    </ImageViewer>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5416,6 +5425,7 @@
       ],
       "registryDependencies": [
         "file-preview",
+        "attachment-list",
         "dialog"
       ],
       "files": [
@@ -5812,7 +5822,7 @@
       "name": "kanban-empty-state",
       "type": "registry:ui",
       "title": "KanbanEmptyState",
-      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action.",
+      "description": "Empty lane hint, creation action, or both; drop feedback takes their place while a card is over the lane.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -5945,6 +5955,34 @@
         "import": "import { KitThemeScope } from \"@revido/kit\";"
       }
     },
+    "kit-viewport-scope": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kit-viewport-scope",
+      "type": "registry:ui",
+      "title": "KitViewportScope",
+      "description": "Lets an app shown in a part of a page take its layout from the width of that part.",
+      "dependencies": [
+        "@revido/kit"
+      ],
+      "registryDependencies": [
+        "kit-theme-scope",
+        "page-bar",
+        "filter-button"
+      ],
+      "files": [
+        {
+          "path": "components/kit-viewport-scope.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/kit-viewport-scope\n// Supply your own: crumbs, children\nimport { KitViewportScope, PageProvider, PageBar, PageContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <KitViewportScope>\n      <PageProvider>\n        <PageBar crumbs={crumbs} />\n        <PageContent>{children}</PageContent>\n      </PageProvider>\n    </KitViewportScope>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "https://kit.revido.co/components/kit-viewport-scope",
+        "import": "import { KitViewportScope } from \"@revido/kit\";"
+      }
+    },
     "label": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "label",
@@ -5990,7 +6028,7 @@
         {
           "path": "components/launcher-button.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/launcher-button\n// Supply your own: RevMarkCircle, openRev\nimport { LauncherButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <LauncherButton\n      leading={<RevMarkCircle />}\n      title=\"Ask Rev anything…\"\n      description=\"Projects · clients · meetings · docs\"\n      shortcut=\"mod+j\"\n      onPress={openRev}\n    />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/launcher-button\n// Supply your own: RevMarkCircle, openRev\nimport { LauncherButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <LauncherButton\n      leading={<RevMarkCircle />}\n      title=\"Ask anything…\"\n      description=\"Projects · clients · meetings · docs\"\n      shortcut=\"mod+j\"\n      onPress={openRev}\n    />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6217,7 +6255,7 @@
         {
           "path": "components/map-area-editor.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-area-editor\n// Supply your own: mapsKey, mapId\nimport { MapAreaEditor, LatLng, MapProvider } from \"@revido/kit/map\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [points, setPoints] = useState<readonly LatLng[]>([]);\n\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-128) min-w-0\">\n        <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} defaultCenter={{ lat: 52.094, lng: 5.12 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/map-area-editor\n// Supply your own: mapsKey, mapId\nimport { MapAreaEditor, type LatLng, MapProvider } from \"@revido/kit/map\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [points, setPoints] = useState<readonly LatLng[]>([]);\n\n  return (\n    <MapProvider apiKey={mapsKey} mapId={mapId}>\n      <div className=\"flex h-(--size-step-128) min-w-0\">\n        <MapAreaEditor label=\"Delivery zone North\" value={points} onChange={setPoints} defaultCenter={{ lat: 52.094, lng: 5.12 }} />\n      </div>\n    </MapProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6590,7 +6628,7 @@
         {
           "path": "components/message-copy-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-copy-button\nimport { MessageCopyButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageCopyButton text=\"The assistant answer\" />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-copy-button\nimport { MessageCopyButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageCopyButton text=\"Orders leave the same day.\" />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6652,7 +6690,7 @@
         {
           "path": "components/message-group.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-group\n// Supply your own: group, message\nimport { MessageGroup, Message } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Rev\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-group\n// Supply your own: group, message\nimport { MessageGroup, Message } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Assistant\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -6710,7 +6748,7 @@
         {
           "path": "components/message-preview.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-preview\n// Supply your own: open, send\nimport { MessagePreview, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessagePreview text=\"Prepared reply\" supporting=\"Service: € 208.00\" onOpen={open} openLabel=\"Edit reply\" actions={<Button onPress={send}>Send</Button>} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/message-preview\n// Supply your own: open, send\nimport { MessagePreview, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <MessagePreview text=\"Prepared reply\" supporting=\"Service: €208.00\" onOpen={open} openLabel=\"Edit reply\" actions={<Button onPress={send}>Send</Button>} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7365,7 +7403,7 @@
       "name": "peek-body",
       "type": "registry:ui",
       "title": "PeekBody",
-      "description": "PeekBody is a part of Peek.",
+      "description": "The content of a Peek.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7394,7 +7432,7 @@
       "name": "peek-close",
       "type": "registry:ui",
       "title": "PeekClose",
-      "description": "PeekClose is a part of Peek.",
+      "description": "A button that closes the Peek, for a Cancel or Done in its footer.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7423,7 +7461,7 @@
       "name": "peek-description",
       "type": "registry:ui",
       "title": "PeekDescription",
-      "description": "PeekDescription is a part of Peek.",
+      "description": "One line under the title of a Peek, read out as its description.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7452,7 +7490,7 @@
       "name": "peek-footer",
       "type": "registry:ui",
       "title": "PeekFooter",
-      "description": "PeekFooter is a part of Peek.",
+      "description": "Actions at the bottom of a Peek, under a line: open the full record, or save.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7481,7 +7519,7 @@
       "name": "peek-header",
       "type": "registry:ui",
       "title": "PeekHeader",
-      "description": "PeekHeader is a part of Peek.",
+      "description": "Top row of a Peek: the title, the description and the actions beside them.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7510,7 +7548,7 @@
       "name": "peek-title",
       "type": "registry:ui",
       "title": "PeekTitle",
-      "description": "PeekTitle is a part of Peek.",
+      "description": "Names the record in a Peek, and names the panel for screen readers.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7753,7 +7791,7 @@
         {
           "path": "components/project-card.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/project-card\nimport { ProjectCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ProjectCard size=\"compact\" title=\"Client portal\" metric={{ label: \"Labour cost\", value: \"$6,043\" }} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/project-card\nimport { ProjectCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ProjectCard size=\"compact\" title=\"Client portal\" metric={{ label: \"Labour cost\", value: \"€6,043\" }} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -7824,7 +7862,7 @@
       "name": "property-grid",
       "type": "registry:ui",
       "title": "PropertyGrid",
-      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+      "description": "One or two tightly spaced columns of record property fields; two become one where they do not fit. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -7922,7 +7960,7 @@
         {
           "path": "components/property-select.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-select\nimport { PropertySelect, PropertyOption, Icon } from \"@revido/kit\";\nimport { CircleDashed } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst options: PropertyOption[] = [\n  { id: \"backlog\", label: \"Backlog\", leading: {\"kind\":\"status\",\"category\":\"backlog\"} },\n  { id: \"todo\", label: \"To do\", leading: {\"kind\":\"status\",\"category\":\"todo\"} },\n  { id: \"active\", label: \"In progress\", leading: {\"kind\":\"status\",\"category\":\"in-progress\"} },\n  { id: \"review\", label: \"In review\", leading: {\"kind\":\"status\",\"category\":\"in-review\",\"color\":\"var(--info)\"} },\n  { id: \"done\", label: \"Done\", leading: {\"kind\":\"status\",\"category\":\"done\"} },\n  { id: \"canceled\", label: \"Canceled\", leading: {\"kind\":\"status\",\"category\":\"cancelled\"} },\n  { id: \"blocked\", label: \"Blocked\", leading: {\"kind\":\"status\",\"category\":\"blocked\"} },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(\"active\");\n  return (\n    <PropertySelect\n      label=\"Status\" icon={<Icon as={CircleDashed} tone=\"tertiary\" />}\n      options={options} value={value} onChange={setValue}\n      layout=\"chip\" selectionMode=\"single\"\n      searchable={false}\n      placeholder=\"Set status\"\n      allowNone={false} noneLabel=\"None\"\n      isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n    />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/property-select\nimport { PropertySelect, type PropertyOption, Icon } from \"@revido/kit\";\nimport { CircleDashed } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst options: PropertyOption[] = [\n  { id: \"backlog\", label: \"Backlog\", leading: {\"kind\":\"status\",\"category\":\"backlog\"} },\n  { id: \"todo\", label: \"To do\", leading: {\"kind\":\"status\",\"category\":\"todo\"} },\n  { id: \"active\", label: \"In progress\", leading: {\"kind\":\"status\",\"category\":\"in-progress\"} },\n  { id: \"review\", label: \"In review\", leading: {\"kind\":\"status\",\"category\":\"in-review\",\"color\":\"var(--info)\"} },\n  { id: \"done\", label: \"Done\", leading: {\"kind\":\"status\",\"category\":\"done\"} },\n  { id: \"canceled\", label: \"Canceled\", leading: {\"kind\":\"status\",\"category\":\"cancelled\"} },\n  { id: \"blocked\", label: \"Blocked\", leading: {\"kind\":\"status\",\"category\":\"blocked\"} },\n];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(\"active\");\n  return (\n    <PropertySelect\n      label=\"Status\" icon={<Icon as={CircleDashed} tone=\"tertiary\" />}\n      options={options} value={value} onChange={setValue}\n      layout=\"chip\" selectionMode=\"single\"\n      searchable={false}\n      placeholder=\"Set status\"\n      allowNone={false} noneLabel=\"None\"\n      isDisabled={false} disabledReason=\"Only the project owner can change this property\"\n    />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8005,7 +8043,7 @@
         {
           "path": "components/prose.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/prose\nimport { Prose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Prose><h1>Release notes</h1><p>Read the <a href=\"https://example.com/guide\">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/prose\nimport { Prose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Prose><h1>Release notes</h1><p>Read the <a href=\"https://trailhead.example/guide\">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8074,7 +8112,7 @@
       "name": "radio-card-group",
       "type": "registry:ui",
       "title": "RadioCardGroup",
-      "description": "A RadioGroup whose options are full-width cards (`RadioCard`).",
+      "description": "A RadioGroup whose options are cards (`RadioCard`), stacked or side by side\n(`orientation=\"horizontal\"`).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -8128,7 +8166,7 @@
       "name": "radio-group-item",
       "type": "registry:ui",
       "title": "RadioGroupItem",
-      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`).",
+      "description": "Radix-compatible name for `Radio` (`<RadioGroupItem value id />`\nwith your own `<label htmlFor>`).",
       "dependencies": [
         "@revido/kit"
       ],
@@ -8221,7 +8259,7 @@
         {
           "path": "components/recipient-fields.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/recipient-fields\n// Supply your own: contacts\nimport { RecipientFields, RecipientFieldsValue } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [people, setPeople] = useState<RecipientFieldsValue>({ to: [] });\n\n  return (\n    <RecipientFields variant=\"plain\" isCollapsible value={people} onChange={setPeople} suggestions={contacts} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/recipient-fields\n// Supply your own: contacts\nimport { RecipientFields, type RecipientFieldsValue } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [people, setPeople] = useState<RecipientFieldsValue>({ to: [] });\n\n  return (\n    <RecipientFields variant=\"plain\" isCollapsible value={people} onChange={setPeople} suggestions={contacts} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8251,7 +8289,7 @@
         {
           "path": "components/record-card.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-card\n// Supply your own: recordSummary\nimport { RecordCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordCard summary={recordSummary} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-card\nimport { RecordCard } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordCard summary={{ type: \"project\", id: \"p1\", title: \"Website redesign\", identifier: \"WEB-1\", leading: { kind: \"status\", category: \"in-progress\" }, status: { label: \"In progress\", category: \"in-progress\" }, fields: [] }} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8272,7 +8310,8 @@
       ],
       "registryDependencies": [
         "record-preview",
-        "hover-card"
+        "hover-card",
+        "editor"
       ],
       "files": [
         {
@@ -8368,7 +8407,7 @@
         {
           "path": "components/record-drawer.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-drawer\n// Supply your own: open, setOpen, title, setTitle, properties, comments, rail, tasks\nimport { RecordDrawer, EditableTitle, RecordSection } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: \"ACME-13\", copyValue: \"/projects/acme?feature=ACME-13\" }} propertyBar={properties} comments={comments} rail={rail}>\n      <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n    </RecordDrawer>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-drawer\n// Supply your own: open, setOpen, title, setTitle, properties, comments, rail, tasks\nimport { RecordDrawer, EditableTitle, RecordSection } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: \"WIL-13\", copyValue: \"/projects/willow?feature=WIL-13\" }} propertyBar={properties} comments={comments} rail={rail}>\n      <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n    </RecordDrawer>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8458,7 +8497,7 @@
         {
           "path": "components/record-peek.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-peek\n// Supply your own: recordSummary, loadDetail, closePeek\nimport { RecordPeek } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <RecordPeek summary={recordSummary} loadDetail={loadDetail} onClose={closePeek} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-peek\nimport { RecordPeek, type RecordSummary } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const summary: RecordSummary = { type: \"project\", id: \"p1\", title: \"Website redesign\", leading: { kind: \"status\", category: \"todo\" }, fields: [] };\n  const [open, setOpen] = useState<RecordSummary | null>(summary);\n\n  return (\n    <RecordPeek summary={open} loadDetail={async () => ({ status: \"ok\", detail: { sections: [] } })} onClose={() => setOpen(null)} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8486,7 +8525,7 @@
         {
           "path": "components/record-preview.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-preview\n// Supply your own: properties\nimport { RecordPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"w-(--popover-width-md)\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/record-preview\n// Supply your own: properties\nimport { RecordPreview } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"w-(--popover-width-md) max-w-full\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8762,7 +8801,7 @@
         {
           "path": "components/review-row.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-row\n// Supply your own: source, preparedContent, explicitAction\nimport { ReviewRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context={source} summary={preparedContent} review={explicitAction} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-row\n// Supply your own: source, preparedContent, explicitAction\nimport { ReviewRow } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow framed context={source} summary={preparedContent} review={explicitAction} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8789,7 +8828,7 @@
         {
           "path": "components/review-summary-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-summary-button\nimport { ReviewSummaryButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-summary-button\nimport { ReviewSummaryButton, ReviewRow, ReviewValues } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context=\"Update the address\" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>\n      <ReviewValues items={[{ label: \"Street\", value: \"Station Road 12\" }, { label: \"City\", value: \"Utrecht\" }]} />\n    </ReviewRow>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -8816,7 +8855,7 @@
         {
           "path": "components/review-values.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-values\nimport { ReviewValues } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewValues items={[{ label: \"Status\", value: \"Ready\" }]} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/review-values\nimport { ReviewValues, ReviewRow, ReviewSummaryButton } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context=\"Update the address\" summary={<ReviewSummaryButton>New office address</ReviewSummaryButton>}>\n      <ReviewValues items={[{ label: \"Street\", value: \"Station Road 12\" }, { label: \"City\", value: \"Utrecht\" }]} />\n    </ReviewRow>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9041,7 +9080,7 @@
         {
           "path": "components/setup-checklist.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/setup-checklist\nimport { SetupChecklist } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SetupChecklist\n      title=\"Billing setup\"\n      description=\"Complete these steps to activate automated invoicing.\"\n      steps={[\n        { id: \"bank\", title: \"Connect bank feed\", done: true },\n        {\n          id: \"clients\",\n          title: \"Link client accounts\",\n          description: \"Map active workspaces to invoicing contacts.\",\n          done: false,\n          actionLabel: \"Review clients\",\n          href: \"/clients\",\n          pendingLabel: \"Still to link\",\n          pending: [\n            { id: \"acme\", name: \"Acme Corp\", href: \"/clients/acme\" },\n            { id: \"northwind\", name: \"Northwind\", href: \"/clients/northwind\" },\n            { id: \"solstice\", name: \"Solstice\", href: \"/clients/solstice\" },\n            { id: \"harbor\", name: \"Harbor Labs\", href: \"/clients/harbor\" },\n          ],\n        },\n        { id: \"schedule\", title: \"Schedule monthly run\", done: false, actionLabel: \"Configure\", href: \"/billing/schedule\" },\n      ]}\n    />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/setup-checklist\nimport { SetupChecklist } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SetupChecklist\n      title=\"Billing setup\"\n      description=\"Complete these steps to activate automated invoicing.\"\n      steps={[\n        { id: \"bank\", title: \"Connect bank feed\", done: true },\n        {\n          id: \"clients\",\n          title: \"Link client accounts\",\n          description: \"Map active workspaces to invoicing contacts.\",\n          done: false,\n          actionLabel: \"Review clients\",\n          href: \"/clients\",\n          pendingLabel: \"Still to link\",\n          pending: [\n            { id: \"willow\", name: \"Willow Clinic\", href: \"/clients/willow\" },\n            { id: \"northwind\", name: \"Northwind\", href: \"/clients/northwind\" },\n            { id: \"solstice\", name: \"Solstice\", href: \"/clients/solstice\" },\n            { id: \"harbor\", name: \"Harbor Labs\", href: \"/clients/harbor\" },\n          ],\n        },\n        { id: \"schedule\", title: \"Schedule monthly run\", done: false, actionLabel: \"Configure\", href: \"/billing/schedule\" },\n      ]}\n    />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9293,7 +9332,7 @@
         {
           "path": "components/sidebar-account.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-account\nimport { SidebarAccount, SidebarFooter, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarFooter>\n      <SidebarAccount\n        name=\"Ada Lovelace\"\n        description=\"Acme Logistics\"\n        aria-label=\"Account menu for Ada Lovelace\"\n        menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n      />\n    </SidebarFooter>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-account\nimport { SidebarAccount, SidebarFooter, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarFooter>\n      <SidebarAccount\n        name=\"Nora Lind\"\n        description=\"Willow Logistics\"\n        aria-label=\"Account menu for Nora Lind\"\n        menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n      />\n    </SidebarFooter>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9349,7 +9388,7 @@
         {
           "path": "components/sidebar-content.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-content\n// Supply your own: SidebarColumn, Brand\nimport { SidebarContent, SidebarProvider, SidebarTrigger, Sidebar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n        <SidebarTrigger className=\"inline-flex\" />\n        <span>Acme</span>\n      </div>\n      <SidebarColumn><Sidebar aria-label=\"Main\">\n        <Brand />\n        <SidebarContent>…</SidebarContent>\n      </Sidebar></SidebarColumn>\n    </SidebarProvider>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-content\n// Supply your own: SidebarColumn, Brand\nimport { SidebarContent, SidebarProvider, SidebarTrigger, Sidebar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n        <SidebarTrigger className=\"inline-flex\" />\n        <span>Willow</span>\n      </div>\n      <SidebarColumn><Sidebar aria-label=\"Main\">\n        <Brand />\n        <SidebarContent>…</SidebarContent>\n      </Sidebar></SidebarColumn>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9377,7 +9416,7 @@
         {
           "path": "components/sidebar-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-footer\nimport { SidebarFooter, SidebarAccount, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarFooter>\n      <SidebarAccount\n        name=\"Ada Lovelace\"\n        description=\"Acme Logistics\"\n        aria-label=\"Account menu for Ada Lovelace\"\n        menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n      />\n    </SidebarFooter>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-footer\nimport { SidebarFooter, SidebarAccount, Menu, MenuItem } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarFooter>\n      <SidebarAccount\n        name=\"Nora Lind\"\n        description=\"Willow Logistics\"\n        aria-label=\"Account menu for Nora Lind\"\n        menu={<Menu><MenuItem id=\"logout\" tone=\"danger\">Log out</MenuItem></Menu>}\n      />\n    </SidebarFooter>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9433,7 +9472,7 @@
         {
           "path": "components/sidebar-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-header\nimport { SidebarHeader, SidebarProvider, SidebarTrigger, Sidebar, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-header\nimport { SidebarHeader, SidebarProvider, SidebarTrigger, Sidebar, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label=\"Assistant\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9517,7 +9556,7 @@
         {
           "path": "components/sidebar-section.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-section\nimport { SidebarSection, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-section\nimport { SidebarSection, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label=\"Assistant\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9545,7 +9584,7 @@
         {
           "path": "components/sidebar-toggle.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-toggle\nimport { SidebarToggle, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-toggle\nimport { SidebarToggle, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarSection, SidebarItem, SidebarFooter } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <>\n      {/* The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed. */}\n      <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Assistant</SidebarHeader><SidebarContent><SidebarGroup label=\"Assistant\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -9573,7 +9612,7 @@
         {
           "path": "components/sidebar-trigger.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-trigger\n// Supply your own: SidebarColumn, Brand\nimport { SidebarTrigger, SidebarProvider, Sidebar, SidebarContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n        <SidebarTrigger className=\"inline-flex\" />\n        <span>Acme</span>\n      </div>\n      <SidebarColumn><Sidebar aria-label=\"Main\">\n        <Brand />\n        <SidebarContent>…</SidebarContent>\n      </Sidebar></SidebarColumn>\n    </SidebarProvider>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/sidebar-trigger\n// Supply your own: SidebarColumn, Brand\nimport { SidebarTrigger, SidebarProvider, Sidebar, SidebarContent } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n        <SidebarTrigger className=\"inline-flex\" />\n        <span>Willow</span>\n      </div>\n      <SidebarColumn><Sidebar aria-label=\"Main\">\n        <Brand />\n        <SidebarContent>…</SidebarContent>\n      </Sidebar></SidebarColumn>\n    </SidebarProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10098,7 +10137,7 @@
         {
           "path": "components/table.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table\nimport { Table, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, TableHeader, TableRow, TableHead, TableBody, TableCell, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table\nimport { Table, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, TableHeader, TableRow, TableHead, TableBody, TableCell, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10113,7 +10152,7 @@
       "name": "table-body",
       "type": "registry:ui",
       "title": "TableBody",
-      "description": "TableBody is a part of Table.",
+      "description": "The data rows of a Table.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10125,7 +10164,7 @@
         {
           "path": "components/table-body.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-body\nimport { TableBody, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableRow, TableHead, TableCell, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-body\nimport { TableBody, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableRow, TableHead, TableCell, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10140,7 +10179,7 @@
       "name": "table-cell",
       "type": "registry:ui",
       "title": "TableCell",
-      "description": "TableCell is a part of Table.",
+      "description": "One value in a row of a Table.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10152,7 +10191,7 @@
         {
           "path": "components/table-cell.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-cell\nimport { TableCell, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableRow, TableHead, TableBody, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-cell\nimport { TableCell, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableRow, TableHead, TableBody, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10167,7 +10206,7 @@
       "name": "table-footer",
       "type": "registry:ui",
       "title": "TableFooter",
-      "description": "TableFooter is a part of Table.",
+      "description": "The closing rows of a Table, for totals.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10179,7 +10218,7 @@
         {
           "path": "components/table-footer.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-footer\nimport { TableFooter, Table, TableRow, TableCell } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableFooter><TableRow><TableCell>12 results</TableCell></TableRow></TableFooter></Table>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-footer\nimport { TableFooter, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Table aria-label=\"Hours\">\n      <TableHeader><TableRow><TableHead>Task</TableHead><TableHead>Hours</TableHead></TableRow></TableHeader>\n      <TableBody><TableRow><TableCell><TableTitle detail=\"Website redesign\">Design</TableTitle></TableCell><TableCell>12</TableCell></TableRow></TableBody>\n      <TableFooter><TableRow><TableCell>Total</TableCell><TableCell>12</TableCell></TableRow></TableFooter>\n    </Table>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10194,7 +10233,7 @@
       "name": "table-head",
       "type": "registry:ui",
       "title": "TableHead",
-      "description": "TableHead is a part of Table.",
+      "description": "The name of a column.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10206,7 +10245,7 @@
         {
           "path": "components/table-head.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-head\nimport { TableHead, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableRow, TableBody, TableCell, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-head\nimport { TableHead, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableRow, TableBody, TableCell, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10221,7 +10260,7 @@
       "name": "table-header",
       "type": "registry:ui",
       "title": "TableHeader",
-      "description": "TableHeader is a part of Table.",
+      "description": "The header rows of a Table: one TableRow with a TableHead for each column.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10233,7 +10272,7 @@
         {
           "path": "components/table-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-header\nimport { TableHeader, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableRow, TableHead, TableBody, TableCell, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-header\nimport { TableHeader, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableRow, TableHead, TableBody, TableCell, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10248,7 +10287,7 @@
       "name": "table-row",
       "type": "registry:ui",
       "title": "TableRow",
-      "description": "TableRow is a part of Table.",
+      "description": "One row of a Table, with the same hover and selected tint as a DataTable row.",
       "dependencies": [
         "@revido/kit"
       ],
@@ -10260,7 +10299,7 @@
         {
           "path": "components/table-row.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-row\nimport { TableRow, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableHead, TableBody, TableCell, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-row\nimport { TableRow, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableHead, TableBody, TableCell, TableTitle, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10287,7 +10326,7 @@
         {
           "path": "components/table-title.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-title\nimport { TableTitle, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@acme.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/table-title\nimport { TableTitle, Card, CardHeader, CardTitle, Badge, CardDescription, CardAction, Button, Table, TableHeader, TableRow, TableHead, TableBody, TableCell, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Team members <Badge size=\"sm\">2</Badge></CardTitle>\n        <CardDescription>People with access to this project.</CardDescription>\n        <CardAction><Button variant=\"outline\" size=\"sm\">Export</Button><Button size=\"sm\">Invite</Button></CardAction>\n      </CardHeader>\n      <Table>\n        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>\n        <TableBody>\n          <TableRow>\n            <TableCell><TableTitle leading={<Avatar name=\"Sam Lee\" isDecorative />} detail=\"sam@willow.example\">Sam Lee</TableTitle></TableCell>\n            <TableCell>Designer</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10538,7 +10577,7 @@
         {
           "path": "components/time-field.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/time-field\n// Supply your own: time, setTime\nimport { TimeField } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/time-field\nimport { TimeField, type Time, parseTime } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [time, setTime] = useState<Time | null>(parseTime(\"09:30\"));\n\n  return (\n    <TimeField label=\"Starts at\" description=\"Local time\" value={time} onChange={setTime} />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -10652,7 +10691,7 @@
         {
           "path": "components/toaster.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toaster\nimport { Toaster, toast } from \"@revido/kit\";\n\nexport function example() {\n  toast(\"Link copied\");\n  toast.success(\"Proposal sent\", { description: \"Acme will get an email.\" });\n  toast.error(\"Couldn't save\");\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/toaster\nimport { Toaster, toast } from \"@revido/kit\";\n\nexport function example() {\n  toast(\"Link copied\");\n  toast.success(\"Proposal sent\", { description: \"Willow will get an email.\" });\n  toast.error(\"Couldn't save\");\n}\n"
         }
       ],
       "meta": {
@@ -10850,7 +10889,7 @@
         {
           "path": "components/weekly-hours-editor.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/weekly-hours-editor\nimport { WeeklyHoursEditor, WeeklyHours, Button, weeklyHoursProblems } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [hours, setHours] = useState<WeeklyHours[]>([{ weekday: 1, start: \"09:00\", end: \"17:00\" }]);\n\n  return (\n    <>\n      <WeeklyHoursEditor label=\"When can people book you?\" value={hours} onChange={setHours} />\n      <Button disabled={weeklyHoursProblems(hours).length > 0}>Save hours</Button>\n    </>\n  );\n}\n"
+          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/weekly-hours-editor\nimport { WeeklyHoursEditor, type WeeklyHours, Button, weeklyHoursProblems } from \"@revido/kit\";\nimport { useState } from \"react\";\n\nexport function Example() {\n  const [hours, setHours] = useState<WeeklyHours[]>([{ weekday: 1, start: \"09:00\", end: \"17:00\" }]);\n\n  return (\n    <>\n      <WeeklyHoursEditor label=\"When can people book you?\" value={hours} onChange={setHours} />\n      <Button disabled={weeklyHoursProblems(hours).length > 0}>Save hours</Button>\n    </>\n  );\n}\n"
         }
       ],
       "meta": {

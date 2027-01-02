@@ -44,8 +44,8 @@ describe('Revido brand assets',()=>{
   expect(brand).toContain('fill="#ffffff"');
   expect(brand).not.toContain('var(--background)');
   expect(renderToStaticMarkup(createElement(RevidoMark))).toContain('currentColor');
-  expect(readFileSync('src/features/navigation/site-shell.tsx','utf8').match(/<RevidoMark[^>]*tone="brand"/g)).toHaveLength(2);
-  expect(/\.brand-mark\{[^}]*\}/.exec(readFileSync('src/app/globals.css','utf8'))?.[0]).not.toMatch(/--primary/);
+  for(const file of ['site-shell.tsx','site-footer.tsx'])expect(readFileSync(`src/features/navigation/${file}`,'utf8').match(/<RevidoMark[^>]*tone="brand"/g)).toHaveLength(1);
+  expect(/\.brand-mark\{[^}]*\}/.exec(readFileSync('src/styles/navigation.css','utf8'))?.[0]).not.toMatch(/--primary/);
  });
  it('ships home-screen icons, with full-bleed Apple and maskable icons',()=>{
   for(const [file,px] of [['public/icon-192.png',192],['public/icon-512.png',512],['public/icon-maskable-512.png',512]] as const)expect(size(file)).toMatchObject({width:px,height:px});
@@ -68,6 +68,6 @@ describe('Revido brand assets',()=>{
   for(const icon of m.icons??[])expect(existsSync(`public${icon.src}`),icon.src).toBe(true);
  });
  it('never falls back to a text glyph for the brand mark',()=>{
-  for(const file of ['src/features/navigation/site-shell.tsx','src/app/page.tsx'])expect(readFileSync(file,'utf8')).not.toContain('✳');
+  for(const file of ['src/features/navigation/site-shell.tsx','src/features/navigation/site-footer.tsx','src/app/page.tsx'])expect(readFileSync(file,'utf8')).not.toContain('✳');
  });
 });

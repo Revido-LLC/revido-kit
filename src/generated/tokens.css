@@ -77,7 +77,7 @@
   --info-200: oklch(0.875 0.0657 245);
   --info-300: oklch(0.79 0.1141 245);
   --info-400: oklch(0.68 0.14 245);
-  --info-500: oklch(0.52 0.1309 245);
+  --info-500: oklch(0.505 0.1271 245);
   --info-600: oklch(0.48 0.1208 245);
   --info-700: oklch(0.41 0.1032 245);
   --info-800: oklch(0.34 0.0856 245);
@@ -132,7 +132,7 @@
   --destructive-foreground: var(--gray-0);
   --badge-danger: color-mix(in srgb, oklch(0.68 0.15 27) 9%, oklch(0.99 0.0022 75));
   --success: var(--success-500);
-  --success-subtle: oklch(0.74 0.15 150 / 14%);
+  --success-subtle: oklch(0.74 0.15 150 / 12%);
   --success-foreground: var(--gray-0);
   --badge-success: color-mix(in srgb, oklch(0.74 0.15 150) 10.5%, oklch(0.99 0.0022 75));
   --warning: var(--warning-500);
@@ -306,6 +306,7 @@
   --conversation-width: 36rem;
   --drawer-width-sm: clamp(340px, 35vw, 500px);
   --drawer-inset: var(--shell-inset, 0.75rem);
+  --drawer-flush: 0;
   --drawer-width-xs: 18rem;
   --peek-width-default: 480px;
   --drawer-width-md: clamp(420px, 40vw, 680px);

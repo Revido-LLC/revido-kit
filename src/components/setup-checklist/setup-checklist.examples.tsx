@@ -22,7 +22,7 @@ const BILLING_STEPS: SetupChecklistStep[] = [
     href: "#clients",
     pendingLabel: "Still to link",
     pending: [
-      { id: "acme", name: "Acme Corp", href: "#acme" },
+      { id: "willow", name: "Willow Clinic", href: "#willow" },
       { id: "northwind", name: "Northwind", href: "#northwind" },
       { id: "solstice", name: "Solstice", href: "#solstice" },
       { id: "harbor", name: "Harbor Labs", href: "#harbor" },
@@ -139,7 +139,7 @@ export const { meta, examples } = defineExamples(
       href: "/clients",
       pendingLabel: "Still to link",
       pending: [
-        { id: "acme", name: "Acme Corp", href: "/clients/acme" },
+        { id: "willow", name: "Willow Clinic", href: "/clients/willow" },
         { id: "northwind", name: "Northwind", href: "/clients/northwind" },
         { id: "solstice", name: "Solstice", href: "/clients/solstice" },
         { id: "harbor", name: "Harbor Labs", href: "/clients/harbor" },

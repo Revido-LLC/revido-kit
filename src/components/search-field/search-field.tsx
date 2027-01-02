@@ -12,7 +12,7 @@ import {
   type SearchFieldProps as AriaSearchFieldProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { controlAffordanceVariants, type ControlShape, type ControlVariant } from "../../lib/control-styles";
+import { controlAffordanceVariants, fieldTouchRoom, fieldInputTouch, type ControlShape, type ControlVariant } from "../../lib/control-styles";
 import { inputHints, type AutoCapitalizeProps } from "../../lib/input-hints";
 import {
   FieldHelp,
@@ -58,6 +58,7 @@ export function SearchField({
   shape = "control",
   placeholder: placeholderMessageOverride,
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   isDisabled,
@@ -76,19 +77,24 @@ export function SearchField({
       data-slot="search-field"
       className={cn("group/search", fieldStyles.root, className)}
     >
-      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
         className={cn(fieldControlVariants({ size, variant, shape }), "pe-1", controlClassName)}
       >
         <Search aria-hidden className="text-foreground-tertiary" />
-        <Input placeholder={placeholder} className={fieldInputClassName} />
-        <AriaButton
-          className={cn(controlAffordanceVariants({ size, shape }), "group-data-[empty]/search:invisible")}
-        >
-          <X aria-hidden />
-        </AriaButton>
+        <Input placeholder={placeholder} className={cn(fieldInputClassName, fieldInputTouch, fieldTouchRoom.input)} />
+        {/* Empty, there is nothing to clear: the text has the room. */}
+        <span className={cn("flex shrink-0 pointer-coarse:max-w-(--size-step-9) pointer-coarse:group-data-[empty]/search:grow-0", fieldTouchRoom.row)}>
+          <span className={cn(fieldTouchRoom.cell, "justify-end")}>
+            <AriaButton
+              className={cn(controlAffordanceVariants({ size, shape }), fieldTouchRoom.button, "group-data-[empty]/search:invisible")}
+            >
+              <X aria-hidden />
+            </AriaButton>
+          </span>
+        </span>
       </Group>
       <FieldHelp description={description} errorMessage={errorMessage} />
     </AriaSearchField>

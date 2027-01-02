@@ -34,7 +34,7 @@ the label (tertiary, underlined; cobalt on hover or press).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` (required) | `ReactNode` |  | Metric label (e.g. “Pipeline”). |
-| `value` (required) | `ReactNode` |  | The number or short value — use tabular numerals via the default styles. |
+| `value` (required) | `ReactNode` |  | The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole. |
 | `action` | `ReactNode` |  | Optional drill-down control pinned to the bottom of the card — typically a `StatCardAction` (“View invoices”). Cards in a grid stretch to equal height so every action sits on the same baseline. Set `pressable` to make the whole card open the action. |
 | `detail` | `ReactNode` |  | Optional context under the value (period, unit, delta). Always above the action. |
 | `icon` | `ComponentType<{ className?: string; "aria-hidden"?: boolean; }>` |  | Optional leading icon next to the label. |
@@ -67,8 +67,18 @@ Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI s
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<StatCard label="Pipeline" value="$128k" detail="12 open" />
-<StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />
+<StatCard label="Pipeline" value="€128k" detail="12 open" />
+<StatCard label="Won (MTD)" value="€42k" detail="+8%" valueClassName="text-success" />
+```
+
+### In a narrow place
+
+A number stays whole: it gets smaller where the card has no room for it at full size.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<StatCard label="Revenue" value="€1,284,500.00" />
 ```
 
 ### Aligned footer actions
@@ -80,7 +90,7 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <StatCard
   label="Receivables"
-  value="$73.5k"
+  value="€73.5k"
   detail="12 open"
   action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}
 />
@@ -123,7 +133,7 @@ Usage fragment · Supply the application values shown below.
     },
     "value": {
       "x-kit": "node",
-      "description": "The number or short value — use tabular numerals via the default styles."
+      "description": "The number or short value, in tabular numerals. In a narrow card a number gets smaller and stays whole."
     },
     "detail": {
       "x-kit": "node",
@@ -212,8 +222,10 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `stat-card/pressable-cards` — With `pressable` the whole card goes where its action goes: one link for the keyboard, the card shows a hover border. Use it for dashboard tiles that each open a list.
 - `stat-card/metrics-row#pipeline` — Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
 - `stat-card/metrics-row#won-mtd` — Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
+- `stat-card/in-a-narrow-place` — A number stays whole: it gets smaller where the card has no room for it at full size.
 
 ## Unsupported props
 

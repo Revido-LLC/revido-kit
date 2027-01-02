@@ -29,6 +29,13 @@ describe("Kit fonts", () => {
     for (const path of paths) expect(existsSync(resolve(KIT, "src/next", path)), path).toBe(true);
   });
 
+  it("preloads only the upright font, in one family with the italic", () => {
+    const calls = read("src/next/font.ts").split("localFont({").slice(1);
+    expect(calls.map((call) => [call.includes("Italic.woff2"), call.includes("preload: false"), call.match(/prop: "font-family", value: "([^"]+)"/)?.[1]])).toEqual([[false, false, undefined], [true, true, "revidoFont"]]);
+    // Next.js calls a family after its constant; the italic has to be used, or a bundler drops its CSS.
+    expect(read("src/next/font.ts")).toMatch(/const revidoFont = localFont\([^]+\[revidoFont, revidoFontItalic\]/);
+  });
+
   it("sizes a stand-in for Inter on devices without Arial", () => {
     const names = read("src/next/font.ts").match(/fallback: \[([^\]]+)\]/)![1]!.match(/[^",]+(?=")/g)!.filter((name) => name.trim());
     expect(names).toEqual(["Inter Fallback", "Inter Fallback Roboto"]);

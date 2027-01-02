@@ -44,19 +44,21 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `confirmMode` | `"click" \| "hold"` | `"click"` | How the confirm button is activated. `click` (default) is a normal press; `hold` requires pressing and holding it for `holdDurationMs` while a fill shows progress (or holding Space/Enter) — for irreversible actions like Delete. Releasing early cancels. Screen-reader activation (no hold possible) confirms immediately. |
 | `danger` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
 | `defaultOpen` | `boolean` |  | Starts open, when uncontrolled. |
+| `finalFocusRef` | `RefObject<HTMLElement>` |  | Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row. |
 | `holdDurationMs` | `number` | `1200` | Hold time in milliseconds for `confirmMode="hold"`. |
 | `isConfirmDisabled` | `boolean` | `false` | Block confirmation for validation/stale previews while Cancel and body controls remain usable. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
 | `isPending` | `boolean` | `false` | App-owned pending work. Disables Cancel/Confirm and Escape while a save runs. |
 | `onCancel` | `(() => void)` |  | Runs when the user cancels: the Cancel button, or Escape when controlled with `isOpen`. Inside a `DialogTrigger`, Escape is reported by the trigger's `onOpenChange`. |
-| `onConfirm` | `(() => void \| Promise<unknown>)` |  | Runs on confirm. Return a promise to keep the dialog open with a loading button until it settles; it closes on success and stays open on rejection (show the error yourself — the rejection is not swallowed). |
+| `onConfirm` | `(() => void \| Promise<unknown>)` |  | Runs on confirm. Return a promise to keep the dialog open with a loading button until it settles; it closes on success. When it throws or rejects the dialog stays open; take the error with `onError`, or it stays an unhandled rejection. |
+| `onError` | `((error: unknown) => void)` |  | Takes the error of a failed `onConfirm`, to show your own message: in `children`, or as a toast. The dialog stays open, so the person can try again. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when it opens or closes. |
 
 ## Examples
 
 ### Asking from code
 
-`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done.
+`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done. When the work fails the dialog stays open and says so; `onError` takes the error instead, for a message of your own.
 
 Usage fragment · Supply the application values shown below.
 
@@ -69,6 +71,8 @@ async function removeComment() {
     title: "Delete this comment?",
     description: "It is removed for everyone. This can't be undone.",
     onConfirm: () => api.deleteComment(comment.id),
+    onError: () => toast.error("Couldn't delete the comment. Try again."), // optional
+    finalFocusRef: listRef, // optional: where focus goes when the button that asked is gone
   });
   if (isDeleted) toast.success("Comment deleted");
 }
@@ -113,16 +117,17 @@ Usage fragment · Supply the application values shown below.
 
 ### Async confirm
 
-Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves.
+Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves. When it fails the dialog stays open and `onError` takes the error, for a message of your own.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
 <AlertDialog
-  title="Send proposal to Acme?"
+  title="Send proposal to Willow?"
   description="The client gets an email with a link to review and sign."
   confirmLabel="Send"
   onConfirm={() => sendProposal(id)}
+  onError={() => toast.error("Couldn't send the proposal. Try again.")}
 />
 ```
 
@@ -250,6 +255,10 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "Starts open, when uncontrolled."
     },
+    "finalFocusRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row."
+    },
     "className": {
       "type": "string",
       "description": "Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -273,6 +282,12 @@ Usage fragment · Supply the application values shown below.
       "type": "object",
       "properties": {},
       "additionalProperties": false
+    }
+  },
+  {
+    "name": "onError",
+    "payload": {
+      "x-kit-unsupported": "unknown has no JSON value contract."
     }
   },
   {
@@ -301,5 +316,8 @@ Usage fragment · Supply the application values shown below.
 ## Unsupported props
 
 - `onConfirm` — Event handler; use component events/actions with an app binding.
+- `onError.payload` — unknown has no JSON value contract.
+- `onError` — Event handler; use component events/actions with an app binding.
 - `onCancel` — Event handler; use component events/actions with an app binding.
 - `onOpenChange` — Event handler; use component events/actions with an app binding.
+- `finalFocusRef` — React refs point to mounted objects; wire them in the app.

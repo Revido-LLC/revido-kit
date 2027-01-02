@@ -27,7 +27,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **DatePicker**: Dates in forms and filters (due date, invoice date). Not for: An always-visible month — use Calendar.
 - **EditableTitle**: Record names in peek / sheet headers. Not for: Ordinary form fields — use TextField.
 - **Editor** (`@revido/kit/editor`): Record descriptions, documents, and comment composers. Not for: Showing an email someone received or sent: use EmailMessage. The email profile is for writing one.
-- **FieldLabel**: Building a custom field on a React Aria field component (TextField, ColorField…) so it matches Kit fields. Not for: Section titles or headings — use a heading.
+- **FieldLabel**: Building a custom field on a React Aria field that the Kit has none for, such as ColorField, so it matches Kit fields. Not for: Section titles or headings — use a heading.
 - **FileDropZone**: Collect attachments or import files before application-owned upload. Not for: Upload progress and existing attachments need a separate file list.
 - **Input**: New forms: TextField (label, description, error wired by React Aria). Not for: Numbers with steppers or currency — use NumberField.
 - **Label**: Naming a form control — every input needs a visible label or an aria-label. Not for: Section titles or headings — use heading text styles.
@@ -103,7 +103,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **Prose**: An assistant answer, document body or release note has headings, lists and other HTML elements. Not for: Editable text uses the Kit editor (`@revido/kit/editor`).
 - **RecordChip**: Name a known, available record or person inside a message. Not for: Unavailable records: render the saved label as plain text.
 - **RecordPreview**: Give an inline record chip a short, non-interactive preview. Not for: Use RecordPeek for full record detail and actions.
-- **RecordRow**: Show mixed record summaries in a Rev reply or read-only record section. Not for: Use ListRow for selectable work lists and KanbanCard for board lanes.
+- **RecordRow**: Show mixed record summaries in an assistant reply or read-only record section. Not for: Use ListRow for selectable work lists and KanbanCard for board lanes.
 - **ReviewRow**: Review a prepared action alongside its source and values. Not for: A plain record list: use ListRowButton.
 - **StackedBarChart**: Show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining. Not for: Compare two measures that are not parts of one whole — use GroupedBarChart.
 - **StatCard**: PageSummary metrics, dashboard KPI strips, report headlines. Not for: Interactive cards that open a record — use Card variant="interactive". A metric that opens its list is a StatCard with `pressable`.
@@ -178,6 +178,7 @@ Find the need, then open the component's page: `npx @revido/kit docs <Component>
 - **KanbanBoard**: Workflow boards with a status lane per column, inside Page bleed fill. Not for: Tables or grouped task lists.
 - **KitProvider**: Wrap the application once before rendering Kit controls. Not for: Individual controls should consume the existing provider instead of creating another root.
 - **KitThemeScope**: Show a themed preview or embed a differently themed app in an existing page. Not for: For an app-wide theme, set theme variables and mode on the document.
+- **KitViewportScope**: Show an app or a screen in a preview, a split view or a docs page, where it has less room than the window. Not for: An app that fills the window: it follows the window by itself.
 - **MapSplit** (`@revido/kit/map`): Plan or follow a day of stops: the order in a list, the places on a map. Not for: A map alone — use MapView.
 - **Page**: Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>. Not for: A second h1 in the body — the bar's title is the page's only h1.
 - **PageHeader**: A page needs its title and actions in the shared PageBar. Not for: A second body heading that repeats the bar title.

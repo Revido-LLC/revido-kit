@@ -15,7 +15,7 @@
     {
       "path": "components/chip.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chip\n// Supply your own: remove\nimport { Chip, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Chip leading={<Avatar name=\"Ada Lovelace\" size=\"sm\" />} onRemove={remove}>Ada Lovelace</Chip>\n  );\n}\n"
+      "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/chip\n// Supply your own: remove\nimport { Chip, Avatar } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Chip leading={<Avatar name=\"Nora Lind\" size=\"sm\" />} onRemove={remove}>Nora Lind</Chip>\n  );\n}\n"
     }
   ],
   "meta": {

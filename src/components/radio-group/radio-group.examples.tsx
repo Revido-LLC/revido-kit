@@ -93,7 +93,7 @@ export const { meta, examples } = defineExamples(
       name: "Card options (RadioGroupItem)",
       description: "Bare circles paired with your own `<label htmlFor>` — the Radix-era pattern.",
       render: () => (
-        <RadioGroup aria-label="Destination" defaultValue="create" className="w-(--size-step-80)">
+        <RadioGroup aria-label="Destination" defaultValue="create" className="w-(--size-step-80) max-w-full">
           {[
             { value: "create", title: "Create new project" },
             { value: "existing", title: "Add to existing project" },

@@ -1,7 +1,9 @@
 import {execFileSync} from 'node:child_process';
+import {existsSync, readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
 import {describe, expect, it} from 'vitest';
 import registry from '@revido/kit/registry.json';
-import {lastModifiedFor, newestCommitDates, pageSources, sitemapLastModified} from './lastmod';
+import {lastModifiedFor, newestCommitDates, PAGE_SOURCES, pageSources, sitemapLastModified} from './lastmod';
 
 // `git log --format=%x00%cI --name-only`, newest commit first.
 const LOG = [
@@ -26,10 +28,29 @@ describe('sitemap lastmod', () => {
 
   it('dates a component page from its own folder and an example from its demo', () => {
     const sources = pageSources({componentSources: {button: 'src/components/button/button.examples.tsx'}});
-    expect(sources('/components/button')).toEqual(['src/components/button/']);
+    expect(sources('/components/button')).toEqual(expect.arrayContaining(['src/components/button/', 'site/src/features/catalog/plain-words.ts', 'site/src/features/catalog/stage-code.ts']));
     expect(sources('/examples/invoice-review')).toEqual(expect.arrayContaining(['site/src/features/examples/workflow-demo.tsx', 'site/src/features/examples/workflow-examples.ts']));
-    expect(sources('/docs')).toEqual(['site/src/app/docs/']);
+    expect(sources('/docs')).toEqual(['site/src/app/docs/', 'site/src/features/docs/']);
     expect(sources('/components/unknown')).toEqual([]);
+  });
+
+  const ROOT = resolve(import.meta.dirname, '../../../..');
+  const sources = pageSources({componentSources: {button: 'src/components/button/button.examples.tsx'}});
+
+  it('names only files and folders that exist', () => {
+    const missing = [...Object.keys(PAGE_SOURCES), '/components/button', '/examples/projects'].flatMap(path => sources(path)).filter(file => !existsSync(resolve(ROOT, file)));
+    expect(missing).toEqual([]);
+  });
+
+  it('knows every part of the site that a page shows', () => {
+    // What a page only uses to describe itself to a search engine, or to read the registry, is not on the page.
+    const helper = /features\/(seo|catalog\/(index-model|catalog-query|browse))|playground\/(entries|readability)/;
+    for (const [path, listed] of Object.entries(PAGE_SOURCES)) {
+      const page = `site/src/app${path === '/' ? '' : path}/page.tsx`;
+      const parts = [...readFileSync(resolve(ROOT, page), 'utf8').matchAll(/from '(?:\.\.\/)+(features\/[^']+)'/g)].map(match => `site/src/${match[1]}`).filter(part => !helper.test(part));
+      const unknown = [page, ...parts].filter(file => !listed.some(source => source.endsWith('/') ? file.startsWith(source) : source.replace(/\.tsx?$/, '') === file.replace(/\.tsx?$/, '')));
+      expect(unknown, path).toEqual([]);
+    }
   });
 
   it('gives no dates at all from a shallow clone, where every file looks edited in its one commit', () => {
@@ -52,6 +73,7 @@ describe('sitemap lastmod', () => {
       return;
     }
     // `:/` anchors the pathspec at the repository root; vitest runs from site/.
-    expect(dated?.('/components/button')).toBe(run('log', '-1', '--format=%cI', '--', ':/src/components/button'));
+    const files = pageSources({componentSources: {button: button.source}})('/components/button').map(file => `:(top,literal)${file}`);
+    expect(Date.parse(dated!('/components/button')!)).toBe(Math.max(...run('log', '--format=%cI', '--', ...files).split('\n').map(date => Date.parse(date))));
   });
 });

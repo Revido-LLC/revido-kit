@@ -5,18 +5,18 @@ import { defineExamples } from "../../lib/examples";
 import { Breadcrumbs } from "./breadcrumbs";
 
 function InPlaceDemo() {
-  const [record, setRecord] = useState("ACME-8");
+  const [record, setRecord] = useState("WIL-8");
   return <Breadcrumbs items={[
-    { label: "Acme", href: "/projects/acme" },
-    ...(record === "ACME-8" ? [{ label: "Messaging", onAction: () => setRecord("Messaging") }] : []),
+    { label: "Willow", href: "/projects/willow" },
+    ...(record === "WIL-8" ? [{ label: "Messaging", onAction: () => setRecord("Messaging") }] : []),
     { label: record },
   ]} />;
 }
 
 const TRAIL = [
   { label: "Clients", href: "/clients" },
-  { label: "Acme", href: "/clients/acme" },
-  { label: "Projects", href: "/clients/acme/projects" },
+  { label: "Willow", href: "/clients/willow" },
+  { label: "Projects", href: "/clients/willow/projects" },
   { label: "Website redesign", href: "/projects/42" },
   { label: "Tasks", href: "/projects/42/tasks" },
   { label: "REV-128" },
@@ -33,7 +33,7 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Tab — move between crumbs", "Enter — follow or act in place", "Enter on … — open hidden crumbs"],
     tokens: ["foreground", "foreground-tertiary", "foreground-quaternary"],
     related: ["Link", "Menu"],
-    preview: () => <Breadcrumbs items={[{ label: "Acme", href: "/projects/acme" }, { label: "Tasks", href: "/projects/acme/tasks" }, { label: "REV-8" }]} />,
+    preview: () => <Breadcrumbs items={[{ label: "Willow", href: "/projects/willow" }, { label: "Tasks", href: "/projects/willow/tasks" }, { label: "REV-8" }]} />,
     controls: { depth: { type: "number", default: 3, min: 1, max: 6 } },
     playground: ({ depth }) => <Breadcrumbs items={[...TRAIL.slice(0, Math.max(1, depth) - 1), TRAIL.at(-1)!]} />,
   },
@@ -67,9 +67,9 @@ export const { meta, examples } = defineExamples(
       description: "Open a parent in the current drawer through onAction, without changing the route.",
       render: () => <InPlaceDemo />,
       code: `<Breadcrumbs items={[
-  { label: "Acme", href: "/projects/acme" },
+  { label: "Willow", href: "/projects/willow" },
   { label: "Messaging", onAction: () => openFeature(featureId) },
-  { label: "ACME-8" },
+  { label: "WIL-8" },
 ]} />`,
     },
   ],

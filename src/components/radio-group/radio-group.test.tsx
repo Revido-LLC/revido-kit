@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { touchReach, touchTarget, touchTargetBlock } from "../../lib/control-styles";
 import { Label } from "../label/label";
 import { Radio, RadioGroup, RadioGroupItem, radioCircleClassName } from "./radio-group";
 
@@ -125,5 +126,26 @@ describe("radioCircleClassName", () => {
     const hovered = radioCircleClassName({ ...base, isHovered: true });
     expect(hovered).toContain("duration-(--duration-fast)");
     expect(hovered).toContain("motion-reduce:transition-none");
+  });
+});
+
+describe("Radio on touch screens", () => {
+  const items = [<Radio key="a" value="a">A</Radio>, <Radio key="b" value="b" aria-label="B" />];
+  const radios = (container: HTMLElement) => [...container.querySelectorAll('[data-slot="radio"]')];
+
+  it("is 44px to press in a group with a label, which makes room for it", () => {
+    const { container } = render(<RadioGroup label="Plan">{items}</RadioGroup>);
+    const [labelled, bare] = radios(container);
+    expect(labelled).toHaveClass(...touchTargetBlock.split(" "));
+    expect(bare).toHaveClass(...touchTarget.split(" "));
+    for (const reach of Object.values(touchReach)) { expect(labelled).not.toHaveClass(reach); expect(bare).not.toHaveClass(reach); }
+    expect(labelled!.closest(".grid")).toHaveClass("pointer-coarse:gap-6");
+  });
+  it("leaves the layout of a plain group alone and stays off its neighbours", () => {
+    const { container } = render(<RadioGroup aria-label="Plan">{items}</RadioGroup>);
+    const [labelled, bare] = radios(container);
+    expect(labelled).toHaveClass(touchReach.row);
+    expect(bare).toHaveClass(touchReach.mark);
+    expect(screen.getByRole("radiogroup").className).not.toContain("pointer-coarse");
   });
 });

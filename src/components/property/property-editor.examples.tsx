@@ -8,11 +8,16 @@ import { PropertyField } from "./property-field";
 
 function Demo({ readOnly = false }: { readOnly?: boolean }) {
   const [value, setValue] = useState("1. Open the portal\n2. Invite a teammate\n3. Check the welcome email");
-  return <div className="w-(--size-step-80)"><PropertyField label="Steps"><PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={value} readOnly={readOnly} onChange={(next) => setValue(next.markdown)} /></PropertyEditor></PropertyField></div>;
+  return <div className="w-(--size-step-80) max-w-full"><PropertyField label="Steps"><PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={value} readOnly={readOnly} onChange={(next) => setValue(next.markdown)} /></PropertyEditor></PropertyField></div>;
 }
 
 export const { meta, examples } = defineExamples({
-  component: "PropertyEditor", category: "forms", status: "stable",
+  component: "PropertyEditor",
+  samples: {
+    PropertyEditor: `<PropertyEditor>
+  <Textarea aria-label="Notes" variant="ghost" defaultValue="Call the supplier on Monday." />
+</PropertyEditor>`,
+  }, category: "forms", status: "stable",
   description: "A compact rich-text rail value that expands on focus while keeping the editor and draft mounted.",
   preview: () => <Demo />,
   whenToUse: ["Steps or short rich-text notes in a PropertyField row.", "Keep the full editor optional by importing it from the Kit /editor entry."],

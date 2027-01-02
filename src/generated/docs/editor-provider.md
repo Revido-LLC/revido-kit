@@ -39,6 +39,22 @@ Configure reference search, chip rendering and navigation once for an app or pro
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Turns a stored media path into a URL the browser can load, such as a signed one. |
 | `sources` | `ReferenceSource<unknown>[]` | `emptySources` | Sources that find and resolve mentions and linked records. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { EditorProvider, EditorReadOnly } from "@revido/kit/editor";
+
+export function Example() {
+  return (
+    <EditorProvider>
+      <EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "Call the supplier." }] }] }} />
+    </EditorProvider>
+  );
+}
+```
+
 ## Examples
 
 ### Per-project setup
@@ -91,7 +107,7 @@ const projectSources = [
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit/editor`
 
@@ -185,7 +201,7 @@ const projectSources = [
 
 ## Candidates
 
-- `editor-provider/delivery-brief` — Edit a Markdown document with task items and a formatting menu. (documented: Parent example does not contain EditorProvider.)
+- `editor-provider/sample` — A short, complete EditorProvider.
 
 ## Unsupported props
 

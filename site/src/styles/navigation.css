@@ -1,0 +1,143 @@
+/* Header, search, theme panel, phone menu and footer. */
+
+/* Header. Logo and icons stand on the same edges as the page below, so they stay in place from page to page. It has the
+   page's own color and nothing of what passes under it: a colored poster ends at its lower edge. */
+.site{--nav-edge:var(--site-edge);--nav-icon-inset:7px}
+.nav{grid-template-rows:minmax(0,1fr);position:sticky;inset-block-start:0;z-index:var(--layer-sticky-header);block-size:var(--site-nav-height);background:var(--background)}
+.nav-inner{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);max-inline-size:var(--site-frame-width);block-size:100%;padding-inline:var(--nav-edge) calc(var(--nav-edge) - var(--nav-icon-inset))}
+.nav-content{display:flex;justify-content:flex-end;align-items:center;gap:var(--size-step-4);min-inline-size:0;flex:1}
+.nav-content>nav{flex:1;display:flex;align-items:center;gap:2px;font-size:14px;color:var(--site-muted);font-weight:500;white-space:nowrap}
+.nav-content>nav a{display:flex;align-items:center;min-block-size:36px;padding-inline:10px;border-radius:var(--radius-control);transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
+@media(hover:hover){.nav-content>nav a:hover{background:var(--background-hover);color:var(--foreground)}}
+.nav-content>nav a:active{background:var(--background-active);color:var(--foreground)}
+.nav-content>nav a[aria-current=page]{color:var(--foreground);background:var(--background-active)}
+.nav-content>nav a:focus-visible,.mobile-navigation a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.nav-end{display:flex;align-items:center;gap:4px;min-inline-size:0}
+.brand{color:var(--foreground);display:flex;min-block-size:44px;align-items:center;gap:9px;font-family:var(--site-display-font);font-size:19px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;flex:none}
+.brand b{color:var(--foreground-secondary);font-weight:550}
+.brand-mark{flex:none}
+.theme-toggle-light,.theme-toggle-dark{display:contents}
+:root:not(.dark) .theme-toggle-dark,:root.dark .theme-toggle-light{display:none}
+.theme-dots{display:grid;grid-template-columns:repeat(2,8px);gap:2px}
+.theme-dots i{block-size:8px;border-radius:50%;background:var(--poster-cobalt);transition:border-radius 220ms var(--ease-standard)}
+.theme-dots i:nth-child(2){background:var(--poster-coral);border-radius:2px}
+.theme-dots i:nth-child(3){background:var(--poster-lime);border-radius:2px}
+.theme-dots i:nth-child(4){background:var(--poster-mint)}
+:root:not(.dark) .theme-dots i:nth-child(n+3){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--foreground) 18%,transparent)}
+.appearance-toggle:is([data-hovered],[aria-expanded=true]) .theme-dots i{border-radius:2px}
+.appearance-toggle:is([data-hovered],[aria-expanded=true]) .theme-dots i:is(:nth-child(2),:nth-child(3)){border-radius:50%}
+.nav .site-search-trigger{inline-size:clamp(180px,17vw,260px)}
+.nav :is(.site-search-icon,.mobile-menu-toggle){display:none}
+/* When a device sets its own colors, backgrounds are gone: the dots keep theirs and the current page gets a line. */
+.theme-dots,.theme-picture{forced-color-adjust:none}
+@media(forced-colors:active){.nav-content>nav a[aria-current=page],.mobile-navigation a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}}
+.site-skip{position:fixed;inset-block-start:8px;inset-inline-start:16px;z-index:var(--layer-modal)}
+.site-skip:not(:focus-within){clip-path:inset(50%);pointer-events:none}
+#main-content{scroll-margin-block-start:var(--site-nav-height)}
+#main-content:focus{outline:none}
+/* What the keyboard reaches stops in view, also on the way back up, and not behind the header. A sticky bar on a page
+   raises --focus-clear for its page; inside such a bar it is 0, or using the bar would move the page. */
+:where(#main-content,.site-footer) :where(a,button,input,select,textarea,[tabindex="0"]){scroll-margin-block:var(--focus-clear,calc(var(--site-nav-height) + 16px)) var(--focus-clear-end,16px)}
+/* In the catalog the first link starts exactly where the page's text does. */
+@media(min-width:768px){
+  .site[data-catalog] .nav-inner{display:grid;grid-template-columns:calc(var(--sidebar-width) - var(--rail-inset) + 24px - 10px) minmax(0,1fr);gap:0}
+}
+/* First the search gives up its words, then the links move into the menu. */
+@media(max-width:1039px){
+  .nav .site-search-trigger{display:none}
+  .nav .site-search-icon{display:inline-flex}
+}
+@media(max-width:859px){
+  .site{--nav-icon-inset:14px}
+  .nav .mobile-menu-toggle{display:inline-flex}
+  .nav-content>nav,.nav .nav-github{display:none}
+  .nav-end{gap:0}
+  .nav .nav-end>*{min-inline-size:44px;min-block-size:44px}
+}
+@media(max-width:767px){
+  .site{--site-nav-height:60px}
+  .nav-inner{gap:10px}
+  .nav .brand{font-size:18px;gap:8px}
+}
+@media(max-width:480px){.nav .theme-toggle{display:none}}
+
+/* A tablet has the wide header too, under a finger. */
+@media(pointer:coarse){
+  .nav-content>nav a,.nav .nav-end>*,.nav .site-search-trigger{min-block-size:44px}
+  .nav .nav-end>*{min-inline-size:44px}
+}
+
+/* Search. */
+.site-spotlight{--spotlight-stage:var(--background-canvas);block-size:min(560px,72dvh)}
+.dark .site-spotlight{--spotlight-stage:var(--background-sunken)}
+.spotlight-field{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px 10px 8px 6px;border-block-end:1px solid var(--border-subtle)}
+.spotlight-field [data-slot=command-input]{border-block-end:0}
+.spotlight-field .spotlight-input{font-size:17px}
+.spotlight-body{flex:1;min-block-size:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.site-search-results{max-block-size:none;padding:6px}
+.spotlight-kind{font-size:12px;color:var(--foreground-tertiary)}
+.spotlight-empty{display:grid;justify-items:center;gap:8px;padding:40px 20px;color:var(--foreground-secondary);text-wrap:balance}
+.spotlight-empty p:first-child{font-weight:600;font-size:16px;color:var(--foreground);overflow-wrap:anywhere}
+.spotlight-hints{flex:none;display:none;align-items:center;justify-content:space-between;gap:18px;min-block-size:42px;padding-inline:14px 8px;border-block-start:1px solid var(--border-subtle);font-size:12px;color:var(--foreground-secondary)}
+.spotlight-hints p{display:flex;align-items:center;gap:18px}
+.spotlight-hints span{display:flex;align-items:center;gap:5px}
+@media(min-width:60rem){
+  .spotlight-body[data-picture]{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+}
+/* Without the picture a row also carries its description, and a finger has to hit it. */
+@media(max-width:59.99rem){.site-search-results [data-slot=command-item]{min-block-size:48px;padding-block:6px}}
+@media(hover:hover) and (min-width:40rem){.spotlight-hints{display:flex}}
+.search-preview{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:14px;min-block-size:0;padding:10px 14px 16px 6px}
+.search-picture{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-block-size:0;padding:20px;overflow:hidden;contain:layout paint;border-radius:var(--radius-card);background:var(--picture-ground,var(--spotlight-stage));color:var(--picture-ink,inherit);animation:search-picture 180ms var(--ease-standard)}
+.search-picture[data-picture=poster] svg{inline-size:88px;block-size:88px;stroke-width:1.5}
+@keyframes search-picture{from{opacity:.4}}
+.search-picture-fit{inline-size:max-content;max-inline-size:640px;transform:scale(var(--fit,1))}
+/* A component that takes its width from its container needs one to show itself in. */
+.search-picture-fit:not([data-app]):has([class*="@container"],table,input,textarea,[data-slot=map-view],:is([role=meter],[role=progressbar],[role=separator])[aria-valuenow]){min-inline-size:340px}
+.search-picture-fit[data-app]{inline-size:640px;max-block-size:620px;overflow:hidden;border-radius:12px;background:var(--background)}
+.search-picture-fit[data-app]:has(.search-picture-app){inline-size:1040px;max-inline-size:none}
+.search-picture-app{display:flex;block-size:900px;background:var(--background);color:var(--foreground);font-family:var(--font-sans),sans-serif}
+.search-about{display:grid;gap:4px;align-content:start;min-block-size:88px;padding-inline:4px}
+.search-about-title{font-size:16px;font-weight:600}
+.search-about-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;line-height:1.45;color:var(--foreground-secondary)}
+
+/* Theme panel. */
+.site-appearance-content{display:grid;gap:14px}
+.site-appearance-content h2{font:650 20px/1.2 var(--site-display-font);letter-spacing:-.02em}
+.site-appearance-content p{padding-block-start:3px;font-size:14px;color:var(--foreground-secondary)}
+/* spacing-exception: lets the two quiet buttons start and end at the panel's edge */
+.theme-panel-actions{display:flex;justify-content:space-between;gap:6px;margin-inline:-6px}
+.theme-picture{display:grid;place-items:end center;inline-size:76px;block-size:52px;overflow:hidden;border-radius:8px;background:var(--look-stage)}
+.theme-picture>span{display:grid;align-content:start;justify-items:start;gap:4px;inline-size:54px;block-size:40px;padding:8px;border-start-start-radius:calc(var(--look-radius) * .6);border-start-end-radius:calc(var(--look-radius) * .6);background:color-mix(in srgb,var(--look-neutral) 35%,var(--gray-0))}
+.theme-picture i{block-size:3px;inline-size:60%;border-radius:2px;background:color-mix(in srgb,var(--look-accent) 30%,var(--gray-950))}
+.theme-picture i+i{inline-size:100%;background:color-mix(in srgb,var(--look-accent) 30%,var(--look-neutral))}
+.theme-picture b{block-size:11px;inline-size:24px;border-radius:calc(var(--look-radius) * .35);background:var(--look-accent)}
+
+/* Phone menu. */
+.mobile-menu-head{flex-direction:row;align-items:center;justify-content:space-between}
+.mobile-navigation{display:grid}
+.mobile-navigation a{display:flex;align-items:center;min-block-size:60px;border-radius:var(--radius-control);font:600 30px/1.1 var(--site-display-font);letter-spacing:-.026em;color:var(--foreground)}
+.mobile-navigation a:active{color:var(--primary-text)}
+.mobile-navigation a[aria-current=page]{color:var(--primary-text)}
+.mobile-plain{position:absolute;inset-block-start:100%;inset-inline:0;display:none;padding:8px var(--nav-edge) 20px;border-block-end:1px solid var(--border);background:var(--background);font-size:17px;font-weight:500}
+.mobile-plain a{display:flex;align-items:center;min-block-size:44px}
+.mobile-plain a[aria-current=page]{color:var(--foreground);text-decoration:underline;text-underline-offset:6px}
+@media(max-width:859px){.mobile-plain{display:grid}}
+.mobile-menu-foot{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+
+/* Footer: a last quiet block, with the same outer edge as a poster and its text on the page's edge. */
+.site-footer{padding:var(--site-section-gap) clamp(8px,1.1vw,16px) clamp(8px,1.1vw,16px)}
+.site-footer-inner{--inset:clamp(8px,1.1vw,16px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(40px,5vw,72px) clamp(32px,5vw,80px);padding-block:clamp(36px,5vw,72px) clamp(24px,2.4vw,36px);padding-inline:max(calc(var(--nav-edge) - var(--inset)),calc(50% - var(--site-frame-width) / 2 + var(--nav-edge)));border-radius:var(--site-round);background:var(--site-stage);font-size:14px}
+.site-footer-about{display:grid;align-content:start;justify-items:start;gap:14px}
+.site-footer-about p{max-inline-size:30ch;font-size:15px;line-height:1.5;color:var(--site-muted);text-wrap:pretty}
+.site-footer-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(20px,4vw,64px)}
+.site-footer-columns nav{display:grid;align-content:start;justify-items:start}
+.site-footer-columns h2{padding-block-end:6px;font-size:14px;font-weight:600;color:var(--foreground)}
+.site-footer-link{display:inline-flex;align-items:center;min-block-size:44px}
+.site-footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;color:var(--site-muted)}
+@media(min-width:600px){.site-footer-columns{grid-template-columns:repeat(4,auto);justify-content:space-between}}
+@media(min-width:768px) and (pointer:fine){.site-footer-link{min-block-size:32px}}
+@media(min-width:1040px){
+  .site-footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
+  .site-footer-legal{grid-column:1/-1}
+}

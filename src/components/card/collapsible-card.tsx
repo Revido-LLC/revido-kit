@@ -26,7 +26,7 @@ export interface CollapsibleCardProps extends Omit<HTMLAttributes<HTMLDivElement
   title: ReactNode;
   /** Optional supporting line rendered below the title. */
   description?: ReactNode;
-  /** Concise status or progress content placed in `CardAction` beside the trailing chevron. */
+  /** Concise status or progress content beside the trailing chevron. In a narrow card it goes below the text only when it does not fit beside it. */
   summary?: ReactNode;
   /** Initial uncontrolled expanded state. @default true */
   defaultExpanded?: boolean;
@@ -47,6 +47,10 @@ export interface CollapsibleCardProps extends Omit<HTMLAttributes<HTMLDivElement
   /** Body content rendered inside `CardContent` when expanded; unmounted once collapsed. */
   children: ReactNode;
 }
+
+/** What is drawn of the arrow is 8px smaller on each side than its button (the box of the icon only 5px). The header gives that back at its end, so the arrow itself,
+    and not its empty button, stands on the card's edge, above what the body ends with. */
+const ARROW_ON_EDGE = "pe-[calc(var(--card-inset,var(--size-step-6))-var(--size-step-2))]";
 
 /**
  * A Card whose body can be expanded or collapsed from a trailing header chevron.
@@ -104,13 +108,21 @@ function CollapsibleCardRegion({
       className={className}
       {...props}
     >
-      <CardHeader className={cn("transition-[padding] duration-(--duration-slow) ease-emphasized motion-reduce:transition-none", !expanded && "pb-6")}>
-        <CardTitle size={titleSize}>{title}</CardTitle>
-        {description !== undefined && description !== null && (
-          <CardDescription>{description}</CardDescription>
-        )}
-        <CardAction className="flex items-center gap-2">
-          {summary}
+      {/* The summary and the chevron are a 24px row. What the title's line is less high is its own space above it, taken
+          from the header's, so they share one center line and the title stays where it is in every Card. */}
+      <CardHeader className={cn("grid-rows-[auto] [--title-inset:calc((var(--size-step-6)-var(--card-title-line))/2)] pt-[calc(var(--card-inset,var(--size-step-6))-var(--title-inset))]", "transition-[padding] duration-(--duration-slow) ease-emphasized motion-reduce:transition-none", titleSize === "large" && "[--card-title-line:var(--size-step-6)]", ARROW_ON_EDGE, !expanded && "pb-6")}>
+        <div className="flex min-h-[calc(var(--size-step-6)+var(--title-inset))] min-w-0 flex-wrap content-start items-start gap-x-2 gap-y-2">
+          <div className="flex min-w-0 grow basis-(--size-step-32) flex-col gap-2 pt-(--title-inset)">
+            <CardTitle size={titleSize}>{title}</CardTitle>
+            {description !== undefined && description !== null && (
+              <CardDescription>{description}</CardDescription>
+            )}
+          </div>
+          {summary !== undefined && summary !== null && summary !== false && (
+            <div data-slot="collapsible-card-summary" className="flex min-h-(--size-step-6) max-w-full items-center gap-2">{summary}</div>
+          )}
+        </div>
+        <CardAction className="row-span-1">
           <Button
             variant="ghost"
             size="icon-xs"

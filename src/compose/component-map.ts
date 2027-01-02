@@ -155,7 +155,8 @@ import { Conversation } from "../components/conversation/conversation";
 import { ConversationOutline, ConversationOutlineButton, ConversationOutlineMenu } from "../components/conversation/conversation-outline";
 import { ConversationEmpty } from "../components/conversation-empty/conversation-empty";
 import { InlineRichText } from "../components/inline-rich-text/inline-rich-text";
-import { Message, MessageCopyButton, MessageEditButton, MessageMark } from "../components/message/message";
+import { Message, MessageMark } from "../components/message/message";
+import { MessageCopyButton, MessageEditButton } from "../components/message/message-actions";
 import { MessageGroup } from "../components/message/message-group";
 import { Prose } from "../components/prose/prose";
 import { TypingIndicator } from "../components/typing-indicator/typing-indicator";
@@ -171,6 +172,7 @@ import { ViewToolbar } from "../components/view-toolbar/view-toolbar";
 import { WorkItemList, WorkItemRow } from "../components/work-item/work-item";
 import { KitProvider } from "../providers/kit-provider";
 import { KitThemeScope } from "../providers/kit-theme-scope";
+import { KitViewportScope } from "../providers/kit-viewport-scope";
 import { OverlayHost } from "../providers/overlay-host";
 import { Slot } from "../lib/slot";
 
@@ -221,5 +223,5 @@ export const componentMap: ComponentMap = Object.freeze({
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
   Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps, BulkActionBar, Steps, StepDots, TagField, RecipientField, RecipientFields, RadioCard, RadioCardGroup,
-  Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableTitle, KitProvider, KitThemeScope, OverlayHost, Slot,
+  Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableTitle, KitProvider, KitThemeScope, KitViewportScope, OverlayHost, Slot,
 });

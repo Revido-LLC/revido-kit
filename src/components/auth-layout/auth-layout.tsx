@@ -12,9 +12,16 @@ export interface AuthLayoutProps extends Omit<ComponentProps<"main">, "title"> {
   description?: ReactNode;
   /** Product identity and utilities, such as a theme switch. */
   header?: ReactNode;
-  /** Optional supporting content, visible beside the form on wide screens. */
+  /**
+   * `split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle
+   * at every width, for a short form without an `aside`.
+   */
+  layout?: "split" | "centered";
+  /** Where the title and content stand when the layout is higher than they are, as with `className="min-h-dvh"`. @default "center" */
+  verticalAlign?: "center" | "top";
+  /** Optional supporting content, visible beside the form on wide screens. Only with the `split` layout. */
   aside?: ReactNode;
-  /** Optional reassurance or legal links below the content. */
+  /** Optional reassurance or legal links below the content. Stays at the bottom of a layout that is as high as the screen: `className="min-h-dvh"`. */
   footer?: ReactNode;
 }
 
@@ -30,6 +37,8 @@ export function AuthLayout({
   eyebrow,
   description,
   header,
+  layout = "split",
+  verticalAlign = "center",
   aside,
   footer,
   children,
@@ -39,10 +48,12 @@ export function AuthLayout({
   const Heading = `h${headingLevel}` as const;
   // Both take the same props; the cast keeps the ref typed as it is for <main>.
   const Root = (headingLevel === 1 ? "main" : "div") as "main";
+  const isSplit = layout === "split";
   return (
     <Root
       {...props}
       data-slot="auth-layout"
+      data-layout={layout}
       className={cn(
         "flex min-w-0 flex-col bg-background-canvas p-4 text-foreground sm:p-6",
         className,
@@ -58,7 +69,7 @@ export function AuthLayout({
       ) : null}
       <div
         data-slot="auth-layout-body"
-        className="grid w-full min-w-0 max-w-5xl flex-1 self-center content-center justify-items-center gap-8 py-8 sm:py-12 lg:grid-cols-2 lg:items-center lg:gap-16"
+        className={cn("grid w-full min-w-0 max-w-5xl flex-1 self-center justify-items-center gap-8 py-8 sm:py-12", verticalAlign === "top" ? "content-start" : "content-center", isSplit && "lg:grid-cols-2 lg:gap-16", isSplit && verticalAlign === "center" && "lg:items-center")}
       >
         <div
           data-slot="auth-layout-intro"
@@ -75,7 +86,7 @@ export function AuthLayout({
               {description}
             </div>
           ) : null}
-          {aside ? (
+          {aside && isSplit ? (
             <div data-slot="auth-layout-aside" className="hidden pt-4 lg:block">
               {aside}
             </div>
@@ -91,7 +102,7 @@ export function AuthLayout({
       {footer ? (
         <footer
           data-slot="auth-layout-footer"
-          className="w-full min-w-0 max-w-5xl self-center text-xs text-foreground-tertiary"
+          className={cn("w-full min-w-0 self-center text-xs text-foreground-tertiary", isSplit ? "max-w-5xl" : "max-w-md")}
         >
           {footer}
         </footer>

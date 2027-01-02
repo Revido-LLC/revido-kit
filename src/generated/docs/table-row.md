@@ -1,11 +1,13 @@
 # TableRow
 
-> TableRow is a part of Table.
+> One row of a Table, with the same hover and selected tint as a DataTable row.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableRow } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-row
+
+One row of a Table, with the same hover and selected tint as a DataTable row.
 
 ## When to use
 
@@ -47,7 +49,7 @@ Usage fragment · Supply the application values shown below.
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>

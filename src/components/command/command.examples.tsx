@@ -91,7 +91,7 @@ export const { meta, examples } = defineExamples(
     preview: () => <PreviewPalette />,
     controls: { placeholder: { type: "text", default: "Search…" } },
     playground: ({ placeholder }) => (
-      <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
+      <div className="w-(--size-step-96) max-w-full overflow-hidden rounded-card border border-border">
         <Command label="Commands">
           <CommandInput placeholder={placeholder} />
           <CommandList>
@@ -108,7 +108,7 @@ export const { meta, examples } = defineExamples(
       name: "Inline",
       description: "A \"jump to\" picker in the page. Groups, keywords, shortcut hints and the empty state; the list scrolls inside itself.",
       render: () => (
-        <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
+        <div className="w-(--size-step-96) max-w-full overflow-hidden rounded-card border border-border">
           <Command label="Commands">
             <PaletteContent />
           </Command>
@@ -134,7 +134,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Palette dialog",
       description:
-        "Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.",
+        "Medium dialog (`width` makes it wider), top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the kit.revido.co search does); the live demo leaves it unbound so it does not fight the site search.",
       render: () => <DialogExample />,
       code: `const [open, setOpen] = useState(false);
 useShortcut("mod+k", () => setOpen((o) => !o));
@@ -225,8 +225,53 @@ useShortcut("mod+k", () => setOpen((o) => !o));
   </CommandDialog>
 </DialogTrigger>`,
     },
+    {
+      name: "Palette with a preview",
+      description: "`preview` stands beside the list on wide screens and shows more about the marked item, which `value` and `onValueChange` follow. Smaller screens show only the list.",
+      render: () => <PreviewExample />,
+      code: `const [marked, setMarked] = useState("");
+const project = projects.find(({ name }) => name === marked);
+
+<CommandDialog
+  isOpen={open}
+  onOpenChange={setOpen}
+  label="Find a project"
+  value={marked}
+  onValueChange={setMarked}
+  preview={project ? <p>{project.about}</p> : null}
+>
+  <CommandInput placeholder="Search projects…" />
+  <CommandList>
+    <CommandEmpty>No projects match.</CommandEmpty>
+    {projects.map(({ name }) => <CommandItem key={name} value={name}>{name}</CommandItem>)}
+  </CommandList>
+</CommandDialog>`,
+    },
   ],
 );
+
+const ABOUT = [
+  { name: "Client portal", about: "Launches in November. Harbor Studio reviews it on Friday." },
+  { name: "Fernwood rebrand", about: "The proposal is due this week." },
+];
+
+function PreviewExample() {
+  const [open, setOpen] = useState(false);
+  const [marked, setMarked] = useState("");
+  const project = ABOUT.find(({ name }) => name === marked);
+  return (
+    <>
+      <Button variant="outline" onPress={() => setOpen(true)}>Find a project</Button>
+      <CommandDialog isOpen={open} onOpenChange={setOpen} label="Find a project" value={marked} onValueChange={setMarked} preview={project ? <p className="text-foreground-secondary">{project.about}</p> : null}>
+        <CommandInput placeholder="Search projects…" />
+        <CommandList>
+          <CommandEmpty>No projects match.</CommandEmpty>
+          {ABOUT.map(({ name }) => <CommandItem key={name} value={name}>{name}</CommandItem>)}
+        </CommandList>
+      </CommandDialog>
+    </>
+  );
+}
 
 function DialogExample() {
   const [open, setOpen] = useState(false);
@@ -263,7 +308,7 @@ function RemoteExample() {
   }, [query]);
 
   return (
-    <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
+    <div className="w-(--size-step-96) max-w-full overflow-hidden rounded-card border border-border">
       <Command label="Search projects" shouldFilter={false}>
         <CommandInput value={query} onValueChange={setQuery} placeholder="Search projects…" />
         <CommandList>

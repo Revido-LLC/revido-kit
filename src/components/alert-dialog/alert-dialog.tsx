@@ -1,7 +1,7 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { useContext, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { Button } from "../button/button";
 import { DEFAULT_HOLD_DURATION_MS, formatSeconds, HoldToConfirmButton } from "../button/hold-to-confirm-button";
@@ -43,10 +43,15 @@ export interface AlertDialogProps {
   holdDurationMs?: number;
   /**
    * Runs on confirm. Return a promise to keep the dialog open with a loading
-   * button until it settles; it closes on success and stays open on rejection
-   * (show the error yourself — the rejection is not swallowed).
+   * button until it settles; it closes on success. When it throws or rejects the
+   * dialog stays open; take the error with `onError`, or it stays an unhandled rejection.
    */
   onConfirm?: () => void | Promise<unknown>;
+  /**
+   * Takes the error of a failed `onConfirm`, to show your own message: in `children`, or as a toast. The dialog stays
+   * open, so the person can try again.
+   */
+  onError?: (error: unknown) => void;
   /** App-owned pending work. Disables Cancel/Confirm and Escape while a save runs. */
   isPending?: boolean;
   /** Block confirmation for validation/stale previews while Cancel and body controls remain usable. */
@@ -65,6 +70,8 @@ export interface AlertDialogProps {
   defaultOpen?: boolean;
   /** Called when it opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
+  /** Element to restore focus to when it closes, for when the one that opened it is gone by then, such as a deleted row. */
+  finalFocusRef?: RefObject<HTMLElement | null>;
   className?: string;
 }
 
@@ -86,6 +93,7 @@ export function AlertDialog({
   confirmMode = "click",
   holdDurationMs = DEFAULT_HOLD_DURATION_MS,
   onConfirm,
+  onError,
   isPending = false,
   isConfirmDisabled = false,
   closeOnConfirm = true,
@@ -93,6 +101,7 @@ export function AlertDialog({
   isOpen,
   defaultOpen,
   onOpenChange,
+  finalFocusRef,
   className,
 }: AlertDialogProps) {
   const t = useKitMessages();
@@ -119,6 +128,7 @@ export function AlertDialog({
             }
           : undefined
       }
+      finalFocusRef={finalFocusRef}
       className={className}
     >
       <DialogHeader>
@@ -156,6 +166,7 @@ export function AlertDialog({
           danger={danger}
           holdDurationMs={hold ? holdDurationMs : undefined}
           onConfirm={onConfirm}
+          onError={onError}
           confirmedRef={confirmedRef}
         >
           {confirmLabel ?? (danger ? t("Delete") : t("Confirm"))}
@@ -169,13 +180,14 @@ function ConfirmButton({
   danger,
   holdDurationMs,
   onConfirm,
+  onError,
   confirmedRef,
   pending,
   isDisabled,
   onPendingChange,
   closeOnConfirm,
   children,
-}: Pick<AlertDialogProps, "danger" | "onConfirm"> & {
+}: Pick<AlertDialogProps, "danger" | "onConfirm" | "onError"> & {
   /** Set in hold mode. */
   holdDurationMs?: number;
   confirmedRef: RefObject<boolean>;
@@ -186,6 +198,14 @@ function ConfirmButton({
   closeOnConfirm: boolean;
 }) {
   const state = useContext(OverlayTriggerStateContext);
+  const ref = useRef<HTMLButtonElement>(null);
+  const wasPending = useRef(false);
+  useEffect(() => {
+    // The browser takes focus away from a button that is disabled while it loads. Still open after that, as when the
+    // action failed, the dialog would not hear Escape or Tab.
+    if (wasPending.current && !pending && state?.isOpen !== false && document.activeElement === document.body) ref.current?.focus();
+    wasPending.current = pending;
+  }, [pending, state?.isOpen]);
 
   async function confirm() {
     if (pending || isDisabled) return;
@@ -203,16 +223,20 @@ function ConfirmButton({
     }
   }
 
+  // Without `onError` the app's own error reporting still hears of it, as an unhandled rejection.
+  const press = () => void (onError ? confirm().catch(onError) : confirm());
+
   const variant = danger ? "danger" : "primary";
   if (holdDurationMs !== undefined) {
     return (
       <HoldToConfirmButton
+        ref={ref}
         disabled={isDisabled}
         variant={variant}
         loading={pending}
         holdDurationMs={holdDurationMs}
         data-slot="alert-dialog-confirm"
-        onConfirm={() => void confirm()}
+        onConfirm={press}
       >
         {children}
       </HoldToConfirmButton>
@@ -220,7 +244,7 @@ function ConfirmButton({
   }
 
   return (
-    <Button variant={variant} disabled={isDisabled} loading={pending} data-slot="alert-dialog-confirm" onPress={() => void confirm()}>
+    <Button ref={ref} variant={variant} disabled={isDisabled} loading={pending} data-slot="alert-dialog-confirm" onPress={press}>
       {children}
     </Button>
   );

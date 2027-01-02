@@ -34,6 +34,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 | `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `emojiList` | `readonly ChatEmoji[]` | `chatEmoji` | Optional compact replacement dataset with accessible names in English/Dutch. |
 | `emojis` | `readonly string[]` | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | Quick row; defaults to six common reactions. |
+| `inline` | `boolean` |  | Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take the focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`. |
 | `preview` | `boolean` |  | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
 | `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` |  | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `value` | `string` |  | Current reader's reaction; choosing it again calls onChange(null). |
@@ -59,6 +60,25 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 | `trigger` | `string` |  | The name of the component that triggered the popover. This is reflected on the element as the `data-trigger` attribute, and can be used to provide specific styles for the popover depending on which element triggered it. |
 | `triggerRef` | `RefObject<Element>` |  | The ref for the element which the popover positions itself with respect to. When used within a trigger component such as DialogTrigger, MenuTrigger, Select, etc., this is set automatically. It is only required when used standalone. |
 | `UNSTABLE_portalContainer` | `Element` | `document.body` | **Deprecated:** - Use a parent UNSAFE_PortalProvider to set your portal container instead.. The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { ChatReactionPicker } from "@revido/kit";
+import { useState } from "react";
+
+export function Example() {
+  const [emoji, setEmoji] = useState("👍");
+
+  return (
+    <ChatReactionPicker value={emoji} onChange={(next) => setEmoji(next ?? "")} inline />
+  );
+}
+```
 
 ## Examples
 
@@ -90,7 +110,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -167,6 +187,10 @@ Usage fragment · Supply the application values shown below.
       "type": "boolean",
       "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
     },
+    "inline": {
+      "type": "boolean",
+      "description": "Draws the popover open in the page where you write it, for docs, previews and tests. It covers nothing and does not take\nthe focus. Use it without a trigger. `isOpen={false}` hides it, and a close button in it only calls `onOpenChange`."
+    },
     "className": {
       "type": "string",
       "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape."
@@ -216,7 +240,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `chat-reaction-picker/quick-reactions` — Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger. (documented: Prop value is not a literal or binding.)
+- `chat-reaction-picker/sample` — A short, complete ChatReactionPicker.
 
 ## Unsupported props
 

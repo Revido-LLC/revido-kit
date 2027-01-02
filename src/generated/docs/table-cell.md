@@ -1,11 +1,13 @@
 # TableCell
 
-> TableCell is a part of Table.
+> One value in a row of a Table.
 
 - Status: **stable**
 - Category: Data display
 - Import: `import { TableCell } from "@revido/kit";`
 - Live docs: https://kit.revido.co/components/table-cell
+
+One value in a row of a Table. `align="end"` lines numbers up under each other.
 
 ## When to use
 
@@ -48,7 +50,7 @@ Usage fragment · Supply the application values shown below.
     <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Role</TableHead></TableRow></TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@acme.example">Sam Lee</TableTitle></TableCell>
+        <TableCell><TableTitle leading={<Avatar name="Sam Lee" isDecorative />} detail="sam@willow.example">Sam Lee</TableTitle></TableCell>
         <TableCell>Designer</TableCell>
       </TableRow>
     </TableBody>

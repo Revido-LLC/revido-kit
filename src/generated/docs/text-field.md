@@ -35,9 +35,10 @@ owns the label and error rendering.
 | `description` | `ReactNode` |  | Helper text under the field (linked via aria-describedby). |
 | `endAdornment` | `ReactNode` |  | Quiet unit inside the end edge of the field, such as a currency code (`EUR`) or `%`. Single-line only. |
 | `errorMessage` | `ReactNode \| ((validation: ValidationResult) => ReactNode)` |  | Shown when the field is invalid; defaults to the browser/validator message. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `inputClassName` | `string` |  | Classes for the input/textarea element (className styles the wrapper). |
 | `label` | `ReactNode` |  | Visible label. Without one, pass `aria-label`. |
-| `labelAction` | `ReactNode` |  | Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"). |
+| `labelAction` | `ReactNode` |  | Optional inline action rendered at the end of the label row (e.g. a `<Link size="label">` for "Forgot password?"), or `Optional` in a form that marks its optional fields and has `hideRequiredMark` on the others. |
 | `multiline` | `boolean` | `false` | Render a multi-line TextArea instead of an input. |
 | `placeholder` | `string` |  | Hint shown while the field is empty. |
 | `prefix` | `string` |  | Flush leading segment separated by a divider inside the field frame, such as `"https://"`. Single-line only; JSON-composable. |
@@ -117,13 +118,18 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "label": {
       "x-kit": "node",
       "description": "Visible label. Without one, pass `aria-label`."
     },
     "labelAction": {
       "x-kit": "node",
-      "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\")."
+      "description": "Optional inline action rendered at the end of the label row (e.g. a `<Link size=\"label\">` for \"Forgot password?\"), or `Optional` in a form that marks its optional fields and has `hideRequiredMark` on the others."
     },
     "description": {
       "x-kit": "node",
@@ -267,6 +273,7 @@ Usage fragment · Supply the application values shown below.
 
 - `text-field/text-field#project-name` — Label, description and validation in one component — the default for new forms.
 - `text-field/text-field#email` — Label, description and validation in one component — the default for new forms.
+- `text-field/label-action` — `labelAction` sits at the end of the label row, for a secondary action such as a password reset link.
 - `text-field/units-inside-the-field` — `startAdornment` / `endAdornment` keep a currency symbol or code, a unit or an icon inside the field frame, so the value reads as one amount. Pressing the unit focuses the input; right-align numbers with `inputClassName="text-end"`. Single-line only. For parsed money use NumberField.
 - `text-field/joined-addons-and-copy#workspace-url` — Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.
 - `text-field/joined-addons-and-copy#webhook-url` — Flush `prefix` and `suffix` segments plus a built-in `copyable` button remain JSON-composable for URLs, webhooks and tokens.

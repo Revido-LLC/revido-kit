@@ -13,6 +13,7 @@ import {
   type CheckboxRenderProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { touchReach, touchTarget, touchTargetBlock } from "../../lib/control-styles";
 import {
   FieldDescription,
   FieldHelp,
@@ -111,7 +112,10 @@ export interface CheckboxProps
  * one of several options (use RadioGroup or Select). Group related boxes in a
  * CheckboxGroup.
  *
- * Accepts the Radix props the ERP used (`checked`, `defaultChecked`,
+ * On touch screens a labelled box is 44px high to press, without growing. Put boxes under each other in a CheckboxGroup:
+ * it gives each its own 44px there. A box without a label reaches 6px around itself, so that it leaves its neighbours alone.
+ *
+ * Accepts the Radix props of the older wrapper (`checked`, `defaultChecked`,
  * `onCheckedChange`, `disabled`) so `components/ui/checkbox` can re-export it,
  * and exposes `data-state="checked|unchecked|indeterminate"` on the root.
  */
@@ -168,10 +172,11 @@ export function Checkbox({
           hasLabel
             ? cn(
                 "group/checkbox relative inline-flex cursor-pointer items-center gap-2 text-body wrap-anywhere text-foreground",
+                touchTargetBlock,
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn(checkboxBoxClassName(state), "relative cursor-pointer", state.isDisabled && "cursor-not-allowed", className)
+            : cn(checkboxBoxClassName(state), "relative cursor-pointer", touchTarget, touchReach.mark, state.isDisabled && "cursor-not-allowed", className)
         }
       >
         {(state) =>
@@ -187,7 +192,9 @@ export function Checkbox({
           )
         }
       </CheckboxButton>
-      {description && hasLabel ? <FieldDescription className="ps-6">{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className={
+      // A link in the description stays above the area to press of the box.
+      "ps-6 pointer-coarse:[&_:is(a,button)]:relative"}>{description}</FieldDescription> : null}
     </CheckboxField>
   );
 }
@@ -213,6 +220,7 @@ export function CheckboxGroup({
   className,
   children,
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   orientation = "vertical",
@@ -220,8 +228,9 @@ export function CheckboxGroup({
 }: CheckboxGroupProps) {
   return (
     <AriaCheckboxGroup {...props} ref={ref} data-slot="checkbox-group" className={cn(fieldStyles.root, className)}>
-      {label ? <FieldLabel>{label}</FieldLabel> : null}
-      <div className={cn("flex gap-2", orientation === "vertical" ? "flex-col" : "flex-row flex-wrap gap-x-4")}>
+      {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
+      {/* On touch the boxes stand 44px apart, the height of the area to press of each, and the label further from the first. */}
+      <div className={cn("flex gap-2", orientation === "vertical" ? "flex-col pointer-coarse:gap-6" : "flex-row flex-wrap gap-x-4 pointer-coarse:gap-y-6", label && "pointer-coarse:pt-2")}>
         {/* The group's label slot belongs to the group, not to labels inside items. */}
         <LabelContext.Provider value={null}>{children}</LabelContext.Provider>
       </div>

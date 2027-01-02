@@ -3,7 +3,7 @@
   "name": "peek-body",
   "type": "registry:ui",
   "title": "PeekBody",
-  "description": "PeekBody is a part of Peek.",
+  "description": "The content of a Peek.",
   "dependencies": [
     "@revido/kit"
   ],

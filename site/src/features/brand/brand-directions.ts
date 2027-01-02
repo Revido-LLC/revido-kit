@@ -11,8 +11,6 @@ export function guideForDirection(direction: (typeof brandDirections)[number], c
   return {...DEFAULT_GUIDE, ...current, brand: direction.accent, gray: direction.neutral, radiusControl, radiusCard, radiusDialog, density: direction.density};
 }
 
-export const defaultBrandDirection = guideForDirection(brandDirections[0]);
-
 export function matchingBrandDirection(guide: BrandGuide | null) {
   if (!guide) return undefined;
   return brandDirections.find(({accent, neutral, density, radius}) =>

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { surfaceTier } from "../../lib/surface-styles";
 import { KitProvider } from "../../providers/kit-provider";
 import { Page, PageContent } from "../page/page";
 import { KanbanBoard, KanbanCard, KanbanColumn, KanbanEmptyState } from "./kanban";
@@ -83,7 +84,7 @@ describe("KanbanColumn", () => {
       <KanbanEmptyState isOver message="No modules" />
     </KanbanColumn>);
     const column = screen.getByRole("region", { name: "Doing" });
-    expect(column).toHaveStyle({ width: "var(--kanban-column-width, calc(var(--spacing) * 80))" });
+    expect(column).toHaveStyle({ width: "var(--kanban-column-width, min(calc(var(--spacing) * 80), var(--kanban-column-room, 100vw)))" });
     expect(column).toHaveClass("snap-start", "h-full", "min-h-0");
     expect(column.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     expect(screen.getByLabelText("16 features in this column's modules")).toHaveTextContent("(16)");
@@ -101,6 +102,15 @@ describe("KanbanColumn", () => {
     expect(screen.queryByText(/\(\d+\)/)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Add feature" }));
     expect(onAction).toHaveBeenCalledOnce();
+  });
+});
+
+describe("KanbanColumn surface", () => {
+  it("is opaque, so a page or a dragged card does not show through it", () => {
+    render(<KanbanColumn name="Todo" count={0} />);
+    const fills = screen.getByRole("region", { name: "Todo" }).className.split(" ").filter((name) => name.startsWith("bg-"));
+    expect(fills).toEqual([surfaceTier.lane]);
+    expect(surfaceTier.lane).not.toMatch(/\/\d|transparent/);
   });
 });
 
@@ -124,4 +134,39 @@ describe("KanbanColumn secondary count", () => {
     render(<KanbanBoard><KanbanColumn name="Todo" count={3} secondaryCount={{ value: 8, label }} /></KanbanBoard>);
     expect(screen.getByRole("button", { name })).toBeVisible();
   });
+});
+
+describe("KanbanEmptyState message and action", () => {
+  it("shows both, only the drop hint during a drag, and only the button without words", () => {
+    const empty = (props: object) => <KanbanEmptyState message="No items yet" actionLabel="Add item" onAction={() => {}} {...props} />;
+    const { rerender } = render(empty({}));
+    expect(screen.getByText("No items yet")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add item" })).toBeInTheDocument();
+    rerender(empty({ isOver: true }));
+    expect(screen.getByRole("status")).toHaveTextContent(/^Drop here$/);
+    expect(screen.queryByRole("button")).toBeNull();
+    rerender(empty({ message: "" }));
+    expect(document.querySelector('[data-slot="kanban-empty-state"]')).toBeNull();
+    expect(screen.getByRole("button", { name: "Add item" })).toBeInTheDocument();
+  });
+});
+
+it("draws the focus ring of a filling board on top of its viewport, where nothing cuts it off", () => {
+  render(<KanbanBoard aria-label="Filling" />);
+  const board = screen.getByRole("region", { name: "Filling" });
+  expect(board).not.toHaveClass("focus-visible:ring-2");
+  const viewport = board.closest("[data-slot=kanban-viewport]")!;
+  expect(viewport.className).toContain("has-[>[data-slot=kanban-board]:focus-visible]:after:ring-2");
+  cleanup();
+  render(<KanbanBoard aria-label="Free" fill={false} />);
+  expect(screen.getByRole("region", { name: "Free" })).toHaveClass("focus-visible:ring-2");
+});
+
+it("leaves its first measurement to the browser, which knows the layout by then", () => {
+  vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+  const width = vi.spyOn(HTMLElement.prototype, "scrollWidth", "get");
+  render(<KanbanBoard aria-label="Board"><KanbanColumn name="Todo" count={0} /></KanbanBoard>);
+  expect(width).not.toHaveBeenCalled();
+  width.mockRestore();
+  vi.unstubAllGlobals();
 });

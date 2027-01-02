@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { DropIndicatorContext } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
+import { Avatar } from "../avatar/avatar";
 import { ListDropIndicator, ListRow, ListRowGroup, ListView } from "./list-view";
 
 afterEach(cleanup);
@@ -92,6 +93,34 @@ describe("ListView", () => {
   });
 });
 
+describe("ListView selection that stays", () => {
+  const list = (props: object) => <ListView aria-label="Messages" selectionMode="single" selectionBehavior="replace" defaultSelectedKeys={["a"]} {...props}><ListRow id="a" title="Alpha" /><ListRow id="b" title="Beta" /></ListView>;
+  const row = (name: string) => screen.getByRole("row", { name });
+  for (const selectionBehavior of ["toggle", "replace"] as const) it(`keeps the selected row with disallowEmptySelection, ${selectionBehavior}`, () => {
+    const onSelectionChange = vi.fn();
+    render(list({ selectionBehavior, disallowEmptySelection: true, onSelectionChange }));
+    fireEvent.click(row("Alpha"));
+    fireEvent.keyDown(row("Alpha"), { key: "Escape" });
+    expect(row("Alpha")).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(row("Beta"));
+    expect(row("Beta")).toHaveAttribute("aria-selected", "true");
+    expect(row("Alpha")).toHaveAttribute("aria-selected", "false");
+  });
+  it("clears the selection without it", () => {
+    render(list({ selectionBehavior: "toggle" }));
+    fireEvent.click(row("Alpha"));
+    expect(row("Alpha")).toHaveAttribute("aria-selected", "false");
+  });
+});
+
+describe("ListRow leading", () => {
+  it("takes an element of the app as well as a semantic visual", () => {
+    const { container } = render(<ListView aria-label="People"><ListRow id="a" title="Ada" leading={<Avatar size="md" name="Ada Lovelace" />} /><ListRow id="b" title="Ben" leading={{ kind: "avatar", name: "Ben Okri" }} /></ListView>);
+    expect([...container.querySelectorAll('[data-slot="option-leading"]')].map((box) => [box.getAttribute("data-kind"), box.querySelector('[data-slot="avatar"]') !== null])).toEqual([["element", true], ["avatar", true]]);
+    expect(screen.getByRole("row", { name: "Ada" })).toBeInTheDocument();
+  });
+});
+
 describe("ListView reorder", () => {
   const ABC = ["A", "B", "C"].map((id) => ({ id, title: id }));
   const press = (el: HTMLElement) => {
@@ -150,6 +179,7 @@ describe("ListView reorder", () => {
       expect(button).toHaveAttribute("aria-disabled", "true");
       expect(button).toHaveAccessibleDescription("Saving…");
     }
+    for (const name of ["Drag A", "Drag B", "Drag C"]) expect(screen.getByRole("button", { name })).toBeDisabled();
     expect(container.querySelector("[data-allows-dragging]")).toBeNull();
     for (const handle of container.querySelectorAll('[data-slot="list-row-drag-handle"]')) expect(handle).toBeDisabled();
   });

@@ -4,6 +4,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { I18nProvider } from "react-aria-components";
 import { afterEach, describe, expect, it } from "vitest";
 import { KitMessagesProvider } from "../../providers/kit-messages";
+import * as kit from "../../index";
 import { TimeField } from "./time-field";
 
 afterEach(cleanup);
@@ -70,5 +71,10 @@ describe("TimeField", () => {
   it("gives the segments of size lg a 44px touch target", () => {
     render(<TimeField label="Starts" size="lg" />);
     for (const segment of screen.getAllByRole("spinbutton")) expect(segment).toHaveClass("pointer-coarse:h-(--size-step-11)", "pointer-coarse:min-w-(--size-step-11)");
+  });
+
+  it("takes the time that the Kit's own parseTime makes", () => {
+    render(<I18nProvider locale="en-US"><TimeField label="Starts" hourCycle={24} defaultValue={kit.parseTime("14:30")} /></I18nProvider>);
+    expect(screen.getAllByRole("group", { name: "Starts" })[0]).toHaveTextContent("14:30");
   });
 });

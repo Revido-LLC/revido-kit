@@ -88,7 +88,7 @@ describe("Kit logical direction", () => {
     const control = input.parentElement!;
     expect(control).toHaveClass("pe-1");
     expect(control.firstElementChild?.tagName.toLowerCase()).toBe("svg");
-    expect(control.lastElementChild?.tagName.toLowerCase()).toBe("button");
+    expect(control.lastElementChild).toContainElement(screen.getByRole("button"));
   });
 
   it("keeps Kanban's RTL scroll gutter and End navigation", () => {

@@ -37,7 +37,7 @@ committed. The default reports each change, including an Escape rollback.
 |---|---|---|---|
 | `onChange` (required) | `(value: string) => void` |  | Called with the title as the person types. |
 | `value` (required) | `string` |  | The title. |
-| `align` | `"center" \| "end" \| "start"` | `"start"` | Keep this alignment in both the displayed title and the editable field. |
+| `align` | `"center" \| "end" \| "start"` |  | Alignment of both the displayed title and the editable field. Without it the title follows the text around it. |
 | `aria-label` | `string` |  | Accessible name when the visible value is empty. |
 | `autoFocus` | `boolean` |  | Focuses the title when it appears. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
@@ -68,7 +68,7 @@ import { useState } from "react";
 import { EditableTitle } from "@revido/kit";
 
 export default function PreviewTitle() {
-  const [value, setValue] = useState("Acme rollout");
+  const [value, setValue] = useState("Willow rollout");
   return <div className="grid w-full max-w-(--size-step-80) justify-items-center">
     <EditableTitle size="sm" commitMode="blur" align="center" value={value} onChange={setValue} placeholder="Project name" className="w-full" />
   </div>;
@@ -83,6 +83,16 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <EditableTitle mode="input" value={name} onChange={setName} autoFocus />
+```
+
+### In centered text
+
+The title takes the alignment of the text around it, resting and while you edit. Set `align` to give it one of its own.
+
+Usage fragment · Supply the application values shown below.
+
+```tsx
+<div className="text-center"><EditableTitle value={name} onChange={setName} className="w-full" /></div>
 ```
 
 ### Long name in a one-row header
@@ -135,8 +145,7 @@ Usage fragment · Supply the application values shown below.
         "end",
         "start"
       ],
-      "description": "Keep this alignment in both the displayed title and the editable field.",
-      "default": "start"
+      "description": "Alignment of both the displayed title and the editable field. Without it the title follows the text around it."
     },
     "size": {
       "type": "string",

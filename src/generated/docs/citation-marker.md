@@ -34,6 +34,22 @@ Numbered source marker with a read-only preview and a source-open action.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 | `locator` | `string` |  | Optional source location included in the accessible name. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { CitationMarker, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <CitationMarker number={1} title="Delivery terms" passage="Orders leave the same day." locator="Page 2" onOpen={() => toast("Source opened")} />
+  );
+}
+```
+
 ## Examples
 
 ### Cited reason
@@ -43,7 +59,7 @@ Shows cited reason with CitationMarker. Use it to show a numbered source beside 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<CitationMarker number={1} title="ACME-APP-7" passage="This feature took eight story points." onOpen={openSource} />
+<CitationMarker number={1} title="WIL-APP-7" passage="This feature took eight story points." onOpen={openSource} />
 ```
 
 ## Tokens
@@ -60,7 +76,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -115,7 +131,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `citation-marker/cited-reason` — Shows cited reason with CitationMarker. Use it to show a numbered source beside a decision reason or agent contribution. (documented: Prop onOpen is not settable; use component events/actions.)
+- `citation-marker/sample` — A short, complete CitationMarker.
 
 ## Unsupported props
 

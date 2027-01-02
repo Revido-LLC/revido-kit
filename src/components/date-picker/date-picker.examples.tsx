@@ -52,7 +52,7 @@ export const { meta, examples } = defineExamples(
       description: "CalendarDateTime supplies time segments with minute granularity. Keep existing timestamp-to-local conversion in the app; use numeric display to retain the visible time.",
       render: () => (
         <div className="flex w-full max-w-sm flex-col gap-4"><I18nProvider locale="nl-NL">
-          <DatePicker label="Vervaldatum" defaultValue={parseDate("2026-10-10")} description="dd-mm-jjjj" />
+          <DatePicker label="Due date" defaultValue={parseDate("2026-10-10")} description="Day, month, year" />
         </I18nProvider><I18nProvider locale="en-US"><DatePicker label="Introduction at" defaultValue={parseDateTime("2026-10-10T14:30")} granularity="minute" hourCycle={24} /></I18nProvider></div>
       ),
       code: `import { DatePicker, parseDateTime, type CalendarDateTime } from "@revido/kit";

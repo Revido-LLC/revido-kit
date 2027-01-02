@@ -7,12 +7,10 @@ import {
   Button as AriaButton,
   DateField,
   DateFieldStateContext,
-  DateInput,
   DatePicker as AriaDatePicker,
   DateRangePicker as AriaDateRangePicker,
   Dialog,
   Group,
-  Popover,
   useLocale,
   type DatePickerProps as AriaDatePickerProps,
   type DateRangePickerProps as AriaDateRangePickerProps,
@@ -23,7 +21,8 @@ import { cn } from "../../lib/cn";
 import { useDateText, type DateTextPart } from "../../lib/date-names";
 import { controlAffordanceVariants, controlTouchAffordance, controlVariants, type ControlShape } from "../../lib/control-styles";
 import { railValueControl } from "../../lib/rail-value";
-import { kitLayerStyle, popoverMotion, useModalWidth, useOverlayPlacement } from "../../lib/overlay";
+import { LayerPopover } from "../../lib/layer-popover";
+import { popoverMotion, useModalWidth } from "../../lib/overlay";
 import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
 import { Button } from "../button/button";
@@ -38,7 +37,7 @@ import {
   type FieldSize,
 } from "../field/field";
 import { displayField, displayLayout, formatDisplayDate, type DisplayFormat } from "./format-display-date";
-import { KitDateSegment } from "./date-segment";
+import { KitDateInput, KitDateSegment } from "./date-segment";
 
 /**
  * The editable segments of a formatted field, laid out like the display text.
@@ -90,14 +89,14 @@ function Segments({ slot, className, format }: { slot?: "start" | "end"; classNa
   const formatted = format && format !== "numeric" ? format : null;
   return (
     // Not flex: the parts are one piece of text, so that right to left "9.1.2026" keeps its order.
-    <DateInput slot={slot} className={cn("min-w-0 whitespace-nowrap", className)}>
+    <KitDateInput slot={slot} className={cn("min-w-0 whitespace-nowrap", className)}>
       {(segment) => formatted
         // px-0: the separators carry the spacing, so the text reads as one date ("4 Jan 2027") not as spaced chips.
         // inline-block: React Aria writes each part from left to right; as a box, a date with a month name still follows the page.
         ? <FormattedSegments segment={segment} layout={displayLayout(formatted)} text={(field, value) => displayField(field, value, formatted, locale, dateText)} className="inline-block px-0 py-0" />
         : dateText.numericPattern ? <FormattedSegments segment={segment} layout={dateText.numericPattern} />
         : <KitDateSegment segment={segment} />}
-    </DateInput>
+    </KitDateInput>
   );
 }
 
@@ -191,7 +190,7 @@ export interface DatePickerProps<T extends DateValue>
   className?: string;
   /** Classes for the bordered field. */
   controlClassName?: string;
-  /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. */
+  /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is. */
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";
@@ -245,13 +244,13 @@ export function DatePicker<T extends DateValue>({
   suffix,
   onCommit,
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   ...props
 }: DatePickerProps<T>) {
   const inRail = useContext(PropertyRailContext);
   const size = inRail ? "sm" : sizeProp;
-  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add date") : emptyLabelMessageOverride;
   const { locale } = useLocale();
@@ -263,7 +262,7 @@ export function DatePicker<T extends DateValue>({
         return (
           <>
             {variant === "ghost" ? <GhostDateCommit isOpen={state.isOpen} value={state.value} isInvalid={state.isInvalid} onCommit={onCommit} /> : null}
-            {label ? <FieldLabel>{label}</FieldLabel> : null}
+            {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
             {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value == null} onOpen={() => state.setOpen(true)} className={controlClassName} suffix={suffix} size={size}>
               {state.value ? formatDisplayDate(state.value, displayFormat === "numeric" ? "day-month" : displayFormat, locale, dateText) : <span className="text-foreground-tertiary">{emptyLabel}</span>}
             </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, shape, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
@@ -275,13 +274,13 @@ export function DatePicker<T extends DateValue>({
               <CalendarButton shape={shape} size={size} />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
-            <Popover {...placementProps} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
+            <LayerPopover offset={4} placement="bottom start" className={popoverClassName}>
               <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}><DateField><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div> : null}
                 <Calendar size={calendarSize} />
                 {variant === "ghost" ? <DatePopoverActions empty={state.value == null} invalid={state.isInvalid} onClear={() => { state.setValue(null); state.setOpen(false); }} onDone={() => state.setOpen(false)} /> : null}
               </Dialog>
-            </Popover>
+            </LayerPopover>
           </>
         );
       }}
@@ -296,7 +295,7 @@ export interface DateRangePickerProps<T extends DateValue>
   className?: string;
   /** Placement classes for the control, such as a width. */
   controlClassName?: string;
-  /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the calendar button, days and arrows of `lg` are at least 44px. */
+  /** `sm`/`compact` 28px, `md` 32px (default) or `lg` 40px. On touch screens the days and arrows are 44px where the screen has the room; with `lg` also in two months, and the calendar button is. */
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";
@@ -333,23 +332,23 @@ export function DateRangePicker<T extends DateValue>({
   shape = "control",
   emptyLabel: emptyLabelMessageOverride,
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   ...props
 }: DateRangePickerProps<T>) {
   const inRail = useContext(PropertyRailContext);
   const size = inRail ? "sm" : sizeProp;
-  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add dates") : emptyLabelMessageOverride;
   const { locale } = useLocale();
   const dateText = useDateText();
   const calendarSize = size === "lg" ? "lg" : "md";
-  const viewportNarrow = useMediaQuery("(max-width: 639px)");
+  const viewportNarrow = useMediaQuery("(width < 40rem)");
   // Two months and the quick ranges need a wide popover: a narrow drawer gets one month instead of a clipped pair.
   const modalWidth = useModalWidth();
   // With 44px days two months need more than a portrait tablet.
-  const touchNarrow = useMediaQuery("(max-width: 863px) and (pointer: coarse)") && size === "lg";
+  const touchNarrow = useMediaQuery("(width < 54rem) and (pointer: coarse)") && size === "lg";
   const narrow = viewportNarrow || touchNarrow || (modalWidth !== undefined && modalWidth < TWO_MONTH_MIN_WIDTH);
   return (
     <AriaDateRangePicker<T>
@@ -362,7 +361,7 @@ export function DateRangePicker<T extends DateValue>({
       {({ state }) => {
         return (
           <>
-            {label ? <FieldLabel>{label}</FieldLabel> : null}
+            {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
             {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value?.start == null || state.value.end == null} onOpen={() => state.setOpen(true)} className={controlClassName} size={size}>
               {state.value?.start && state.value.end ? <>{formatDisplayDate(state.value.start, displayFormat === "numeric" ? "day-month" : displayFormat, locale, dateText)} – {formatDisplayDate(state.value.end, displayFormat === "numeric" ? "day-month" : displayFormat, locale, dateText)}</> : <span className="text-foreground-tertiary">{emptyLabel}</span>}
             </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, shape, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
@@ -377,7 +376,7 @@ export function DateRangePicker<T extends DateValue>({
               <CalendarButton shape={shape} size={size} />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
-            <Popover {...placementProps} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
+            <LayerPopover offset={4} placement="bottom start" className={popoverClassName}>
               <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" className="flex flex-col gap-2" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}>
                   <div role="group" aria-label={t("Start date")}><DateField slot="start"><FieldLabel>{t("Start")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
@@ -387,7 +386,7 @@ export function DateRangePicker<T extends DateValue>({
                 {variant === "ghost" ? <RangeCalendar size={calendarSize} /> : <RangeCalendar size={calendarSize} visibleMonths={narrow ? 1 : 2} presets />}
                 {variant === "ghost" ? <DatePopoverActions empty={state.value == null} invalid={state.isInvalid} onClear={() => { state.setValue(null); state.setOpen(false); }} onDone={() => state.setOpen(false)} /> : null}
               </Dialog>
-            </Popover>
+            </LayerPopover>
           </>
         );
       }}

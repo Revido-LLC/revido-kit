@@ -68,6 +68,7 @@ formatRecipient({ name: "Visser, Mark", email: "mark@example.com" });
 | `defaultValue` | `Recipient[]` | `NONE` | First recipients when uncontrolled. |
 | `description` | `ReactNode` |  | Help under the field. |
 | `errorMessage` | `string` |  | Error from the form. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `isDisabled` | `boolean` |  | Turns typing and changes off. |
 | `isReadOnly` | `boolean` |  | Shows recipients without letting them change. |
 | `isRequired` | `boolean` |  | At least one recipient. |
@@ -80,6 +81,20 @@ formatRecipient({ name: "Visser, Mark", email: "mark@example.com" });
 | `suggestions` | `Recipient[]` |  | People to suggest while typing. |
 | `value` | `Recipient[]` |  | The recipients. Wrong addresses stay in the list; check them with `isEmailAddress`. |
 | `variant` | `"field" \| "plain"` |  | `field` has a frame; `plain` is a row without one, for the top of a composer. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecipientField } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecipientField label="To" defaultValue={[{ email: "alex@trailhead.example", name: "Alex" }]} suggestions={[{ email: "sam@trailhead.example", name: "Sam" }]} />
+  );
+}
+```
 
 See [RecipientFields](https://kit.revido.co/components/recipient-fields.md) for the complete composition.
 
@@ -115,7 +130,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -127,6 +142,11 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "suggestions": {
       "type": "array",
       "items": {
@@ -285,7 +305,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `recipient-field/composer-rows` — `variant="plain"` for the top of a composer. Outside the field all people fold to one line that still counts Bcc. (documented: Example requires local variables, functions or state.)
+- `recipient-field/sample` — A short, complete RecipientField.
 
 ## Unsupported props
 

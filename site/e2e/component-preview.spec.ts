@@ -6,7 +6,7 @@ import {scanStructure} from './scan-structure';
 
 test('shows the real component preview and fails closed for unknown pages',async({page})=>{
  await page.goto('/components/badge');
- // A freshly compiled page can take a while under a busy dev server (the whole suite runs in parallel), so allow headroom.
+ // The whole suite runs in parallel, so allow headroom.
  await expect(page.getByRole('heading',{name:'Badge',exact:true})).toBeVisible({timeout:30000});
  await expect(page.locator('.doc-preview [data-slot="badge"]').first()).toBeVisible({timeout:30000});
  const missing=await page.goto('/components/does-not-exist');
@@ -19,7 +19,7 @@ const overflow=(page:Page)=>page.evaluate(()=>document.documentElement.scrollWid
 // Every component page, on the production export. Each shard keeps a few tabs open and moves between pages through the
 // site's own router, so the app starts once per tab instead of once per page.
 test.describe('every component page, as shipped',()=>{
- test.use({baseURL:'http://localhost:3188',viewport:{width:1280,height:900}});
+ test.use({viewport:{width:1280,height:900}});
  test.describe.configure({mode:'parallel'});
  const SHARDS=4;
  const TABS=2;
@@ -48,8 +48,22 @@ test.describe('every component page, as shipped',()=>{
       await tab.setViewportSize({width,height:900});
       for(const problem of await tab.evaluate(scanStages))problems.push(`${slug} at ${width}px: ${problem}`);
       // The page keeps room free for a preview that is still loading, so nothing below moves when it arrives.
-      const outgrown=await tab.evaluate(()=>{const box=document.querySelector<HTMLElement>('.preview-content');return box&&box.offsetHeight-parseFloat(getComputedStyle(box).minBlockSize)>8?box.querySelector<HTMLElement>('.preview-stage')!.offsetHeight:0;});
-      if(outgrown)problems.push(`${slug} at ${width}px: the preview is ${outgrown}px high and has no room kept for it; set it in preview-heights.ts`);
+      const outgrown=await tab.evaluate(()=>{
+       const box=document.querySelector<HTMLElement>('.preview-content');
+       if(!box)return 0;
+       const live=box.querySelector('.example-canvas');
+       // A map is only drawn here, in a box whose height is set.
+       if(!live&&box.querySelector('.stage-picture-frame:last-child'))return 0;
+       const canvas=getComputedStyle(live!);
+       // The height the preview asks for by itself: beside a long list of controls the stage is taller than that.
+       const needed=Math.ceil(box.querySelector('.preview-stage')!.getBoundingClientRect().height+parseFloat(canvas.paddingBlockStart)+parseFloat(canvas.paddingBlockEnd));
+       // Under a still picture, which has a set height of its own, the live component keeps the room.
+       const room=box.querySelector('.stage-picture')?canvas.minBlockSize:getComputedStyle(box).minBlockSize;
+       return needed-parseFloat(room)>8?needed:0;
+      });
+      if(outgrown)problems.push(`${slug} at ${width}px: the stage needs ${outgrown}px and has no room kept for it; set it in stage-room.ts`);
+      // Two small examples share a row; one that scrolls there has grown and must leave compact-examples.ts.
+      for(const name of await tab.evaluate(()=>innerWidth<1024?[]:[...document.querySelectorAll<HTMLElement>('[data-half]')].filter(example=>{const canvas=example.querySelector('.example-canvas')!;return canvas.scrollWidth>canvas.clientWidth;}).map(example=>example.getAttribute('aria-label'))))problems.push(`${slug} at ${width}px: "${name}" no longer fits half a row; take it out of compact-examples.ts`);
       const extra=await overflow(tab);
       if(extra>0)problems.push(`${slug} at ${width}px: the page scrolls sideways by ${extra}px`);
      }
@@ -111,11 +125,13 @@ test.describe('every component page, as shipped',()=>{
  });
 
  test('a code sample that is rewritten after the page loads still scrolls with the keyboard',async({page})=>{
-  // The DataTable sample becomes one long line once its demo has loaded, while its panel keeps the same size.
+  // The DataTable sample is replaced once its demo has loaded, while its panel keeps the same width.
+  // So narrow that its longest line never fits, whatever font the computer has for code.
+  await page.setViewportSize({width:320,height:812});
   await page.goto('/components/data-table');
-  const code=page.getByRole('region',{name:'Try the props'}).locator('.example-code pre');
+  const code=page.locator('.doc-preview .example-code pre');
   await expect(code).toContainText('Team members',{timeout:30000});
-  expect(await code.evaluate(element=>element.scrollWidth>element.clientWidth)).toBe(true);
+  await expect.poll(()=>code.evaluate(element=>element.scrollWidth>element.clientWidth)).toBe(true);
   await expect(code).toHaveAttribute('tabindex','0');
  });
 

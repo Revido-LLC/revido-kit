@@ -20,7 +20,7 @@ function ControlledAddress({ initial }: { initial: AddressValue }) {
   const [address, setAddress] = useState(initial);
   const [valid, setValid] = useState(false);
   return (
-    <div className="flex w-(--size-step-96) flex-col gap-3">
+    <div className="flex w-(--size-step-96) max-w-full flex-col gap-3">
       <AddressFields
         value={address}
         preferredCountries={["NL", "BE", "DE"]}
@@ -73,7 +73,7 @@ export const { meta, examples } = defineExamples(
       readOnly: { type: "boolean", default: false },
     },
     playground: ({ country, houseNumber, addressLines, hideOptional, size, disabled, readOnly }) => (
-      <div className="w-(--size-step-96)">
+      <div className="w-(--size-step-96) max-w-full">
         <ControlledPlayground
           key={`${country}`}
           country={country as string}
@@ -99,7 +99,7 @@ export const { meta, examples } = defineExamples(
           label="AddressFields by country"
           rows={["NL", "GB", "US", "JP"] as const}
           columns={["Form"] as const}
-          renderCell={(row) => <div className="w-(--size-step-96)"><AddressFields value={{ country: row }} /></div>}
+          renderCell={(row) => <div className="w-(--size-step-96) max-w-full"><AddressFields value={{ country: row }} /></div>}
         />
       ),
       code: `<AddressFields value={{ country: "US" }} onChange={setAddress} />`,
@@ -117,7 +117,7 @@ export const { meta, examples } = defineExamples(
       description:
         "Three street lines with a carrier's character limits (the same `fields` table validates on the server), the country picker last, and app fields placed before and after the address with `leading`, `after` and `trailing`.",
       render: () => (
-        <div className="w-(--size-step-96)">
+        <div className="w-(--size-step-96) max-w-full">
           <AddressFields
             value={{ country: "GB", street: "Unit 4, Riverside Business Park, Long Lane" }}
             addressLines={3}
@@ -138,7 +138,7 @@ export const { meta, examples } = defineExamples(
       name: "Errors",
       description: "Built-in errors appear after a field is left or the form is submitted; `errors` shows server messages at once.",
       render: () => (
-        <div className="w-(--size-step-96)">
+        <div className="w-(--size-step-96) max-w-full">
           <AddressFields value={{ country: "NL", street: "Damrak", houseNumber: "1", postalCode: "1012", city: "Amsterdam" }} errors={{ postalCode: "PostNL doesn't know this postcode.", houseNumber: "This house number doesn't exist on Damrak." }} />
         </div>
       ),
@@ -150,7 +150,7 @@ export const { meta, examples } = defineExamples(
       description: "Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catalog. Country names follow the locale.",
       render: () => (
         <KitProvider locale="nl-NL" messages={addressMessagesNl} motion={false}>
-          <div className="w-(--size-step-96)">
+          <div className="w-(--size-step-96) max-w-full">
             <AddressFields value={{ country: "BE" }} preferredCountries={["NL", "BE", "DE"]} />
           </div>
         </KitProvider>

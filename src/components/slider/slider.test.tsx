@@ -63,3 +63,29 @@ describe("Slider", () => {
     expect(vertical.className).not.toContain("left-0");
   });
 });
+
+describe("Slider valueFormat", () => {
+  const pixels = (value: number) => `${value} px`;
+
+  it("writes what Intl cannot, next to the label and for screen readers", () => {
+    render(<Slider label="Width" showValue defaultValue={40} valueFormat={pixels} />);
+    const thumb = screen.getByRole("slider", { name: "Width" });
+    expect(screen.getByRole("status")).toHaveTextContent("40 px");
+    expect(thumb).toHaveAttribute("aria-valuetext", "40 px");
+    fireEvent.keyDown(thumb, { key: "ArrowRight" });
+    expect(screen.getByRole("status")).toHaveTextContent("41 px");
+    expect(thumb).toHaveAttribute("aria-valuetext", "41 px");
+  });
+
+  it("writes both ends of a range and wins over formatOptions", () => {
+    render(<Slider label="Width" showValue defaultValue={[20, 80]} formatOptions={{ style: "percent" }} valueFormat={pixels} />);
+    expect(screen.getByRole("status")).toHaveTextContent("20 px – 80 px");
+    expect(screen.getAllByRole("slider").map((thumb) => thumb.getAttribute("aria-valuetext"))).toEqual(["20 px", "80 px"]);
+  });
+
+  it("leaves formatOptions as they were without it", () => {
+    render(<Slider label="Share" showValue defaultValue={0.4} max={1} step={0.1} formatOptions={{ style: "percent" }} />);
+    expect(screen.getByRole("status")).toHaveTextContent("40%");
+    expect(screen.getByRole("status")).not.toHaveAttribute("dir");
+  });
+});

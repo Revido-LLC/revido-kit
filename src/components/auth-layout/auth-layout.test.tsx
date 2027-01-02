@@ -97,4 +97,23 @@ describe("AuthLayout", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 3, name: "Welcome back" })).toBeVisible();
   });
+
+  it("stands in the middle, or at the top when asked", () => {
+    const body = () => document.querySelector('[data-slot="auth-layout-body"]');
+    const { rerender } = render(<AuthLayout title="Sign in">Form</AuthLayout>);
+    expect(body()).toHaveClass("content-center", "lg:items-center");
+    rerender(<AuthLayout title="Sign in" verticalAlign="top">Form</AuthLayout>);
+    expect(body()).toHaveClass("content-start");
+    expect(body()).not.toHaveClass("content-center", "lg:items-center");
+  });
+
+  it("keeps everything in one column at every width when centered", () => {
+    const { container, rerender } = render(<AuthLayout title="Sign in" layout="centered" aside={<p>Why us</p>} footer="Private">Form</AuthLayout>);
+    expect(container.querySelector('[data-layout="centered"]')).not.toBeNull();
+    expect(container.innerHTML).not.toContain("lg:grid-cols-2");
+    expect(screen.queryByText("Why us")).toBeNull();
+    rerender(<AuthLayout title="Sign in" aside={<p>Why us</p>}>Form</AuthLayout>);
+    expect(container.innerHTML).toContain("lg:grid-cols-2");
+    expect(screen.getByText("Why us")).toBeInTheDocument();
+  });
 });

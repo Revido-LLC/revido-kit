@@ -4,6 +4,7 @@ import { useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode 
 import { ModalPortalContext } from "./overlay";
 import { PageGutterRoot } from "./page-gutter";
 import { observeResize } from "./use-resize-observer";
+import { ViewportScopeContext, type ViewportScope } from "./viewport-scope";
 
 /** Margin kept between a floating layer and the edge of the viewport or panel: React Aria's own default, in px. */
 const EDGE_PX = 12;
@@ -23,7 +24,9 @@ const EDGE_PX = 12;
  * shrink a layer to the drawer instead of the viewport. Render it inside the panel element and pass that element as
  * `panel`. @internal
  */
-export function ModalPortalProvider({ panel, children }: { panel: Element | null; children: ReactNode }) {
+export function ModalPortalProvider({ panel, viewport = null, children }: { panel: Element | null;
+  /** The `KitViewportScope` that the panel opens in. Without it the panel lies over the window. */
+  viewport?: ViewportScope | null; children: ReactNode }) {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const [measured, setMeasured] = useState<{ width: number; padding: number }>();
 
@@ -45,7 +48,8 @@ export function ModalPortalProvider({ panel, children }: { panel: Element | null
   const value = useMemo(() => ({ host, width: measured?.width, padding: measured?.padding }), [host, measured]);
   return (
     <ModalPortalContext.Provider value={value}>
-      <PageGutterRoot>{children}</PageGutterRoot>
+      {/* A panel over the whole page: its content follows the window again. */}
+      <ViewportScopeContext.Provider value={viewport}><PageGutterRoot>{children}</PageGutterRoot></ViewportScopeContext.Provider>
       <div
         ref={setHost}
         data-slot="overlay-host"

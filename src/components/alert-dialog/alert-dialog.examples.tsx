@@ -91,7 +91,7 @@ ${attrs.map((a) => `    ${a}`).join("\n")}
   [
     {
       name: "Asking from code",
-      description: "`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done.",
+      description: "`useConfirm` opens the same dialog without a trigger or an open state and answers true or false. Give `onConfirm` the work itself to keep the dialog open with a loading button until it is done. When the work fails the dialog stays open and says so; `onError` takes the error instead, for a message of your own.",
       render: () => <AskFirst />,
       code: `const confirm = useConfirm();
 
@@ -101,6 +101,8 @@ async function removeComment() {
     title: "Delete this comment?",
     description: "It is removed for everyone. This can't be undone.",
     onConfirm: () => api.deleteComment(comment.id),
+    onError: () => toast.error("Couldn't delete the comment. Try again."), // optional
+    finalFocusRef: listRef, // optional: where focus goes when the button that asked is gone
   });
   if (isDeleted) toast.success("Comment deleted");
 }`,
@@ -158,12 +160,12 @@ async function removeComment() {
     },
     {
       name: "Async confirm",
-      description: "Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves.",
+      description: "Return a promise from onConfirm: the button shows a spinner and the dialog closes when it resolves. When it fails the dialog stays open and `onError` takes the error, for a message of your own.",
       render: () => (
         <DialogTrigger>
           <Button>Send proposal</Button>
           <AlertDialog
-            title="Send proposal to Acme?"
+            title="Send proposal to Willow?"
             description="The client gets an email with a link to review and sign."
             confirmLabel="Send"
             onConfirm={() => wait(1200)}
@@ -171,10 +173,11 @@ async function removeComment() {
         </DialogTrigger>
       ),
       code: `<AlertDialog
-  title="Send proposal to Acme?"
+  title="Send proposal to Willow?"
   description="The client gets an email with a link to review and sign."
   confirmLabel="Send"
   onConfirm={() => sendProposal(id)}
+  onError={() => toast.error("Couldn't send the proposal. Try again.")}
 />`,
     },
 

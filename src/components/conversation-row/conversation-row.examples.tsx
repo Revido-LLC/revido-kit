@@ -24,7 +24,7 @@ function Inbox() {
         title="Hanna Vos"
         time="10:32"
         preview="Is my bike ready today?"
-        reply={{ icon: <PencilLine />, text: "Reply ready: new chain and brake pads", value: "€ 84.50" }}
+        reply={{ icon: <PencilLine />, text: "Reply ready: new chain and brake pads", value: "€84.50" }}
         owner={<Avatar size="sm" name="Milan Peters" />}
         actions={rowActions}
         isUnread
@@ -64,6 +64,11 @@ function Inbox() {
 export const { meta, examples } = defineExamples(
   {
     component: "ConversationRow",
+    samples: {
+      ConversationRow: `<ListView aria-label="Inbox">
+  <ConversationRow id="alex" title="Alex" preview="Can we meet on Monday?" time="10:24" leading={<Avatar name="Alex" />} isUnread />
+</ListView>`,
+    },
     category: "data-display",
     status: "beta",
     description: "Inbox row for a ListView: who, when, about what, and the reply that waits.",

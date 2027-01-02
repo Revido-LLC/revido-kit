@@ -64,9 +64,9 @@ function LateDeliveryThread() {
 }
 
 const ORDER_LINES = [
-  ["NL-2201-OAK", "Solid oak worktop, oiled, 260 × 62 cm", "2", "€ 418.00", "€ 836.00", "Rotterdam", "23 Oct 2026"],
-  ["NL-1180-BLK", "Undermount sink, matt black", "1", "€ 249.00", "€ 249.00", "Rotterdam", "23 Oct 2026"],
-  ["NL-0907-STL", "Brushed steel handles, 128 mm", "24", "€ 6.50", "€ 156.00", "Utrecht", "28 Oct 2026"],
+  ["NL-2201-OAK", "Solid oak worktop, oiled, 260 × 62 cm", "2", "€418.00", "€836.00", "Rotterdam", "23 Oct 2026"],
+  ["NL-1180-BLK", "Undermount sink, matt black", "1", "€249.00", "€249.00", "Rotterdam", "23 Oct 2026"],
+  ["NL-0907-STL", "Brushed steel handles, 128 mm", "24", "€6.50", "€156.00", "Utrecht", "28 Oct 2026"],
 ];
 const cells = (tag: "th" | "td", values: readonly string[]) => `<tr>${values.map((value) => `<${tag} style="white-space:nowrap">${value}</${tag}>`).join("")}</tr>`;
 /** Stands in for HTML that the app has sanitised. */
@@ -173,7 +173,7 @@ export const { meta, examples } = defineExamples(
       status: { type: "select", options: ["none", "draft", "sending", "sent", "failed"], default: "none" },
     },
     playground: ({ isUnread, status }) => <EmailMessage isUnread={isUnread} status={status === "none" ? undefined : status as "draft"} sender={mark.name} email={mark.email} to={[support, anna]} time="Today, 09:12" text={"Hi Anna,\n\nFriday works, but only before noon."} actions={<HeaderActions name={mark.name} />} />,
-    playgroundCode: ({ isUnread, status }) => `<EmailMessage${isUnread ? " isUnread" : ""}${status === "none" ? "" : ` status="${status}"`} sender="Mark de Boer" email="mark@example.com" to={[{ name: "Support", email: "support@example.com", isMe: true }]} time="Today, 09:12" text={email.text} />`,
+    playgroundCode: ({ isUnread, status }) => `<EmailMessage${isUnread ? " isUnread" : ""}${status === "none" ? "" : ` status="${status}"`} sender="Mark de Boer" email="mark@trailhead.example" to={[{ name: "Support", email: "support@trailhead.example", isMe: true }]} time="Today, 09:12" text={email.text} />`,
   },
   [
     {
@@ -181,9 +181,9 @@ export const { meta, examples } = defineExamples(
       description: "The newest and unread emails are open, the others are one row each, and older ones fold into one line.",
       render: () => <LateDeliveryThread />,
       code: `<EmailThread subject="Delivery is late" time="Today, 09:12">
-  <EmailMessage sender="Anna Visser" senderLabel="Team" email="anna@example.com" time="Yesterday" text="The new delivery is confirmed for Friday." />
-  <EmailMessage isUnread sender="Mark de Boer" email="mark@example.com"
-    to={[{ email: "support@example.com", isMe: true }]} cc={[{ email: "tom@example.com", name: "Tom" }]}
+  <EmailMessage sender="Anna Visser" senderLabel="Team" email="anna@trailhead.example" time="Yesterday" text="The new delivery is confirmed for Friday." />
+  <EmailMessage isUnread sender="Mark de Boer" email="mark@trailhead.example"
+    to={[{ email: "support@trailhead.example", isMe: true }]} cc={[{ email: "tom@trailhead.example", name: "Tom" }]}
     time="Today, 09:12" text="Friday works, but only before noon." />
 </EmailThread>`,
     },
@@ -222,7 +222,7 @@ export const { meta, examples } = defineExamples(
       code: `<ChatMessageGroup direction="in" sender="Mark de Boer">
   <ChatBubble messageId="1" sender="Mark de Boer" time="08:58" direction="in" text="Did you see my email?" />
 </ChatMessageGroup>
-<EmailMessage subject="Friday, before noon please" sender="Mark de Boer" email="mark@example.com" time="09:12" text="Friday works, but only before noon." />`,
+<EmailMessage subject="Friday, before noon please" sender="Mark de Boer" email="mark@trailhead.example" time="09:12" text="Friday works, but only before noon." />`,
     },
   ],
 );

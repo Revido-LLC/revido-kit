@@ -6,14 +6,14 @@
  * `kit-baseline.json`. More findings than the baseline allows fail the check,
  * and the baseline can only get smaller.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { BASELINE_FILE, overBaseline, readBaseline, total, writeBaseline, type Baseline, type Excess } from "../check/baseline";
 import { lintApp, type Finding, type LintReport } from "../check/lint";
 import { CHECK_FAMILIES, CHECK_RULES, familyOf, type CheckFamilyId } from "../check/rules";
 import { scoreOf } from "../check/score";
 import type { CliIO } from "../io";
-import { hasKitStyles } from "./init";
+import { hasKitStyles, kitVersion } from "./init";
 
 export interface CheckOptions {
   cwd: string;
@@ -45,18 +45,14 @@ export interface CheckResult {
   setup: string[];
 }
 
-function kitVersion(): string {
-  return (JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8")) as { version: string }).version;
-}
-
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const LISTED = 40;
 
 function setupHints(cwd: string, report: LintReport, isWhole: boolean): string[] {
   const hints: string[] = [];
-  if (isWhole && !hasKitStyles(cwd)) hints.push('No stylesheet imports both Tailwind and "@revido/kit/css". Run: npx @revido/kit init');
+  if (isWhole && !hasKitStyles(cwd)) hints.push('No stylesheet imports both Tailwind and "@revido/kit/css". Run: npx @revido/kit init --yes');
   if (isWhole && !report.hasProvider) hints.push("No KitProvider found. Put one around the app, so links, dates and messages follow your router and language.");
-  if (!report.isConfigured) hints.push("Your ESLint config does not load the Kit's rules, so editors and agents do not see these findings. Run: npx @revido/kit init");
+  if (!report.isConfigured) hints.push("Your ESLint config does not load the Kit's rules, so editors and agents do not see these findings. Run: npx @revido/kit init --yes");
   if (report.isConfigured && report.inactive.length) hints.push(`Not checked, because your ESLint config turns them off or replaces them: ${report.inactive.join(", ")}.`);
   return hints;
 }

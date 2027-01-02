@@ -42,7 +42,7 @@ export const { meta, examples } = defineExamples({
   keyboard: ["Tab — focus a metric and show its source hint", "Enter / Space — toggle the hint", "Escape — dismiss the hint"],
   preview: () => <StatGroup items={[{ label: "Estimate", value: "4–7 SP" }, { label: "Recorded", value: "3 SP" }, { label: "Completed", value: "2 SP" }]} />,
 }, [
-  { name: "Property rail rows", description: "Muted labels and values share the drawer's property track; null values use the empty tone.", render: () => <div className="w-(--size-step-80)"><StatGroup layout="rows" items={[{ label: "Steps", value: 3 }, { label: "Hours", value: null }]} /></div>, code: `<StatGroup layout="rows" items={[{ label: "Steps", value: 3 }, { label: "Hours", value: null }]} />` },
+  { name: "Property rail rows", description: "Muted labels and values share the drawer's property track; null values use the empty tone.", render: () => <div className="w-(--size-step-80) max-w-full"><StatGroup layout="rows" items={[{ label: "Steps", value: 3 }, { label: "Hours", value: null }]} /></div>, code: `<StatGroup layout="rows" items={[{ label: "Steps", value: 3 }, { label: "Hours", value: null }]} />` },
   { name: "Tracking strip",
   description: "Shows tracking strip with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.", render: () => <StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of the task estimates. Edit the tasks to change it." }, { label: "Recorded", value: "3 SP", hint: "All recorded delivery measurements." }, { label: "Completed", value: "2 SP", hint: "Recorded measurements from completed delivery work." }]} />,
     code: `<StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of task estimates." }, { label: "Recorded", value: "3 SP" }, { label: "Completed", value: "2 SP" }]} />` },
@@ -56,10 +56,10 @@ export const { meta, examples } = defineExamples({
     render: () => <div className="w-(--size-step-55) max-w-full"><StatGroup items={[{ label: "Long estimate label", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} /></div>,
     code: `<StatGroup items={[{ label: "Estimate", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} />` },
   { name: "Drawer summary", description: "Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.",
-    render: () => <div className="flex flex-col gap-4"><div className="w-(--size-step-80) max-w-full"><StatGroup items={[{ label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div><div className="w-(--size-step-130) max-w-full"><StatGroup items={[{ label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div></div>,
+    render: () => <div className="flex flex-col gap-4"><div className="w-(--size-step-80) max-w-full"><StatGroup items={[{ label: "Fee so far", value: "€1,417.50" }, { label: "If they finish their list", value: "€1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div><div className="w-(--size-step-130) max-w-full"><StatGroup items={[{ label: "Fee so far", value: "€1,417.50" }, { label: "If they finish their list", value: "€1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div></div>,
     code: `<StatGroup items={[
-  { label: "Fee so far", value: "$1,417.50" },
-  { label: "If they finish their list", value: "$1,890.00" },
+  { label: "Fee so far", value: "€1,417.50" },
+  { label: "If they finish their list", value: "€1,890.00" },
   { label: "Funding", value: "100%" },
   { label: "Carried in", value: "0" },
 ]} />` },

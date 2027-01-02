@@ -189,7 +189,7 @@ export function EmailMessage({
       title={from}
       strong={unread}
       toggle={collapsible ? { expanded, onPress: expansion.toggle, controls: expansion.mounted ? `${id}-content` : undefined, describedBy: !expanded && preview ? `${id}-snippet` : undefined } : undefined}
-      before={unread ? <span data-slot="email-unread" className="flex shrink-0"><span aria-hidden className="size-(--size-step-2) rounded-pill bg-primary" /><span className="sr-only">{t("Unread")}</span></span> : null}
+      before={unread ? <span data-slot="email-unread" className="flex shrink-0"><span aria-hidden className="size-(--size-step-2) rounded-pill bg-primary forced-on" /><span className="sr-only">{t("Unread")}</span></span> : null}
       after={<>
         {senderLabel ? <span data-slot="email-sender-label" className="flex max-w-1/2 shrink-0 *:min-w-0">{typeof senderLabel === "string" ? <Badge size="sm" variant="outline">{senderLabel}</Badge> : senderLabel}</span> : null}
         {/* Takes what the name leaves over; with too little room it wraps to a second line, which is clipped. */}

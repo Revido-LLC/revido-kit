@@ -355,6 +355,7 @@ Usage fragment · Supply the application values shown below.
 
 - `menu-item/actions-with-a-submenu` — Keep everyday actions at the top and move a set of choices into a submenu.
 - `menu-item/menu-at-a-set-position` — Pass viewport coordinates to open the menu from your own event, such as a click on a canvas; null closes it.
+- `menu-item/open-in-the-page` — `inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.
 
 ## Unsupported props
 

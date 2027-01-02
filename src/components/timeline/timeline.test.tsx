@@ -204,3 +204,10 @@ describe("Timeline structure", () => {
     }
   });
 });
+
+it("takes the heading level of its days from the page", () => {
+  const { rerender } = render(<Timeline now={now} items={[make("1")]} />);
+  expect(screen.getByRole("heading", { name: "Today", level: 4 })).toBeVisible();
+  rerender(<Timeline now={now} items={[make("1")]} headingLevel={3} />);
+  expect(screen.getByRole("heading", { name: "Today", level: 3 })).toBeVisible();
+});

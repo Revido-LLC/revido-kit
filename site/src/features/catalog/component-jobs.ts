@@ -1,10 +1,10 @@
 /**
  * What a visitor wants to do, as the components index groups it. The registry's seven categories describe how the Kit
- * is organised; jobs describe why someone opens the page. Categories stay in the registry and in the rail until the
- * rail moves to jobs too.
+ * is organized; jobs describe why someone opens the page. Categories stay in the registry; the
+ * gallery and the side navigation both follow the jobs.
  */
 export type JobId = 'take-actions' | 'collect-input' | 'show-records' | 'chart-and-measure' | 'chat-and-assistants' | 'navigate' | 'structure-a-page' | 'feedback-and-status' | 'layer-on-top';
-export interface Job {id: JobId; label: string; /** A shorter name for filter chips, where a row of ten has to fit. */ short: string; blurb: string}
+export interface Job {id: JobId; label: string; /** A shorter name for the jump links, where nine have to fit in one row. */ short: string; blurb: string}
 
 /** In the order people look for them. */
 export const JOBS: readonly Job[] = [
@@ -31,7 +31,7 @@ export const CATEGORY_JOB: Record<string, JobId> = {
 };
 
 /**
- * Every primary component's job, placed by hand: the registry's categories describe how the Kit is organised, and
+ * Every primary component's job, placed by hand: the registry's categories describe how the Kit is organized, and
  * several of them mix jobs (`data-display` holds tables, charts and chat pieces; the chat and assistant components sit
  * in six categories). A test keeps this table equal to the registry's primary components, so a Kit release that adds one
  * fails there until it is placed, instead of landing in whatever its category implies.
@@ -191,6 +191,7 @@ export const PRIMARY_JOBS: Record<string, JobId> = {
   'kanban-board': 'structure-a-page',
   'kit-provider': 'structure-a-page',
   'kit-theme-scope': 'structure-a-page',
+  'kit-viewport-scope': 'structure-a-page',
   page: 'structure-a-page',
   'page-header': 'structure-a-page',
   'property-grid': 'structure-a-page',

@@ -7,12 +7,12 @@ import { RecipientFields, type RecipientFieldsProps, type RecipientFieldsValue }
 import type { Recipient } from "./recipients";
 
 const PEOPLE: Recipient[] = [
-  { name: "Mark Visser", email: "mark.visser@example.com" },
-  { name: "Lisa Bos", email: "lisa@example.com" },
-  { name: "Amir Haddad", email: "amir.haddad@example.org" },
-  { name: "Sofia Romano", email: "sofia.romano@example.net" },
-  { name: "Noor de Wit", email: "noor@example.com" },
-  { name: "Planning team", email: "planning@example.org" },
+  { name: "Mark Visser", email: "mark.visser@trailhead.example" },
+  { name: "Lisa Bos", email: "lisa@trailhead.example" },
+  { name: "Amir Haddad", email: "amir.haddad@trailhead.example" },
+  { name: "Sofia Romano", email: "sofia.romano@trailhead.example" },
+  { name: "Noor de Wit", email: "noor@trailhead.example" },
+  { name: "Planning team", email: "planning@trailhead.example" },
 ];
 
 function Message({ initial, ...props }: { initial: RecipientFieldsValue } & Partial<RecipientFieldsProps>) {
@@ -33,6 +33,10 @@ function Reviewers() {
 export const { meta, examples } = defineExamples(
   {
     component: "RecipientFields",
+    samples: {
+      RecipientField: `<RecipientField label="To" defaultValue={[{ email: "alex@trailhead.example", name: "Alex" }]} suggestions={[{ email: "sam@trailhead.example", name: "Sam" }]} />`,
+      RecipientFields: `<RecipientFields defaultValue={{ to: [{ email: "alex@trailhead.example", name: "Alex" }] }} suggestions={[{ email: "sam@trailhead.example", name: "Sam" }]} />`,
+    },
     subcomponents: ["RecipientField"],
     category: "forms",
     status: "beta",

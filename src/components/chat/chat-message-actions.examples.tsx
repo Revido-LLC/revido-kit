@@ -31,7 +31,10 @@ export function ChatActionsExample() {
   </div></div>;
 }
 export const { meta, examples } = defineExamples({
-  component: "ChatMessageActions", category: "actions", status: "beta",
+  component: "ChatMessageActions",
+  samples: {
+    ChatMessageActions: `<ChatMessageActions onReply={() => toast("Reply")} items={[{ id: "copy", label: "Copy", onPress: () => toast("Copied") }]} />`,
+  }, category: "actions", status: "beta",
   preview: () => <ChatMessageActions onReact={() => {}} onReply={() => {}} items={[{ id: "copy", label: "Copy", onPress: () => {} }]} />,
   description: "Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press.",
   whenToUse: ["Place in ChatBubble.actions; the bubble owns absolute positioning without reflow.", "Pass items with consumer labels and callbacks for copy, edit, delete, forward or info.", "Disabled controls explain their reason; menu reasons stay visible on touch and have hover tooltips.", "Optional R/E shortcuts apply only when the article itself is focused; nested inputs and controls keep their keys."],

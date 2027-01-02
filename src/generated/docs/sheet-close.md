@@ -80,6 +80,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
 - `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
+- `--drawer-flush` — 0 or 1. 1 lets the drawers at the side (Sheet, Peek, RecordDrawer) go from edge to edge of the screen, without gap, corners and border; 0 floats them. For phones only, set it in a media query. (0)
 - `z-overlay`
 
 ## Related
@@ -283,6 +284,7 @@ Usage fragment · Supply the application values shown below.
 
 - `sheet-close/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet-close/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+- `sheet-close/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
 ## Unsupported props
 

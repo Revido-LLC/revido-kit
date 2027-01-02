@@ -13,7 +13,7 @@ export const emailColors = {
   "destructive": "#be2323",
   "success": "#137738",
   "warning": "#8a5600",
-  "info": "#006eae",
+  "info": "#006aa8",
 } as const;
 
 export type EmailColor = keyof typeof emailColors;
@@ -37,10 +37,10 @@ export const emailPalette = {
     "destructive": "#be2323",
     "destructive-subtle": "#fcedec",
     "success": "#137738",
-    "success-subtle": "#e8f7ec",
+    "success-subtle": "#ebf8ee",
     "warning": "#8a5600",
     "warning-subtle": "#fef4e0",
-    "info": "#006eae",
+    "info": "#006aa8",
     "info-subtle": "#e7f4fe",
   },
   dark: {

@@ -1,0 +1,18 @@
+/* What every live preview and every code sample of the site share. */
+/* Code in color. Each color is one of the Kit's text colors, so it is readable in light, in dark and in any theme. */
+[data-token=tag]{color:var(--category-7)}
+[data-token=attribute]{color:var(--category-4)}
+[data-token=string]{color:var(--category-2)}
+[data-token=keyword]{color:var(--category-3)}
+[data-token=number]{color:var(--category-5)}
+[data-token=comment]{color:var(--foreground-tertiary);font-style:italic}
+[data-token=punctuation]{color:var(--foreground-secondary)}
+/* Every live preview sits in this box (see preview-stage.tsx). Inline components are centred on the line and blocks keep
+   their natural width, never less than the floor. Two kinds of part have no natural width: one that measures its container
+   (Tailwind's @container) and one drawn along a track (a slider, meter, progress bar or resize handle). A preview holding
+   either takes the whole stage. */
+.preview-stage{inline-size:fit-content;min-inline-size:min(100%,10rem);max-inline-size:100%;justify-self:center;text-align:center}
+.preview-stage:has([class*="@container"],input[type=range],:is([role=meter],[role=progressbar],[role=separator])[aria-valuenow]){inline-size:100%}
+/* On a stage of its own, a part that is made to fill a page or a column gets the whole width. */
+.example-canvas>.preview-stage:has([data-slot=data-table],[data-slot=table],[data-slot=list-view],[data-slot=kanban-board],[data-slot=sidebar],[data-slot=page],[data-slot=editor],[data-slot=timeline]){inline-size:100%}
+.code-block:focus-visible,.example-canvas:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}

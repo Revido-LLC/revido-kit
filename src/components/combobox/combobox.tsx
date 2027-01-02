@@ -10,18 +10,17 @@ import {
   Group,
   Input,
   ListBox,
-  Popover,
   useFilter,
   type ComboBoxProps as AriaComboBoxProps,
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
-import { controlAffordanceVariants } from "../../lib/control-styles";
+import { controlAffordanceVariants, fieldInputTouch } from "../../lib/control-styles";
 import { optionMatches, optionRank } from "../../lib/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
-import { kitLayerStyle, useOverlayPlacement } from "../../lib/overlay";
+import { ComboBoxPopover } from "../../lib/combobox-popover";
 import {
   FieldHelp,
   FieldLabel,
@@ -63,7 +62,7 @@ function ComboBoxInput({ placeholder, picksFirst }: { placeholder: string | unde
     state.selectionManager.select(first);
   };
   // Without the hint Android offers "Next", which leaves the field instead of picking the option.
-  return <Input placeholder={placeholder} enterKeyHint="done" className={fieldInputClassName} onKeyDownCapture={pickFirst} />;
+  return <Input placeholder={placeholder} enterKeyHint="done" className={cn(fieldInputClassName, fieldInputTouch)} onKeyDownCapture={pickFirst} />;
 }
 
 /**
@@ -110,6 +109,8 @@ function SelectedLeading() {
 export interface ComboBoxProps
   extends Omit<
       AriaComboBoxProps<Entry, "single">,
+      // React Aria deprecates its key props for `value`; the Kit keeps them, as in Select, so they are declared below without that mark.
+      | "selectedKey" | "defaultSelectedKey" | "onSelectionChange"
       | "className"
       | "children"
       | "style"
@@ -182,6 +183,7 @@ export function ComboBox({
   variant = "default",
   shape = "control",
   label,
+  hideRequiredMark,
   description,
   errorMessage,
   isDisabled,
@@ -192,7 +194,6 @@ export function ComboBox({
   onOpenChange,
   ...props
 }: ComboBoxProps) {
-  const placementProps = useOverlayPlacement();
   const t = useKitMessages();
   const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const { contains, startsWith } = useFilter({ sensitivity: "base" });
@@ -252,7 +253,7 @@ export function ComboBox({
       data-slot="combobox"
       className={cn(fieldStyles.root, className)}
     >
-      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
@@ -268,7 +269,7 @@ export function ComboBox({
         </AriaButton>
       </Group>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      <Popover {...placementProps} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <ComboBoxPopover offset={4} className={listBoxPopoverClassName}>
         <ListBox<Entry>
           className={listBoxClassName}
           renderEmptyState={() => (
@@ -279,7 +280,7 @@ export function ComboBox({
         >
           {renderSelectItems}
         </ListBox>
-      </Popover>
+      </ComboBoxPopover>
     </AriaComboBox>
   );
 }

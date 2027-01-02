@@ -11,19 +11,19 @@ import { Timeline, TimelineItem, type TimelineEvent } from "./timeline";
 const now = new Date("2026-10-12T12:00:00");
 const events: TimelineEvent[] = [
   { id: "blocked", actor: "System", action: "Triage → QA Review · Automatic", tone: "warning", leading: { kind: "status", category: "blocked" }, createdAt: "2026-10-12T11:00:00", details: <>Blocked: 2 requirements missing <Button variant="secondary" size="xs">Video walkthrough</Button><p>Re-proposed 3×, last 1 hour ago</p><p>Rule: Dashboard layout cascade</p></> },
-  { id: "comment", actor: "Ada", action: "added a comment", leading: { kind: "avatar", name: "Ada" }, createdAt: "2026-10-12T10:00:00" },
-  { id: "created", actor: "Rev", action: "created this item", leading: { kind: "bot" }, createdAt: "2026-10-11T09:00:00" },
+  { id: "comment", actor: "Nora", action: "added a comment", leading: { kind: "avatar", name: "Nora" }, createdAt: "2026-10-12T10:00:00" },
+  { id: "created", actor: "Assistant", action: "created this item", leading: { kind: "bot" }, createdAt: "2026-10-11T09:00:00" },
 ];
 const entriesNow = new Date("2026-10-12T12:00:00Z");
 const entries: TimelineEvent[] = [
-  { id: "l3", actor: "Ada", action: <>reached review on <Link href="#">ITEM-12</Link></>, leading: { kind: "status", category: "in-review" }, createdAt: "2026-10-12T09:10:00Z", trailing: <Amount value={6} signDisplay="exceptZero" tone="sign" unit="pts" /> },
-  { id: "l2", actor: "Ada", action: <>returned <Link href="#">ITEM-9</Link> to revise</>, leading: { kind: "status", category: "in-progress" }, createdAt: "2026-10-11T15:00:00Z", trailing: <Amount value={-1.5} signDisplay="exceptZero" tone="sign" unit="pts" />, details: "Reason: client found a regression" },
+  { id: "l3", actor: "Nora", action: <>reached review on <Link href="#">ITEM-12</Link></>, leading: { kind: "status", category: "in-review" }, createdAt: "2026-10-12T09:10:00Z", trailing: <Amount value={6} signDisplay="exceptZero" tone="sign" unit="pts" /> },
+  { id: "l2", actor: "Nora", action: <>returned <Link href="#">ITEM-9</Link> to revise</>, leading: { kind: "status", category: "in-progress" }, createdAt: "2026-10-11T15:00:00Z", trailing: <Amount value={-1.5} signDisplay="exceptZero" tone="sign" unit="pts" />, details: "Reason: client found a regression" },
   { id: "l1", actor: "System", action: "applied the monthly allowance", leading: { kind: "bot" }, createdAt: "2026-10-01T00:00:00Z", trailing: <Amount value={-5} signDisplay="exceptZero" unit="pts" /> },
 ];
 const dutchEvents: TimelineEvent[] = [
-  { id: "nl-comment", actor: "Ada", action: "heeft een opmerking geplaatst", leading: { kind: "avatar", name: "Ada" }, createdAt: "2026-10-12T10:00:00" },
-  { id: "nl-created", actor: "Rev", action: "heeft dit item aangemaakt", leading: { kind: "bot" }, createdAt: "2026-10-11T09:00:00" },
-  { id: "nl-import", actor: "Rev", action: "importeerde een record zonder datum", leading: { kind: "bot" }, createdAt: "onbekend" },
+  { id: "nl-comment", actor: "Nora", action: "heeft een opmerking geplaatst", leading: { kind: "avatar", name: "Nora" }, createdAt: "2026-10-12T10:00:00" },
+  { id: "nl-created", actor: "Assistant", action: "heeft dit item aangemaakt", leading: { kind: "bot" }, createdAt: "2026-10-11T09:00:00" },
+  { id: "nl-import", actor: "Assistant", action: "importeerde een record zonder datum", leading: { kind: "bot" }, createdAt: "onbekend" },
 ];
 export const { meta, examples } = defineExamples({
   component: "Timeline", category: "data-display", status: "stable",
@@ -83,4 +83,5 @@ export const { meta, examples } = defineExamples({
   timeUnavailableLabel="Tijd onbekend" />`,
   },
   { name: "Date and time per row", description: "Each item shows its full date and time, for logs where a row is read on its own rather than under its day heading.", render: () => <Timeline items={entries} limit={entries.length} now={entriesNow} timeZone="Europe/Amsterdam" timeFormat="dateTime" />, code: '<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="dateTime" />' },
+  { name: "24-hour clock", description: "`hourCycle` sets 12 or 24 hours for every time, also in the tooltip, when the app does not follow the language.", render: () => <Timeline items={entries} limit={entries.length} now={entriesNow} timeZone="Europe/Amsterdam" timeFormat="time" hourCycle={24} />, code: '<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" hourCycle={24} />' },
 ]);

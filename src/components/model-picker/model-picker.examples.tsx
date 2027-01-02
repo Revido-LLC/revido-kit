@@ -23,7 +23,7 @@ function ComposerDemo() {
   return (
     <div className="flex max-w-(--conversation-width) flex-col gap-2">
       <EditorComposer
-        aria-label="Ask Rev"
+        aria-label="Ask the assistant"
         size="compact"
         hasDraft
         footer={{ left: <ModelPicker models={models} value={model} onChange={setModel} />, right: <ContextMeter value={85} label="~21k left" showLabel="from-warning" tooltipText="85% used" /> }}
@@ -36,7 +36,19 @@ function ComposerDemo() {
 
 export const { meta, examples } = defineExamples(
   {
-    component: "ModelPicker", category: "forms", status: "beta",
+    component: "ModelPicker",
+    samples: {
+      ModelPicker: `const [model, setModel] = useState("fast");
+
+<ModelPicker
+  value={model}
+  onChange={setModel}
+  models={[
+    { id: "fast", label: "Fast", vendor: "Example", description: "Short questions" },
+    { id: "thorough", label: "Thorough", vendor: "Example", description: "Long documents" },
+  ]}
+/>`,
+    }, category: "forms", status: "beta",
     description: "A compact model choice with vendor groups, search and keyboard selection.",
     whenToUse: ["A conversation can switch between available AI models.", "Draft P6: use server catalog shortLabel values after inline chips and reasoning UI receive approval."],
     whenNotToUse: ["Only one model is available; show its name as text."],

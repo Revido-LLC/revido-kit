@@ -35,6 +35,17 @@ test.describe('use a component with your AI agent',()=>{
   });
  });
 
+ test('one press copies the same prompt as the menu',async({page})=>{
+  let fromMenu='';
+  await expectCopied(page,async()=>{
+   await open(page);
+   await page.getByRole('menuitem',{name:/Copy prompt for your AI agent/}).click();
+   await expect(page.getByText('Prompt copied')).toBeVisible();
+  },text=>{expect(text).toContain('Use the Revido Kit "Button" component');fromMenu=text;});
+  await page.evaluate(()=>navigator.clipboard.writeText(''));
+  await expectCopied(page,()=>page.getByRole('button',{name:'Copy for your agent'}).click(),text=>expect(text).toBe(fromMenu));
+ });
+
  test('copy page as Markdown copies the component page',async({page})=>{
   await expectCopied(page,async()=>{
    await open(page);

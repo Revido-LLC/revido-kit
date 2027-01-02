@@ -3,7 +3,7 @@
   "name": "peek-description",
   "type": "registry:ui",
   "title": "PeekDescription",
-  "description": "PeekDescription is a part of Peek.",
+  "description": "One line under the title of a Peek, read out as its description.",
   "dependencies": [
     "@revido/kit"
   ],

@@ -233,4 +233,15 @@ describe("PhoneField country names", () => {
     expect(numberInput()).toHaveClass("pointer-coarse:text-base");
     expect(countryInput().closest("[role=group]")).toHaveClass("pointer-coarse:text-base");
   });
+
+  it("can leave out the mark of a required field, which stays required", () => {
+    const field = (more: { hideRequiredMark?: boolean }) => <PhoneField label="Plan" isRequired {...more} />;
+    const { container, rerender } = render(field({}));
+    const label = () => container.querySelector('[data-slot="field-label"]');
+    expect(label()).toHaveClass("group-data-[required]/field:after:content-['*']");
+    rerender(field({ hideRequiredMark: true }));
+    expect(label()).not.toHaveClass("group-data-[required]/field:after:content-['*']");
+    expect(label()).toHaveClass("group-data-[required]/field:after:content-none");
+    expect(container.querySelector('[data-slot="phone-field"]')).toHaveAttribute("data-required", "true");
+  });
 });

@@ -71,14 +71,14 @@ Usage fragment · Supply the application values shown below.
 <ConversationEmpty title="Start a conversation" description="Ask about the work on your desk." />
 ```
 
-### New Rev chat with composer
+### New assistant chat with composer
 
 The empty greeting occupies the same readable Conversation column as its footer composer in a new chat.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Conversation footer={<EditorComposer aria-label="Ask Rev" sendAction={{ label: "Send", onPress: send }} />}><ConversationEmpty title="What can I help you move forward?" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>
+<Conversation footer={<EditorComposer aria-label="Ask the assistant" sendAction={{ label: "Send", onPress: send }} />}><ConversationEmpty title="What can I help you move forward?" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>
 ```
 
 ## Tokens

@@ -61,6 +61,24 @@ describe("OptionLeadingContent", () => {
   });
 });
 
+describe("leading elements", () => {
+  it("shows an element in its own size beside the semantic visuals, and both are decorative", () => {
+    const { container } = render(<><OptionLeadingContent leading={<b>A</b>} /><OptionLeadingContent leading={{ kind: "avatar", name: "Ana Costa" }} /></>);
+    const [element, avatar] = container.querySelectorAll('[data-slot="option-leading"]');
+    expect(element).toHaveAttribute("data-kind", "element");
+    expect(element).toHaveClass("w-auto", "shrink-0");
+    expect(element).toHaveTextContent("A");
+    expect(avatar).toHaveAttribute("data-kind", "avatar");
+    // An avatar is wider than the 16px box of an icon and would lie over the text.
+    expect(avatar).toHaveClass("size-(--size-step-4)", "has-[[data-slot=avatar]]:w-auto");
+    for (const box of [element, avatar]) expect(box).toHaveAttribute("aria-hidden", "true");
+  });
+  it("shows nothing for an empty value", () => {
+    const { container } = render(<><OptionLeadingContent leading={null} /><OptionLeadingContent leading={false} /><OptionLeadingContent leading="" /></>);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
 describe("OptionItemContent", () => {
   it("shows a compact neutral role chip only in list rows, leaving room for the name", () => {
     const { rerender } = render(<OptionItemContent label="Ada Lovelace" meta="QA" />);

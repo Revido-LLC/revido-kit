@@ -216,6 +216,24 @@ export const { meta, examples } = defineExamples(
   <MenuItem id="copy">Copy link</MenuItem>
 </ContextMenu>`,
     },
+    {
+      name: "Open in the page",
+      description: "`inline` draws the menu where you write it, for docs, previews and tests. Nothing opens, and it does not take the focus.",
+      render: () => (
+        <Menu inline size="xs" aria-label="Task actions">
+          <MenuItem id="open">Open task</MenuItem>
+          <MenuItem id="copy" shortcut="⌘L">Copy link</MenuItem>
+          <MenuSeparator />
+          <MenuItem id="delete" tone="danger">Delete</MenuItem>
+        </Menu>
+      ),
+      code: `<Menu inline size="xs" aria-label="Task actions">
+  <MenuItem id="open">Open task</MenuItem>
+  <MenuItem id="copy" shortcut="⌘L">Copy link</MenuItem>
+  <MenuSeparator />
+  <MenuItem id="delete" tone="danger">Delete</MenuItem>
+</Menu>`,
+    },
   ],
 );
 

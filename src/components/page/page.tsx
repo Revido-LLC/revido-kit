@@ -1,8 +1,9 @@
 "use client";
 
-import { Fragment, type ComponentProps, type ReactNode } from "react";
+import { Fragment, useContext, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { PageGutterProvider, usePageGutter } from "../../lib/page-gutter";
+import { useViewportClass, ViewportScopeContext } from "../../lib/viewport-scope";
 
 export interface PageProps extends ComponentProps<"div"> {
   /** The page's header and content. */
@@ -79,9 +80,10 @@ export function PageEdge({ children, className }: {
   /** Content that runs to the page's edges. */
   children: ReactNode; className?: string }) {
   const breakout = usePageGutter()?.edge ?? false;
+  const inScope = useContext(ViewportScopeContext) !== null;
   return (
     // spacing-exception: breakout — padding cannot widen a child
-    <div data-slot="page-edge" data-page-edge={breakout ? "" : undefined} className={cn("min-w-0", breakout && "-mx-4 [--disclosure-inset:initial] md:-mx-6", className)}>
+    <div data-slot="page-edge" data-page-edge={breakout ? "" : undefined} className={cn("min-w-0", breakout && ["-mx-4 [--disclosure-inset:initial]", inScope ? "at-md:-mx-6" : "md:-mx-6"], className)}>
       <PageGutterProvider available={false} inset={false}>{children}</PageGutterProvider>
     </div>
   );
@@ -95,7 +97,8 @@ export function PageEdge({ children, className }: {
 export function PageInset({ children, className }: {
   /** Content inside the page's side padding. */
   children: ReactNode; className?: string }) {
-  return <div data-slot="page-inset" className={cn("min-w-0 px-4 [--disclosure-inset:0px] md:px-6", className)}><PageGutterProvider available inset>{children}</PageGutterProvider></div>;
+  const wide = useViewportClass("md:px-6", "at-md:px-6");
+  return <div data-slot="page-inset" className={cn("min-w-0 px-4 [--disclosure-inset:0px]", wide, className)}><PageGutterProvider available inset>{children}</PageGutterProvider></div>;
 }
 
 /**
@@ -108,11 +111,12 @@ export function PageContent({ children, className }: {
   /** The route's `Page`. */
   children: ReactNode; className?: string }) {
   const nested = usePageGutter()?.inset ?? false;
+  const wide = useViewportClass("md:p-6", "at-md:p-6");
   return (
     <div
       data-slot="page-content"
       // relative: absolutely positioned descendants (visually hidden inputs) scroll with the content.
-      className={cn("relative flex min-h-0 flex-1 flex-col [--disclosure-inset:0px]", !nested && "overflow-y-auto p-4 md:p-6", className)}
+      className={cn("relative flex min-h-0 flex-1 flex-col [--disclosure-inset:0px]", !nested && ["overflow-y-auto p-4", wide], className)}
     >
       {nested ? children : <PageGutterProvider available inset>{children}</PageGutterProvider>}
     </div>

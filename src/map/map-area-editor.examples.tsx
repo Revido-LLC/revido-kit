@@ -28,6 +28,13 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <Demo />,
     component: "MapAreaEditor",
+    samples: {
+      MapAreaEditor: `const [points, setPoints] = useState([{ lat: 52.38, lng: 4.88 }, { lat: 52.38, lng: 4.92 }, { lat: 52.36, lng: 4.9 }]);
+
+<MapProvider apiKey="your-maps-key" mapId="your-map-id">
+  <MapAreaEditor label="Delivery area" value={points} onChange={setPoints} />
+</MapProvider>`,
+    },
     category: "forms",
     status: "beta",
     description: "A map on which someone draws an area and changes it, with a finger, a mouse or the keyboard.",

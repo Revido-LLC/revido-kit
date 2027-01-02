@@ -110,4 +110,11 @@ describe("TimeSlotPicker", () => {
     rerender(inDutch({ slots: [] }));
     expect(screen.getByText("Geen tijden")).toBeInTheDocument();
   });
+
+  it("keeps the first part of the day away from the label", () => {
+    const { container, rerender } = render(picker({ slots: slots("2026-01-12", 20), isGrouped: true }));
+    expect(container.querySelector(".pt-2\\.5")).not.toBeNull();
+    rerender(picker({ slots: slots("2026-01-12", 3), isGrouped: false }));
+    expect(container.querySelector(".pt-2\\.5")).toBeNull();
+  });
 });

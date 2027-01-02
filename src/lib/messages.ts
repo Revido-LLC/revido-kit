@@ -126,6 +126,7 @@ export const kitMessageKeys = [
   "Awaiting reviewer",
   "Back",
   "Back to days",
+  "Back to days, {year}",
   "Back to {label}",
   "Backspace",
   "Basic blocks",
@@ -178,6 +179,7 @@ export const kitMessageKeys = [
   "Could not read the dropped files. Choose the files again.",
   "Could not save",
   "Could not save the name. Try again.",
+  "Couldn't complete the action. Try again.",
   "Couldn't copy link",
   "Couldn't save the decision. {error}",
   "Couldn't save.",
@@ -277,6 +279,8 @@ export const kitMessageKeys = [
   "More actions",
   "More options",
   "More page actions",
+  "Drag",
+  "Drag {label}",
   "Move {label} down",
   "Move {label} up",
   "Move down",
@@ -367,6 +371,8 @@ export const kitMessageKeys = [
   "Search {label}",
   "Search {label}…",
   "Search…",
+  "Actions",
+  "Selection",
   "Select all rows",
   "Select row {row}",
   "Select {row}",
@@ -763,6 +769,8 @@ export const kitMessageKeys = [
   "Working days",
   "One day",
   "Hours of {day} copied: {days}",
+  "Maximum {size} per file.",
+  "{file}: larger than {size}.",
 ] as const;
 
 /** Kit-owned copy. App labels, errors and React Aria translations remain app/locale owned. */

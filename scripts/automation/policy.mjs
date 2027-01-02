@@ -40,8 +40,11 @@ export function planSiteRelease({ version, commit, published, latest, supported,
   return { action: 'deploy', reason: live?.version === version ? `Site changes for ${version}.` : `Kit ${live?.version ?? 'unknown'} → ${version}.` };
 }
 
-/** Problems a visitor would notice, in plain words. An empty list means healthy. */
-export function siteProblems({ pages, release, latest, manifest, health }) {
+/**
+ * Problems a visitor would notice, in plain words. An empty list means healthy. `starter` is the package.json of the
+ * public starter, null when it cannot be read; leave it out where only the site counts, as in a release.
+ */
+export function siteProblems({ pages, release, latest, manifest, health, starter }) {
   const problems = pages.filter(({ status }) => status !== 200).map(({ path, status }) => `${path} answers ${status || 'nothing'}.`);
   if (!release?.version) problems.push('kit-release.json is missing, so the live version is unknown.');
   else {
@@ -50,5 +53,9 @@ export function siteProblems({ pages, release, latest, manifest, health }) {
     else if (manifest.kitDocsHash !== release.docsHash) problems.push('The builder and the site were built from different Kit files with the same version.');
   }
   if (health?.generationEnabled !== true) problems.push(`Page generation is off (health: ${health?.status ?? 'no answer'}).`);
+  if (starter !== undefined && latest) {
+    const pin = starter?.dependencies?.['@revido/kit'];
+    if (pin !== latest) problems.push(`The public starter installs Kit ${pin ?? 'unknown'}, but npm installs ${latest}.`);
+  }
   return problems;
 }

@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { LayoutGrid, List } from "lucide-react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Tab, TabList, Tabs } from "../tabs/tabs";
+import { Toolbar } from "../toolbar/toolbar";
 import { SegmentedControl } from "./segmented-control";
 
 afterEach(cleanup);
@@ -35,12 +37,68 @@ describe("SegmentedControl", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("moves focus with arrow keys and skips disabled options", () => {
-    render(<SegmentedControl aria-label="Project view" value="board" onChange={vi.fn()} options={[...options, { value: "calendar", label: "Calendar", isDisabled: true }]} />);
-    const board = screen.getByRole("radio", { name: "Board" });
-    act(() => board.focus());
-    fireEvent.keyDown(board, { key: "ArrowRight" });
-    expect(screen.getByRole("radio", { name: "List" })).toHaveFocus();
+  describe("arrow keys", () => {
+    const withDisabled = [...options, { value: "calendar", label: "Calendar", isDisabled: true }];
+    function press(name: string, key: string) {
+      const option = screen.getByRole("radio", { name });
+      act(() => option.focus());
+      fireEvent.keyDown(option, { key });
+    }
+
+    it.each([["ArrowRight", "Board", "list"], ["ArrowDown", "Board", "list"], ["ArrowLeft", "List", "board"], ["ArrowUp", "List", "board"]])("%s chooses the next option, as in every radio group", (key, from, to) => {
+      const onChange = vi.fn();
+      render(<SegmentedControl aria-label="Project view" value={from.toLowerCase()} onChange={onChange} options={withDisabled} />);
+      press(from, key);
+      expect(onChange).toHaveBeenCalledExactlyOnceWith(to);
+      expect(document.activeElement).toHaveTextContent(new RegExp(to, "i"));
+    });
+
+    it("wraps around and skips disabled options", () => {
+      const onChange = vi.fn();
+      render(<SegmentedControl aria-label="Project view" value="list" onChange={onChange} options={withDisabled} />);
+      press("List", "ArrowRight");
+      expect(onChange).toHaveBeenCalledExactlyOnceWith("board");
+      expect(screen.getByRole("radio", { name: "Board" })).toHaveFocus();
+    });
+
+    it("follows the reading direction", () => {
+      const onChange = vi.fn();
+      render(<div style={{ direction: "rtl" }}><SegmentedControl aria-label="Project view" value="board" onChange={onChange} options={[...options, { value: "table", label: "Table" }]} /></div>);
+      press("Board", "ArrowLeft");
+      expect(onChange).toHaveBeenCalledExactlyOnceWith("list");
+    });
+
+    it("leaves shortcuts with a modifier key alone", () => {
+      const onChange = vi.fn();
+      render(<SegmentedControl aria-label="Project view" value="board" onChange={onChange} options={options} />);
+      act(() => screen.getByRole("radio", { name: "Board" }).focus());
+      expect(fireEvent.keyDown(screen.getByRole("radio", { name: "Board" }), { key: "ArrowDown", altKey: true })).toBe(true);
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("only moves the focus with keyboardActivation=\"manual\"", () => {
+      const onChange = vi.fn();
+      render(<SegmentedControl aria-label="Project view" value="board" onChange={onChange} options={withDisabled} keyboardActivation="manual" />);
+      press("Board", "ArrowRight");
+      expect(screen.getByRole("radio", { name: "List" })).toHaveFocus();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("only moves the focus inside a Toolbar, where the arrow keys belong to the toolbar", () => {
+      const onChange = vi.fn();
+      render(<Toolbar aria-label="Tools"><SegmentedControl aria-label="Project view" value="board" onChange={onChange} options={options} /><button type="button">Next</button></Toolbar>);
+      press("Board", "ArrowRight");
+      expect(screen.getByRole("radio", { name: "List" })).toHaveFocus();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("is one Tab stop: the chosen option, or the first one while nothing is chosen", () => {
+      const stops = () => screen.getAllByRole("radio").filter((option) => option.tabIndex === 0).map((option) => option.textContent);
+      const { rerender } = render(<SegmentedControl aria-label="Project view" value="list" onChange={vi.fn()} options={options} />);
+      expect(stops()).toEqual(["List"]);
+      rerender(<SegmentedControl aria-label="Project view" value="" onChange={vi.fn()} options={options as never} />);
+      expect(stops()).toEqual(["Board"]);
+    });
   });
 
   it.each([" ", "Enter"])("selects the focused option with %s", (key) => {
@@ -69,7 +127,7 @@ describe("SegmentedControl", () => {
     );
     // The only additions are the positioning that anchors the sliding pill and the scroll treatment for a track
     // whose options do not fit (inert until the track carries data-overflow).
-    const overflowOnly = (c: string) => c.startsWith("data-overflow:") || c === "group-data-overflow/segments:focus-visible:ring-inset";
+    const overflowOnly = (c: string) => c.startsWith("data-overflow:") || c.includes("group-data-overflow/segments:");
     const segmentedTrack = screen.getByRole("radiogroup", { name: "View" }).className.split(" ").filter((c) => c !== "relative" && c !== "isolate" && c !== "group/segments" && !overflowOnly(c));
     expect(segmentedTrack.join(" ")).toBe(screen.getByRole("tablist", { name: "Tabs" }).className);
     const segment = screen.getByRole("radio", { name: "Board" }).className.split(" ").filter((c) => !overflowOnly(c)).join(" ");
@@ -215,8 +273,50 @@ describe("SegmentedControl overflow", () => {
     expect(pageScroll).not.toHaveBeenCalled();
   });
 
+  it("brings the selected option clear of the fade in a right-to-left track too", () => {
+    // There the scroll position runs from 0 to -400, and what lies to the left of the first view has a negative offset.
+    mockLayout({ scrollWidth: 600, clientWidth: 200, selectedLeft: -300, selectedWidth: 60 });
+    const { rerender } = render(<div dir="rtl"><SegmentedControl aria-label="Job" value="navigate" onChange={vi.fn()} options={many} /></div>);
+    const track = screen.getByRole("radiogroup", { name: "Job" });
+    expect(track.scrollLeft).toBe(-300 - 24);
+    layout = { ...layout, selectedLeft: 140 };
+    rerender(<div dir="rtl"><SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} /></div>);
+    expect(track.scrollLeft).toBe(0);
+  });
+
+  it("can scroll in the server's markup, where nothing is measured yet", () => {
+    const html = renderToString(<SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} />);
+    expect(html).toContain('data-overflow=""');
+    mockLayout({ scrollWidth: 200, clientWidth: 200, selectedLeft: 0, selectedWidth: 40 });
+    const { container } = render(<SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} />);
+    expect(container.firstElementChild).not.toHaveAttribute("data-overflow");
+  });
+
+  it("fades its edges as every other scroller of the Kit, also where the browser has no scroll timelines", () => {
+    mockLayout({ scrollWidth: 600, clientWidth: 200, selectedLeft: 100, selectedWidth: 40 });
+    vi.stubGlobal("CSS", { supports: () => false });
+    render(<SegmentedControl aria-label="Job" value="records" onChange={vi.fn()} options={many} />);
+    const track = screen.getByRole("radiogroup", { name: "Job" });
+    expect(track).toHaveClass("data-overflow:scroll-fade-x");
+    expect(track.style.getPropertyValue("--kit-fade-start")).toBe("0px");
+    expect(track.style.getPropertyValue("--kit-fade-end")).toBe("min(400px, 1.5rem)");
+    vi.unstubAllGlobals();
+  });
+
   it("draws focus rings inside the track while it scrolls, so the scroll edge cannot clip them", () => {
     render(<SegmentedControl aria-label="Job" value="all" onChange={vi.fn()} options={many} />);
     expect(screen.getByRole("radio", { name: "All" }).className).toContain("group-data-overflow/segments:focus-visible:ring-inset");
   });
+});
+
+it("has options of 44px high to press on touch screens, none wider than it is drawn", () => {
+  render(<SegmentedControl aria-label="View" value="a" onChange={() => {}} options={[{ value: "a", label: "A" }, { value: "b", label: "B" }]} />);
+  for (const option of screen.getAllByRole("radio")) expect(option).toHaveClass("relative", "pointer-coarse:before:bottom-full", "pointer-coarse:after:top-full", "pointer-coarse:after:inset-x-0");
+});
+
+it("does not change its own layout to measure it when it starts in the browser", () => {
+  const remove = vi.spyOn(Element.prototype, "removeAttribute");
+  render(<SegmentedControl aria-label="View" value="a" onChange={() => {}} options={[{ value: "a", label: "A" }, { value: "b", label: "B" }]} />);
+  expect(remove.mock.calls.filter(([name]) => name === "data-overflow")).toEqual([]);
+  remove.mockRestore();
 });

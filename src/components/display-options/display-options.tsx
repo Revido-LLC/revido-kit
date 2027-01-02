@@ -101,7 +101,7 @@ function SettingRow({ label, icon, children }: { label: string; icon: ReactNode;
  * one it is flush with the section's left padding (never a phantom indent).
  */
 function SwitchRow({ label, leading, isSelected, onChange }: { label: string; leading?: OptionLeading; isSelected: boolean; onChange: (on: boolean) => void }) {
-  return <Switch isSelected={isSelected} onChange={onChange} className="flex min-h-control w-full flex-row-reverse items-center justify-between gap-3 px-3 text-body text-foreground-secondary">
+  return <Switch isSelected={isSelected} onChange={onChange} className="flex min-h-control w-full flex-row-reverse pointer-coarse:min-h-(--size-step-11) items-center justify-between gap-3 px-3 text-body text-foreground-secondary">
     <OptionItemContent presentation="value" label={label} leading={leading} />
   </Switch>;
 }
@@ -172,8 +172,8 @@ export function DisplayOptions({
         aria-label={isCustom ? t("{label}, customised", { label }) : label}
         className={cn(viewControlClass(isCustom), className)}
       >
-        <SlidersHorizontal /> <span className="max-sm:sr-only">{label}</span>
-        {isCustom ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary" /> : null}
+        <SlidersHorizontal /> <span className="below-sm:sr-only">{label}</span>
+        {isCustom ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary forced-on" /> : null}
       </Button>
       <Popover aria-label={t("Display options")} size="md" className="p-0">
         <div className="flex flex-col divide-y divide-border-subtle">

@@ -44,6 +44,7 @@ Use `variant="plain"` in the header of a composer. For a single list use Recipie
 | `defaultValue` | `RecipientFieldsValue` | `EMPTY` | First people when uncontrolled. |
 | `description` | `ReactNode` |  | Help under the field. |
 | `errorMessage` | `string` |  | Error from the form. |
+| `hideRequiredMark` | `boolean` | `false` | Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for screen readers too. |
 | `isCollapsible` | `boolean` |  | Folds to one line such as "Mark, Lisa and 3 more" while not in use. |
 | `isDisabled` | `boolean` |  | Turns typing and changes off. |
 | `isReadOnly` | `boolean` |  | Shows recipients without letting them change. |
@@ -56,6 +57,20 @@ Use `variant="plain"` in the header of a composer. For a single list use Recipie
 | `suggestions` | `Recipient[]` |  | People to suggest while typing. |
 | `value` | `RecipientFieldsValue` |  | People per line. |
 | `variant` | `"field" \| "plain"` | `"field"` | `field` has a frame; `plain` is a row without one, for the top of a composer. |
+
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+import { RecipientFields } from "@revido/kit";
+
+export function Example() {
+  return (
+    <RecipientFields defaultValue={{ to: [{ email: "alex@trailhead.example", name: "Alex" }] }} suggestions={[{ email: "sam@trailhead.example", name: "Sam" }]} />
+  );
+}
+```
 
 ## Examples
 
@@ -121,7 +136,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -133,6 +148,11 @@ Usage fragment · Supply the application values shown below.
 {
   "type": "object",
   "properties": {
+    "hideRequiredMark": {
+      "type": "boolean",
+      "description": "Leaves out the `*` of a required field, for a form where every field is required. The field stays required, for\nscreen readers too.",
+      "default": false
+    },
     "suggestions": {
       "type": "array",
       "items": {
@@ -381,7 +401,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `recipient-fields/composer-rows` — `variant="plain"` for the top of a composer. Outside the field all people fold to one line that still counts Bcc. (documented: Example requires local variables, functions or state.)
+- `recipient-fields/sample` — A short, complete RecipientFields.
 
 ## Unsupported props
 

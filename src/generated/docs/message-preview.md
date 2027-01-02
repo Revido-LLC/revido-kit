@@ -42,6 +42,22 @@ Consumers own provenance, pricing, drafts and every action.
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
+## Sample
+
+Short and complete, with made-up data.
+
+```tsx
+"use client";
+
+import { MessagePreview, toast } from "@revido/kit";
+
+export function Example() {
+  return (
+    <MessagePreview heading="Alex" text="Can we meet on Monday?" supporting="10:24" onOpen={() => toast("Message opened")} />
+  );
+}
+```
+
 ## Examples
 
 ### Compact and comfortable
@@ -51,7 +67,7 @@ Shows compact and comfortable with MessagePreview. Use it for review a prepared 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MessagePreview text="Prepared reply" supporting="Service: € 208.00" onOpen={open} openLabel="Edit reply" actions={<Button onPress={send}>Send</Button>} />
+<MessagePreview text="Prepared reply" supporting="Service: €208.00" onOpen={open} openLabel="Edit reply" actions={<Button onPress={send}>Send</Button>} />
 ```
 
 ### Pending and failure
@@ -67,7 +83,7 @@ Usage fragment · Supply the application values shown below.
 ## Tokens
 
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--success-subtle` — Soft success tint for badges, callouts and the soft-tint chip. (oklch(0.74 0.15 150 / 14%) / dark oklch(0.65 0.15 150 / 18%))
+- `--success-subtle` — Soft success tint for badges, callouts and the soft-tint chip. (oklch(0.74 0.15 150 / 12%) / dark oklch(0.65 0.15 150 / 18%))
 - `--radius-dialog` — Dialogs and sheets. (1rem)
 
 ## Related
@@ -77,7 +93,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido/kit/manifest";`
 - Component entry: `@revido/kit`
 
@@ -176,7 +192,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
-- `message-preview/compact-and-comfortable` — Shows compact and comfortable with MessagePreview. Use it for review a prepared reply before an explicit action. (documented: Prop onOpen is not settable; use component events/actions.)
+- `message-preview/sample` — A short, complete MessagePreview.
 
 ## Unsupported props
 

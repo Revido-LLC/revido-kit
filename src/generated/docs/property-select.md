@@ -162,8 +162,8 @@ import { UserPlus } from "lucide-react";
 import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
-  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
-  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@revido.co","Developer"] },
+  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@trailhead.example","QA"] },
+  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@trailhead.example","Developer"] },
   { id: "maya", label: "Maya Patel", leading: {"kind":"avatar","name":"Maya Patel"}, meta: "PO", keywords: ["PO"] },
 ];
 
@@ -270,7 +270,7 @@ import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
   { id: "revido", label: "Revido", leading: {"kind":"avatar","name":"Revido","shape":"company"} },
-  { id: "acme", label: "Acme Studio", leading: {"kind":"avatar","name":"Acme Studio","shape":"company"} },
+  { id: "willow", label: "Willow Studio", leading: {"kind":"avatar","name":"Willow Studio","shape":"company"} },
 ];
 
 export default function Example() {
@@ -338,8 +338,8 @@ import { UserPlus } from "lucide-react";
 import { Icon, PropertySelect, type PropertyOption } from "@revido/kit";
 
 const options: PropertyOption[] = [
-  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
-  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@revido.co","Developer"] },
+  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@trailhead.example","QA"] },
+  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@trailhead.example","Developer"] },
   { id: "maya", label: "Maya Patel", leading: {"kind":"avatar","name":"Maya Patel"}, meta: "PO", keywords: ["PO"] },
 ];
 
@@ -480,8 +480,8 @@ const priorityOptions: PropertyOption[] = [
   { id: "urgent", label: "Urgent", leading: {"kind":"priority","level":"urgent"} },
 ];
 const assigneeOptions: PropertyOption[] = [
-  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
-  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@revido.co","Developer"] },
+  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@trailhead.example","QA"] },
+  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@trailhead.example","Developer"] },
   { id: "maya", label: "Maya Patel", leading: {"kind":"avatar","name":"Maya Patel"}, meta: "PO", keywords: ["PO"] },
 ];
 const labelsOptions: PropertyOption[] = [
@@ -600,8 +600,8 @@ const priorityOptions: PropertyOption[] = [
   { id: "urgent", label: "Urgent", leading: {"kind":"priority","level":"urgent"} },
 ];
 const assigneeOptions: PropertyOption[] = [
-  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
-  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@revido.co","Developer"] },
+  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@trailhead.example","QA"] },
+  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@trailhead.example","Developer"] },
   { id: "maya", label: "Maya Patel", leading: {"kind":"avatar","name":"Maya Patel"}, meta: "PO", keywords: ["PO"] },
 ];
 const labelsOptions: PropertyOption[] = [
@@ -685,8 +685,8 @@ Usage fragment · Supply the application values shown below.
 import { useState } from "react";
 import { PropertySelect, personOption, type OptionSection } from "@revido/kit";
 const options: OptionSection[] = [
-  { id: "project", label: "In this project", options: [personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "QA" })] },
-  { id: "other", label: "Other people", options: [personOption({ id: "sam", name: "Sam Lee", email: "sam@revido.co", role: "Developer" })] },
+  { id: "project", label: "In this project", options: [personOption({ id: "ana", name: "Ana Costa", email: "ana@trailhead.example", role: "QA" })] },
+  { id: "other", label: "Other people", options: [personOption({ id: "sam", name: "Sam Lee", email: "sam@trailhead.example", role: "Developer" })] },
 ];
 export default function Example() {
   const [value, setValue] = useState<string | null>("ana");
@@ -724,8 +724,8 @@ const priorityOptions: PropertyOption[] = [
   { id: "urgent", label: "Urgent", leading: {"kind":"priority","level":"urgent"} },
 ];
 const assigneeOptions: PropertyOption[] = [
-  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@revido.co","QA"] },
-  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@revido.co","Developer"] },
+  { id: "ana", label: "Ana Costa", leading: {"kind":"avatar","name":"Ana Costa"}, meta: "QA", keywords: ["ana@trailhead.example","QA"] },
+  { id: "sam", label: "Sam Lee", leading: {"kind":"avatar","name":"Sam Lee"}, meta: "Developer", keywords: ["sam@trailhead.example","Developer"] },
   { id: "maya", label: "Maya Patel", leading: {"kind":"avatar","name":"Maya Patel"}, meta: "PO", keywords: ["PO"] },
 ];
 

@@ -113,47 +113,47 @@ export const COMPONENT_ALLOWANCES = {
 
 const note = (text) => ({ kind: "note", hint: text });
 const ICON_HINTS = (component) => [
-  { component, match: /^size-/, hint: "the size prop" },
-  { component, group: "color", match: /^text-/, hint: "the tone prop" },
+  { component, match: /^size-/, hint: "the `size` prop" },
+  { component, group: "color", match: /^text-/, hint: "the `tone` prop" },
 ];
 
 /**
  * Hints for a reported class; `match` tests the base utility and an optional
- * `group` must equal the class's group. A `kind: "prop"` hint (the default)
+ * `group` must equal the class's group. Code in a hint stands in backticks. A `kind: "prop"` hint (the default)
  * names the prop that replaces the class and is rendered as "Use …."; a
  * `kind: "note"` hint is a full sentence rendered as written.
  */
 export const RESTYLE_HINTS = [
-  { component: "Card", match: /^p-3$/, hint: 'padding="sm"' },
-  { component: "Card", match: /^p-4$/, hint: 'padding="md"' },
-  { component: "Card", match: /^p-5$/, hint: 'padding="md" or "lg"' },
-  { component: "Card", match: /^p-6$/, hint: 'padding="lg"' },
-  { component: "Label", match: /^text-(?:muted-foreground|foreground-tertiary)$/, hint: 'tone="muted"' },
-  { component: "Label", match: /^text-body$/, hint: 'size="md"' },
-  { component: "PageBar", match: /^text-(?:lg|xl|2xl)$/, hint: 'titleSize="large"' },
-  { component: "Button", match: /^text-muted-foreground$/, hint: 'variant="quiet"' },
-  { component: "Button", match: /^(?:h-auto|whitespace-normal)$/, hint: 'height="content"' },
-  { component: "Button", match: /^h-6$/, hint: 'size="xs" (or "icon-xs")' },
-  { component: "Button", match: /^h-7$/, hint: 'size="sm" (or "icon-sm")' },
-  { component: "Button", match: /^h-8$/, ...note("h-8 is already the default height; remove it.") },
-  { component: "Button", match: /^h-9$/, hint: 'size="lg"' },
-  { component: "Button", match: /^size-6$/, hint: 'size="icon-xs"' },
-  { component: "Button", match: /^size-7$/, hint: 'size="icon-sm"' },
-  { component: "Button", match: /^size-8$/, hint: 'size="icon"' },
-  { component: "Button", match: /^size-9$/, hint: 'size="icon-lg"' },
-  { component: "Button", match: /^rounded-full$/, hint: 'shape="pill"' },
-  { component: "Input", match: /^h-7$/, hint: 'size="compact"' },
-  { component: "Input", match: /^h-8$/, ...note("h-8 is already the default height; remove it.") },
-  { component: "Input", match: /^h-9$/, ...note("Input has no 36px size; remove h-9 for the default 32px.") },
+  { component: "Card", match: /^p-3$/, hint: '`padding="sm"`' },
+  { component: "Card", match: /^p-4$/, hint: '`padding="md"`' },
+  { component: "Card", match: /^p-5$/, hint: '`padding="md"` or `"lg"`' },
+  { component: "Card", match: /^p-6$/, hint: '`padding="lg"`' },
+  { component: "Label", match: /^text-(?:muted-foreground|foreground-tertiary)$/, hint: '`tone="muted"`' },
+  { component: "Label", match: /^text-body$/, hint: '`size="md"`' },
+  { component: "PageBar", match: /^text-(?:lg|xl|2xl)$/, hint: '`titleSize="large"`' },
+  { component: "Button", match: /^text-muted-foreground$/, hint: '`variant="quiet"`' },
+  { component: "Button", match: /^(?:h-auto|whitespace-normal)$/, hint: '`height="content"`' },
+  { component: "Button", match: /^h-6$/, hint: '`size="xs"` (or `"icon-xs"`)' },
+  { component: "Button", match: /^h-7$/, hint: '`size="sm"` (or `"icon-sm"`)' },
+  { component: "Button", match: /^h-8$/, ...note("`h-8` is already the default height; remove it.") },
+  { component: "Button", match: /^h-9$/, hint: '`size="lg"`' },
+  { component: "Button", match: /^size-6$/, hint: '`size="icon-xs"`' },
+  { component: "Button", match: /^size-7$/, hint: '`size="icon-sm"`' },
+  { component: "Button", match: /^size-8$/, hint: '`size="icon"`' },
+  { component: "Button", match: /^size-9$/, hint: '`size="icon-lg"`' },
+  { component: "Button", match: /^rounded-full$/, hint: '`shape="pill"`' },
+  { component: "Input", match: /^h-7$/, hint: '`size="compact"`' },
+  { component: "Input", match: /^h-8$/, ...note("`h-8` is already the default height; remove it.") },
+  { component: "Input", match: /^h-9$/, ...note("`Input` has no 36px size; remove `h-9` for the default 32px.") },
   ...ICON_HINTS("Icon"),
   ...ICON_HINTS("IconTile"),
-  { component: "IconTile", match: /^ring(?:-|$)/, hint: 'variant="ring"' },
-  { component: "ProgressRing", match: /^size-/, hint: "the size prop" },
-  { component: "ProgressRing", group: "color", match: /^(?:text|stroke)-/, hint: "the tone prop" },
+  { component: "IconTile", match: /^ring(?:-|$)/, hint: '`variant="ring"`' },
+  { component: "ProgressRing", match: /^size-/, hint: "the `size` prop" },
+  { component: "ProgressRing", group: "color", match: /^(?:text|stroke)-/, hint: "the `tone` prop" },
   ...["DialogTitle", "SheetTitle", "DialogHeader", "SheetHeader", "DialogDescription", "SheetDescription"].map((component) => ({ component, match: /-center$/, ...note("The heading of every dialog and sheet starts at the start edge; remove it.") })),
   // StatusIcon takes a CSS colour and a pixel size, not tone or named sizes.
-  { component: "StatusIcon", match: /^size-/, hint: "size={px}" },
-  { component: "StatusIcon", group: "color", match: /^text-/, hint: "the color prop" },
+  { component: "StatusIcon", match: /^size-/, hint: "`size={px}`" },
+  { component: "StatusIcon", group: "color", match: /^text-/, hint: "the `color` prop" },
 ];
 
 /**

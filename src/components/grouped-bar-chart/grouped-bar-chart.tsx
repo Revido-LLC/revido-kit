@@ -1,7 +1,8 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import type { HTMLAttributes, Ref } from "react";
+import { useMemo, useRef, type HTMLAttributes, type Ref } from "react";
+import { mergeRefs } from "react-aria/mergeRefs";
 import { Button as AriaButton } from "react-aria-components";
 import { ChartColumnLabel, ChartFrame, ChartLegend, ChartRowLabel, HorizontalPlot, seriesSummary, useChartFormat, useSeriesTable, VerticalPlot } from "../../lib/chart-frame";
 import {
@@ -13,6 +14,8 @@ import {
   type ChartTone,
 } from "../../lib/chart-scale";
 import { cn } from "../../lib/cn";
+import { pressSpanTarget } from "../../lib/control-styles";
+import { usePressSpans } from "../../lib/press-spans";
 import { Tooltip } from "../tooltip/tooltip";
 
 export type GroupedBarChartTone = ChartTone;
@@ -71,6 +74,10 @@ export function GroupedBarChart({
   ...props
 }: GroupedBarChartProps) {
   const t = useKitMessages();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(ref, frameRef), [ref]);
+  // Across, each bar stands on a row of its own.
+  usePressSpans(frameRef, '[data-slot="grouped-bar-chart-target"][data-column]', "x");
   const format = useChartFormat(valueFormat);
   const table = useSeriesTable(data, series, format);
   const name = ariaLabel ?? title ?? t("Grouped bar chart");
@@ -96,11 +103,12 @@ export function GroupedBarChart({
         <AriaButton
           aria-label={description}
           data-slot="grouped-bar-chart-target"
+          data-column={vertical ? "" : undefined}
           onPress={onCategoryPress ? () => onCategoryPress(category.label) : undefined}
           className={cn(
-            "relative block outline-none hover:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring",
+            "block outline-none hover:bg-background-hover focus-visible:ring-2 focus-visible:ring-ring",
             // Fixed bar width so the cluster stays tight and centered under the category label.
-            vertical ? "h-full w-(--size-step-5) shrink-0 rounded-sm" : "h-control w-full rounded-sm",
+            vertical ? ["h-full w-(--size-step-5) shrink-0 rounded-sm", pressSpanTarget.x] : "relative h-control w-full rounded-sm",
           )}
         >
           <span
@@ -117,8 +125,7 @@ export function GroupedBarChart({
                 // direction-exception: chart x axis uses physical coordinates
                 "bottom-0 left-0 h-full w-full rounded-t-sm"
                 :
-                // direction-exception: chart x axis uses physical coordinates
-                "top-1/2 left-0 h-(--size-step-3) -translate-y-1/2 rounded-r-sm",
+                "top-1/2 start-0 h-(--size-step-3) -translate-y-1/2 rounded-e-sm",
               // Always the legend's fill: a paler bar reads as another series.
               tone.solid,
             )}
@@ -165,7 +172,7 @@ export function GroupedBarChart({
 
   return (
     <ChartFrame
-      ref={ref}
+      ref={mergedRef}
       slot="grouped-bar-chart"
       orientation={orientation}
       name={name}
@@ -183,22 +190,12 @@ export function GroupedBarChart({
           </div>
         </VerticalPlot>
       ) : (
-        <div className={
-          // direction-exception: chart x axis uses physical coordinates
-          "pr-10"
-        }>
+        <div className="pe-10">
           <HorizontalPlot
             slot="grouped-bar-chart"
             ticks={ticks}
             format={format}
-            gridInset={
-              // direction-exception: chart x axis uses physical coordinates
-              "inset-0 left-28"
-            }
-            axisInset={
-              // direction-exception: chart x axis uses physical coordinates
-              "pl-28 pt-2"
-            }
+            labelRoom="var(--size-step-28)"
           >
             <div className="relative flex flex-col gap-2">
               {data.map((category, index) => categoryGroup(category, index))}

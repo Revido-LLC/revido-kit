@@ -3,6 +3,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { touchTarget } from "../../lib/control-styles";
 import { ColorPicker } from "./color-picker";
 
 afterEach(cleanup);
@@ -114,4 +115,38 @@ describe("ColorPicker", () => {
     fireEvent.keyDown(hue, { key: "ArrowRight" });
     expect(hue).toHaveValue("2");
   });
+});
+
+it("does not cut off the area to press of its trigger on touch screens", () => {
+  render(<ControlledPicker />);
+  const trigger = screen.getByRole("button", { name: "Brand color" });
+  expect(trigger).toHaveClass("relative", ...touchTarget.split(" "));
+  expect(trigger).not.toHaveClass("overflow-hidden");
+});
+
+it("shows its controls in the page with inline, under one name", () => {
+  const onChange = vi.fn();
+  render(<ColorPicker inline aria-label="Brand color" value="#4460E6" presets={["#16A34A"]} onChange={onChange} />);
+  const group = screen.getByRole("group", { name: "Brand color" });
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(within(group).getByRole("textbox", { name: "Hex" })).toHaveValue("#4460E6");
+  fireEvent.keyDown(within(group).getByRole("slider", { name: "Hue" }), { key: "ArrowRight" });
+  expect(onChange).toHaveBeenLastCalledWith(expect.stringMatching(/^#[0-9A-F]{6}$/));
+  fireEvent.click(within(group).getByRole("option", { name: "Use #16A34A" }));
+  expect(onChange).toHaveBeenLastCalledWith("#16A34A");
+});
+
+it("disables every control with inline", () => {
+  const onChange = vi.fn();
+  render(<ColorPicker inline isDisabled aria-label="Brand color" value="#4460E6" presets={["#16A34A"]} onChange={onChange} />);
+  for (const slider of screen.getAllByRole("slider", { hidden: true })) expect(slider).toBeDisabled();
+  expect(screen.getByRole("textbox", { name: "Hex" })).toBeDisabled();
+  fireEvent.click(screen.getByRole("option", { name: "Use #16A34A" }));
+  expect(onChange).not.toHaveBeenCalled();
+});
+
+it("gives each preset 44px to press on touch screens, apart from the next", () => {
+  render(<ColorPicker inline aria-label="Brand color" value="#4460E6" presets={["#16A34A"]} onChange={() => {}} />);
+  expect(screen.getByRole("option")).toHaveClass("relative", ...touchTarget.split(" "));
+  expect(screen.getByRole("listbox")).toHaveClass("pointer-coarse:gap-5");
 });

@@ -142,6 +142,10 @@ export const { meta, examples } = defineExamples(
   uses the component (directly, through a `ui/*` shim, or composed by another
   in-use Kit component); **beta** while it's complete and tested but not yet
   adopted — its API may still change from first real use.
+- `samples` maps the component, and each part that needs one, to one short, complete use: `{ Steps: '<Steps … />' }`. Write it
+  when no example is complete by itself. It uses only what the Kit exports and plain made-up data, so people paste it and
+  agents compose from it: literal props, Kit elements in props that take content, `useState` with a literal start, and event
+  handlers. Other code belongs in it only where a required prop takes a function. `scripts/samples.test.ts` type-checks each one.
 - 2–5 examples: the variants matrix first, then states, then a realistic ERP use.
 - `code` is a short, idiomatic snippet an agent can paste.
 - Examples must render without app context (no data fetching, no next/*).

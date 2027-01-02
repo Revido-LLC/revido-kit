@@ -16,7 +16,7 @@
     {
       "path": "components/prose.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/prose\nimport { Prose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Prose><h1>Release notes</h1><p>Read the <a href=\"https://example.com/guide\">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/prose\nimport { Prose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Prose><h1>Release notes</h1><p>Read the <a href=\"https://trailhead.example/guide\">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>\n  );\n}\n"
     }
   ],
   "meta": {

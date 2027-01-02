@@ -7,6 +7,23 @@ import { Peek, PeekBody, PeekClose, PeekTitle, peekWidthFromCookie } from "./pee
 afterEach(cleanup);
 
 describe("Peek", () => {
+  it("has its resize handle inside the dialog", () => {
+    render(<Peek isOpen aria-label="Record"><PeekBody>Details</PeekBody></Peek>);
+    expect(screen.getByRole("dialog")).toContainElement(screen.getByRole("separator", { name: "Resize peek" }));
+  });
+
+  it("fills a phone in the record sizes, without a handle", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(width < 40rem)", addEventListener: () => {}, removeEventListener: () => {} }));
+    try {
+      const view = render(<Peek isOpen size="sm" aria-label="Record"><PeekBody>Details</PeekBody></Peek>);
+      expect(screen.queryByRole("separator")).toBeNull();
+      view.rerender(<Peek isOpen aria-label="Record"><PeekBody>Details</PeekBody></Peek>);
+      expect(screen.getByRole("separator")).toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("renders when open and closes on Escape from inside", () => {
     const onOpenChange = vi.fn();
     render(
@@ -128,15 +145,12 @@ describe("Peek", () => {
     const panel = document.querySelector('[data-slot="peek"]') as HTMLElement;
     expect(panel).toBeTruthy();
     expect(panel.hasAttribute("data-inset")).toBe(true);
-    // Rounded and bordered at every width (no phone-only flush variant), and inset even without an app shell.
-    expect(panel.className).toContain("rounded-dialog");
+    // Rounded and bordered at every width (edge to edge only with --drawer-flush), and inset even without an app shell.
+    expect(panel).toHaveClass("panel-insets", "rounded-(--panel-radius)", "top-(--panel-top)", "right-(--panel-right)", "bottom-(--panel-bottom)");
     expect(panel.className).not.toContain("rounded-none");
     expect(panel.className).not.toContain("max-md:");
     expect(panel.className).toContain("shadow-dialog");
-    for (const edge of [panel.style.top, panel.style.right, panel.style.bottom]) {
-      expect(edge).toContain("--peek-inset");
-      expect(edge).toContain("--drawer-inset");
-    }
+    expect(panel.style.getPropertyValue("--panel-inset")).toBe("var(--peek-inset, var(--drawer-inset))");
   });
 
   it("notifies onExitComplete after isOpen becomes false", async () => {

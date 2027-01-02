@@ -47,7 +47,7 @@ export const VALUE_GROUPS: readonly ValueGroup[] = [
     strength('shadow.button', 'Primary buttons', 2),
     strength('shadow.control', 'Fields and outlined buttons', 2),
   ]},
-  {label: 'Lines', hint: '1 is the Revido look, 0.5 is half as strong', values: [
+  {label: 'Lines', hint: '1 is the Kit default, 0.5 is half as strong', values: [
     strength('border.subtle', 'Quiet', 3),
     strength('border.default', 'Default', 3),
     strength('border.strong', 'Strong', 3),
@@ -90,7 +90,7 @@ export const MAIN_COLORS = [
   {path: 'colors.success', label: 'Success', base: '#137738'},
   {path: 'colors.warning', label: 'Warning', base: '#8A5600'},
   {path: 'colors.error', label: 'Error', base: '#BE2323'},
-  {path: 'colors.info', label: 'Info', base: '#006EAE'},
+  {path: 'colors.info', label: 'Info', base: '#006AA8'},
 ] as const;
 const COLORS: readonly string[] = [...MAIN_COLORS.map(color => color.path), CATEGORIES];
 

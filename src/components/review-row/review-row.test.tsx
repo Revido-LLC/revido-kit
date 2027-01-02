@@ -25,3 +25,10 @@ it("gives multiline summary actions a control-shaped accessible hit area",()=>{
  render(<ReviewSummaryButton aria-label="Edit prepared content">Full content</ReviewSummaryButton>);
  expect(screen.getByRole("button",{name:"Edit prepared content"})).toHaveClass("rounded-control","whitespace-normal");
 });
+
+it("draws the frame of a Card only when it stands on its own",()=>{
+ const {container,rerender}=render(<ReviewRow context="Source"/>);
+ expect(container.firstElementChild).toHaveClass("border-b");expect(container.firstElementChild).not.toHaveClass("rounded-card");
+ rerender(<ReviewRow framed selected context="Source"/>);
+ expect(container.firstElementChild).toHaveClass("rounded-card","border","shadow-card","bg-primary-subtle/30");expect(container.firstElementChild).not.toHaveClass("border-b");
+});

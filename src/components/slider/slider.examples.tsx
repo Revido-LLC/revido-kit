@@ -22,14 +22,14 @@ export const { meta, examples } = defineExamples(
       disabled: { type: "boolean", default: false },
     },
     playground: ({ value, step, showValue, disabled }) => (
-      <Slider className="w-(--size-step-72)" label="Zoom" defaultValue={value} step={step} showValue={showValue} isDisabled={disabled} />
+      <Slider className="w-(--size-step-72) max-w-full" label="Zoom" defaultValue={value} step={step} showValue={showValue} isDisabled={disabled} />
     ),
   },
   [
     {
       name: "Single value",
       description: "Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
-      render: () => <Slider className="w-(--size-step-72)" label="Confidence" showValue defaultValue={60} />,
+      render: () => <Slider className="w-(--size-step-72) max-w-full" label="Confidence" showValue defaultValue={60} />,
       code: `<Slider label="Confidence" showValue value={value} onChange={setValue} />`,
     },
     {
@@ -37,7 +37,7 @@ export const { meta, examples } = defineExamples(
       description: "Pass an array for one thumb per entry.",
       render: () => (
         <Slider
-          className="w-(--size-step-72)"
+          className="w-(--size-step-72) max-w-full"
           label="Budget"
           showValue
           defaultValue={[2000, 8000]}
@@ -51,9 +51,16 @@ export const { meta, examples } = defineExamples(
   formatOptions={{ style: "currency", currency: "EUR" }} showValue />`,
     },
     {
+      name: "Pixels",
+      description: "Write the value yourself with valueFormat when Intl.NumberFormat has no such unit, such as pixels.",
+      render: () => <Slider className="w-(--size-step-72) max-w-full" label="Column width" showValue defaultValue={320} min={160} max={640} step={10} valueFormat={(value) => `${value} px`} />,
+      code: `<Slider label="Column width" showValue defaultValue={320} min={160} max={640} step={10}
+  valueFormat={(value) => \`\${value} px\`} />`,
+    },
+    {
       name: "Disabled",
       description: "Shows disabled with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
-      render: () => <Slider className="w-(--size-step-72)" aria-label="Level" defaultValue={30} isDisabled />,
+      render: () => <Slider className="w-(--size-step-72) max-w-full" aria-label="Level" defaultValue={30} isDisabled />,
       code: `<Slider aria-label="Level" defaultValue={30} isDisabled />`,
     },
   ],

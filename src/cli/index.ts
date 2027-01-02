@@ -101,7 +101,7 @@ export function helpText(): string {
 Usage: revido <command> [options]
 
 Commands:
-  init                  Set up an app: stylesheet, lint rules, provider and check script
+  init                  Set up an app: package, stylesheet, lint rules, provider and check script
   check [files]         Score how far the app uses the Kit and list where it does not
   upgrade               Rewrite old import paths and repair what the lint rules can
   add-recipe <slug>     Copy a registry recipe into the project

@@ -205,8 +205,11 @@ describe("RecordDrawer", () => {
     expect(toolbar).toContainElement(screen.getByRole("button", { name: "Close" }));
     expect(toolbar).toHaveClass("py-3");
     expect(heading.parentElement).toHaveClass("min-w-0", "flex-1");
-    expect(heading).toHaveClass("text-lg", "font-semibold", "leading-tight", "truncate");
-    expect(heading).toHaveAttribute("title", "A long onboarding record");
+    expect(heading).toHaveClass("text-lg", "font-semibold", "leading-tight", "break-words");
+    // The whole title is there to read, without a tooltip that touch and the keyboard never get.
+    expect(heading).not.toHaveClass("truncate");
+    expect(heading).not.toHaveAttribute("title");
+    expect(toolbar).toHaveClass("items-start");
     expect(header.querySelector('[data-slot="record-header-title"]')).toBeNull();
   });
 

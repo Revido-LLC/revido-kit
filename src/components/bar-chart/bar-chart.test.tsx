@@ -22,7 +22,7 @@ describe("BarChart", () => {
     const dimension = orientation === "vertical" ? "height" : "width";
     expect(Array.from(bars, (bar) => bar.style[dimension])).toEqual(["50%", "100%", "0%", "25%"]);
     expect(bars[0]).toHaveClass(orientation === "vertical" ? "max-w-(--size-step-8)" : "h-(--size-step-3)");
-    expect(bars[0]).toHaveClass(orientation === "vertical" ? "rounded-t-sm" : "rounded-r-sm");
+    expect(bars[0]).toHaveClass(orientation === "vertical" ? "rounded-t-sm" : "rounded-e-sm");
     expect(container.querySelector('[data-slot="bar-chart-baseline"]')).toBeInTheDocument();
     expect(container.querySelectorAll('[data-slot="bar-chart-gridline"]')).toHaveLength(4);
     expect(screen.getByRole("img", { name: /Velocity.*Sprint 1: 10.*Sprint 3: 0/ })).toBeInTheDocument();
@@ -76,7 +76,8 @@ describe("BarChart", () => {
     const axis = container.querySelector('[data-slot="bar-chart-axis"]')!;
     expect(Array.from(axis.children, (tick) => tick.textContent)).toEqual(["8", "6", "4", "2", "0"]);
     expect(Array.from(axis.children, (tick) => (tick as HTMLElement).style.top)).toEqual(["0%", "25%", "50%", "75%", "100%"]);
-    expect(container.querySelector('[data-slot="bar-chart-scroll"]')?.parentElement).toHaveClass("pt-5");
+    // Inside the scroller, which cuts off what is above it.
+    expect(container.querySelector('[data-slot="bar-chart-scroll"]')).toHaveClass("pt-5");
     const bars = container.querySelectorAll<HTMLElement>('[data-slot="bar-chart-bar"]');
     expect(bars[1]?.style.height).toBe("62.5%");
     expect(screen.getByRole("button", { name: "Building: 5" })).toBeInTheDocument();

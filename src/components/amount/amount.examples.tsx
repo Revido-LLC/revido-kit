@@ -14,7 +14,7 @@ interface ExampleRow {
 const helper = createDataTableColumnHelper<ExampleRow>();
 const columns = helper.columns([
   helper.accessor("label", { header: "Item" }),
-  helper.accessor("value", { header: "Amount", cell: ({ getValue }) => <Amount value={getValue()} format={{ style: "currency", currency: "USD" }} /> }),
+  helper.accessor("value", { header: "Amount", cell: ({ getValue }) => <Amount value={getValue()} format={{ style: "currency", currency: "EUR" }} /> }),
 ]);
 const rows: ExampleRow[] = [{ id: "one", label: "Payment", value: 125.5 }];
 
@@ -29,7 +29,7 @@ export const { meta, examples } = defineExamples({
   whenNotToUse: ["Editing a number — use NumberField.", "A rail property pill — use PropertyValue.", "Status words — use Badge or InlineStatus."],
   tokens: ["foreground", "foreground-secondary", "foreground-tertiary", "primary-text", "success", "warning", "destructive"],
   related: ["StatCard", "StatGroup", "Breakdown", "NumberField", "Timeline"],
-  preview: () => <span className="text-xl font-semibold"><Amount value={1234.5} format={{ style: "currency", currency: "USD" }} /></span>,
+  preview: () => <span className="text-xl font-semibold"><Amount value={1234.5} format={{ style: "currency", currency: "EUR" }} /></span>,
   controls: {
     value: { type: "number", default: -1.5, step: 0.5 },
     signDisplay: { type: "select", options: ["auto", "exceptZero", "always", "never"], default: "exceptZero" },
@@ -46,14 +46,14 @@ export const { meta, examples } = defineExamples({
   {
     name: "Money, percent and units",
     description: "Shows money, percent and units with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
-    render: () => <div className="flex flex-col gap-1 text-body"><Amount value={48250} minorUnits format={{ style: "currency", currency: "USD" }} /><Amount value={0.82} format={{ style: "percent" }} /><Amount value={92} unit="pts" /><Amount value={1234.5} locale="nl-NL" format={{ style: "currency", currency: "EUR" }} /></div>,
-    code: `<Amount value={48250} minorUnits format={{ style: "currency", currency: "USD" }} />  // $482.50`,
+    render: () => <div className="flex flex-col gap-1 text-body"><Amount value={48250} minorUnits format={{ style: "currency", currency: "EUR" }} /><Amount value={0.82} format={{ style: "percent" }} /><Amount value={92} unit="pts" /><Amount value={1234.5} locale="nl-NL" format={{ style: "currency", currency: "EUR" }} /></div>,
+    code: `<Amount value={48250} minorUnits format={{ style: "currency", currency: "EUR" }} />  // €482.50`,
   },
   {
     name: "In a stat and a table cell",
     description: "Shows in a stat and a table cell with Amount. Use it for money and quantities in tables, stats, timelines and summaries.",
-    render: () => <div className="grid gap-3"><StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} /><DataTable data={rows} columns={columns} columnAlign={{ value: "end" }} aria-label="Payments" /></div>,
-    code: `<StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} />
+    render: () => <div className="grid gap-3"><StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "EUR" }} />} /><DataTable data={rows} columns={columns} columnAlign={{ value: "end" }} aria-label="Payments" /></div>,
+    code: `<StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "EUR" }} />} />
 <DataTable aria-label="Payments" data={rows} columns={columns} columnAlign={{ value: "end" }} />`,
   },
   {

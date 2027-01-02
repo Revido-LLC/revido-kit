@@ -221,7 +221,7 @@ async function lint(cwd: string, paths: string[], fix: boolean): Promise<LintRep
     }
     for (const { ruleId, message, line, column, suppressions } of result.suppressedMessages) {
       if (!kitRule(ruleId, message)) continue;
-      // `eslint-suppressions.json` holds what was there before; a comment is a choice, and that needs a reason.
+      // A comment is a choice, and that needs a reason.
       const isSilent = suppressions.some(({ kind, justification }) => kind === "directive" && !justification.trim());
       if (isSilent) add("silent-exception", { line, column, message: `No reason: a comment turns ${ruleId} off here. Follow the rule, or write why not after "--". It says: ${message}` });
       else report.excused += 1;

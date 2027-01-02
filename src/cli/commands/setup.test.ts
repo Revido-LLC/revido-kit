@@ -139,11 +139,12 @@ describe("scriptStep", () => {
   });
 
   it("sees a build that runs the check by another name", () => {
-    for (const scripts of [{ build: "revido check && vite build" }, { build: "pnpm kit:check && vite build", "kit:check": "revido check" }, { prebuild: "npm run lint", lint: "eslint . && revido check", build: "next build" }, { dev: "vite", "kit:check": "revido check" }]) {
+    for (const scripts of [{ build: "revido check && vite build" }, { build: "npx @revido/kit check && vite build" }, { build: "pnpm kit:check && vite build", "kit:check": "revido check" }, { prebuild: "npm run lint", lint: "eslint . && revido check", build: "next build" }, { dev: "vite", "kit:check": "revido check" }, { build: "run-s kit:check bundle", bundle: "vite build", "kit:check": "revido check" }, { build: "npm run -s kit:check && vite build", "kit:check": "npx revido check" }]) {
       const dir = folder({ "package.json": JSON.stringify({ scripts }) });
       expect(buildRunsCheck(dir), JSON.stringify(scripts)).toBe(true);
       expect(scriptStep(dir)?.edit, JSON.stringify(scripts)).toBeUndefined();
     }
+    expect(buildRunsCheck(folder({ "package.json": '{ "scripts": { "build": "revido check-types && vite build" } }' }))).toBe(false);
     expect(buildRunsCheck(folder({ "package.json": '{ "scripts": { "build": "pnpm kit:check-all", "kit:check": "revido check", "kit:check-all": "pnpm build" } }' }))).toBe(false);
   });
 

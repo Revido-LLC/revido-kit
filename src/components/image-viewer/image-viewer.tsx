@@ -1,14 +1,17 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useCallback,
+import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
-  type ReactNode, type ReactElement } from "react";
+  type ReactNode,
+  type ReactElement,
+} from "react";
 import {
   Dialog as AriaDialog,
   Modal,

@@ -101,7 +101,7 @@ export function validateSpec(manifest: RuntimeManifest, input: unknown, options:
     if (below.some((each) => !Object.hasOwn(elements, each))) continue;
     const held = [value.props, value.slots, value.on, Array.isArray(value.children) && value.children.length ? { children: true } : undefined].filter(record);
     const { props } = value;
-    const parts = { has: (name: string) => held.some((each) => Object.hasOwn(each, name)), filled: (name: string) => Array.isArray(props[name]) && props[name].length > 0, inside: below.map((each) => String((elements[each] as { type?: unknown }).type)) };
+    const parts = { has: (name: string) => held.some((each) => Object.hasOwn(each, name)), filled: (name: string) => Array.isArray(props[name]) && props[name].length > 0, isIconOnly: typeof props.size === "string" && props.size.startsWith("icon"), inside: below.map((each) => String((elements[each] as { type?: unknown }).type)) };
     errors.push(...missingNeeds(component, parts, `elements.${id}`).map((error) => ({ ...error, elementId: id })));
   }
   for (const [id, count] of parents) if (count > 1) fail(`elements.${id}`, "multiple_parents", `Element ${id} appears ${count} times; give each rendered instance its own id.`, undefined, id);

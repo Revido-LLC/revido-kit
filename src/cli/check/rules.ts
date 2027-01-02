@@ -30,6 +30,8 @@ export interface CheckRule {
   message?: string;
   /** Its name in the `except` option of `no-own-part`. */
   part?: string;
+  /** The version in which it began to find more. A baseline from before may take that in once, as for a new rule. */
+  stricterSince?: string;
 }
 
 const CLASSES = ["better-tailwindcss/no-restricted-classes"];
@@ -48,7 +50,7 @@ export const CHECK_RULES = [
   { id: "browser-dialog", family: "parts", eslint: PARTS, part: "confirm", message: "Browser dialog:" },
   { id: "own-person", family: "parts", eslint: PARTS, part: "person", message: "Own person:" },
   { id: "own-icon-size", family: "parts", eslint: PARTS, part: "icon-size", message: "Own icon size:" },
-  { id: "missing-name", family: "misuse", eslint: MISUSE, message: "No name:" },
+  { id: "missing-name", family: "misuse", eslint: MISUSE, message: "No name:", stricterSince: "0.46.0" },
   { id: "missing-empty-state", family: "misuse", eslint: MISUSE, message: "No empty state:" },
   { id: "dead-control", family: "misuse", eslint: MISUSE, message: "Dead control:" },
   { id: "idle-prop", family: "misuse", eslint: MISUSE, message: "No effect:" },

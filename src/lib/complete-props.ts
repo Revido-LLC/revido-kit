@@ -32,7 +32,7 @@ export type Complete<P, Props, Needs = unknown> = P & Known<P, Props> & Needs;
 
 /** A field or group needs words that a screen reader can say. */
 export type NeedsName<P> = Has<P, "label" | "aria-label" | "aria-labelledby" | "id" | "slot"> extends true ? unknown
-  : { label: "⚠ No name. Add `label`, or `aria-label` when the words are already beside it. A placeholder is no name." };
+  : { label: "⚠ No name. Add `label`. Are the words already on the page? Point to them with `aria-labelledby`, or give the field the `id` of their `htmlFor`. A placeholder is no name." };
 
 /** A control that is named by the words in it. */
 export type NeedsWords<P> = Has<P, "children" | "label" | "aria-label" | "aria-labelledby" | "id" | "slot" | "aria-hidden" | "inert"> extends true ? unknown

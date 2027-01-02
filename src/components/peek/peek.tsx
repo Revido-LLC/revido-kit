@@ -4,13 +4,16 @@ import type { Complete, NeedsOpenHandler } from "../../lib/complete-props";
 import { useKitMessages } from "../../providers/kit-messages";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import { useCallback,
+import {
+  useCallback,
   useEffect,
   useId,
   useRef,
   useState,
   type CSSProperties,
-  type ReactNode, type ReactElement } from "react";
+  type ReactNode,
+  type ReactElement,
+} from "react";
 import { createPortal } from "react-dom";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";

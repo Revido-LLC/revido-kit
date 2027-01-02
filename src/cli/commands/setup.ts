@@ -206,13 +206,20 @@ const SCRIPT_NAME = "kit:check";
 
 type Scripts = Record<string, string>;
 
+/** `revido check` itself, and not a longer name or a comment about it. */
+const CALLS_CHECK = /(?:^|[\s/&|;("'])(?:revido|@revido\/kit(?:@\S+)?) check(?![\w:-])/;
+const callsScript = (script: string, name: string) => {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:\\b(?:npm|pnpm|yarn|bun)(?: run)?(?: -\\S+)*|\\b(?:run-s|run-p|npm-run-all|turbo)\\b[^&|;]*) ${escaped}(?![\\w:-])`).test(script);
+};
+
 /** The scripts that run when the app is built, with the ones they call by name. */
 function buildRuns(scripts: Scripts, name = "build", seen = new Set<string>()): boolean {
   if (seen.has(name)) return false;
   seen.add(name);
   return [`pre${name}`, name].some((each) => {
     const script = scripts[each] ?? "";
-    return script.includes(CHECK_SCRIPT) || Object.keys(scripts).some((other) => other !== each && new RegExp(`(?:npm|pnpm|yarn|bun)(?: run)? ${other.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w:-])`).test(script) && buildRuns(scripts, other, seen));
+    return CALLS_CHECK.test(script) || Object.keys(scripts).some((other) => other !== each && callsScript(script, other) && buildRuns(scripts, other, seen));
   });
 }
 
@@ -237,7 +244,7 @@ export function scriptStep(cwd: string): SetupStep | undefined {
     return undefined;
   }
   const scripts = pkg.scripts ?? {};
-  const hasCheck = Object.values(scripts).some((script) => script.includes(CHECK_SCRIPT));
+  const hasCheck = Object.values(scripts).some((script) => CALLS_CHECK.test(script));
   const isOwn = !hasCheck && scripts[SCRIPT_NAME] !== undefined;
   const gate = scripts.build !== undefined && !buildRuns(scripts) ? `${CHECK_SCRIPT} && ${scripts.build}` : undefined;
   if (gate === undefined && (hasCheck || isOwn)) return { summary: hasCheck ? "= The build already runs the check" : `= "${SCRIPT_NAME}" is a script of your own` };
@@ -254,7 +261,7 @@ export function scriptStep(cwd: string): SetupStep | undefined {
   return {
     edit: { file: "package.json", content, isNew: false },
     summary: [addsScript ? `+ "${SCRIPT_NAME}" script` : "", gate ? `+ the check in "build", so a screen that does not follow the Kit is not built` : ""].filter(Boolean).join(", "),
-    ...(gate ? { manual: `The build runs "${CHECK_SCRIPT}" first. In an app that has screens already, run "npx @revido/kit check --save" once and commit kit-baseline.json: that accepts what is there today and stops new findings.` } : {}),
+    ...(gate ? { manual: `The build runs "${CHECK_SCRIPT}" first, so ESLint and its plugins must be installed where you build, as TypeScript is. In an app that has screens already, run "npx @revido/kit check --save" once and commit kit-baseline.json: that accepts what is there today and stops new findings.` } : {}),
   };
 }
 

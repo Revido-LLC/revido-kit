@@ -3,12 +3,15 @@
 import type { Complete, NeedsOpenHandler } from "../../lib/complete-props";
 import { useKitMessages } from "../../providers/kit-messages";
 
-import { useContext,
+import {
+  useContext,
   useLayoutEffect,
   useState,
   type HTMLAttributes,
   type ReactNode,
-  type RefObject, type ReactElement } from "react";
+  type RefObject,
+  type ReactElement,
+} from "react";
 import {
   DialogTrigger as AriaDialogTrigger,
   Heading,

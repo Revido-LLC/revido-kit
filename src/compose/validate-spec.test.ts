@@ -119,6 +119,8 @@ describe("validateSpec", () => {
     expect(missing({ root: { type: "Switch", props: { children: "Send", isSelected: true }, on: { onChange: press } } })).toEqual([]);
     expect(missing({ root: { type: "TextField", props: { label: "Name", errorMessage: "Enter a name." } } })).toEqual(["elements.root.props.isInvalid"]);
     expect(missing({ root: { type: "Button", props: { children: "Save", disabledReason: "Not yet" } } })).toEqual(["elements.root.props.disabled"]);
+    expect(missing({ root: { type: "Button", props: { size: "icon" } } })).toEqual(["elements.root.props.aria-label"]);
+    expect(missing({ root: { type: "Button", props: { size: "icon", "aria-label": "Delete" } } })).toEqual([]);
     const table = { "aria-label": "People", columns: [{ accessorKey: "name", header: "Name" }] };
     expect(missing({ root: { type: "DataTable", props: { ...table, data: { $data: "people" } } } })).toEqual(["elements.root.props.emptyState"]);
     expect(missing({ root: { type: "DataTable", props: { ...table, data: [{ name: "Anna" }] } } })).toEqual([]);

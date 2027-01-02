@@ -11,6 +11,8 @@ export interface SpecParts {
   has: (name: string) => boolean;
   /** True for a list that is written out with rows in it, which can never be empty. */
   filled: (name: string) => boolean;
+  /** A button with the size of an icon. */
+  isIconOnly: boolean;
   /** The types of the elements below it. */
   inside: string[];
 }
@@ -21,7 +23,7 @@ export interface SpecParts {
  */
 export function missingNeeds(component: RuntimeManifestComponent, parts: SpecParts, path: string): SpecValidationError[] {
   const { name } = component;
-  const { has, filled, inside } = parts;
+  const { has, filled, isIconOnly, inside } = parts;
   const errors: SpecValidationError[] = [];
   const miss = (prop: string, message: string) => errors.push({ path: `${path}.props.${prop}`, code: "incomplete", message: `${name}: ${message}`, expected: prop });
   const some = (names: readonly string[]) => names.some(has);
@@ -30,7 +32,7 @@ export function missingNeeds(component: RuntimeManifestComponent, parts: SpecPar
   if ((NAMED_FIELDS.includes(name) || NAMED_GROUPS.includes(name)) && !some(NAMES)) miss(declares("label") ? "label" : "aria-label", "has no name. Add label, or aria-label when the words are already beside it. A placeholder is no name.");
   if (NAMED_BOXES.includes(name) && !some([...NAMES, "children"])) miss("children", "has no name. Put the words inside it, or add aria-label.");
   const title = (NAMED_SURFACES as Record<string, string>)[name];
-  if (title && !has("aria-label") && !inside.some((type) => /Title$|^RecordHeader$/.test(type))) miss("aria-label", `has no name. Put a ${title} in it, or add aria-label.`);
+  if (title && !some(["aria-label", "aria-labelledby"]) && !inside.some((type) => /Title$|^RecordHeader$/.test(type))) miss("aria-label", `has no name. Put a ${title} in it, or add aria-label.`);
 
   const list = (LISTS as Record<string, { empty: string; rows: string }>)[name];
   if (list && declares(list.empty) && has(list.rows) && !filled(list.rows) && !has(list.empty)) miss(list.empty, "says nothing helpful when there are no rows. Add an EmptyState that says what belongs here.");
@@ -40,6 +42,7 @@ export function missingNeeds(component: RuntimeManifestComponent, parts: SpecPar
   }
   if (SILENT_ERRORS.includes(name) && has("errorMessage") && ![...Object.keys(component.props.properties ?? {})].some((prop) => CAN_FAIL.test(prop) && has(prop))) miss("isInvalid", "shows errorMessage only while it is invalid. Add isInvalid.");
   if (name === "Button") {
+    if (isIconOnly && !some(["aria-label", "aria-labelledby", "title", "id"])) miss("aria-label", "has no name. An icon has no words: add aria-label with what the button does.");
     if (has("disabledReason") && !has("disabled")) miss("disabled", "shows disabledReason only while it is disabled. Add disabled.");
     if (some(["target", "download"]) && !(has("href") && has("reloadDocument"))) miss(has("href") ? "reloadDocument" : "href", "uses target and download only with href and reloadDocument.");
   }

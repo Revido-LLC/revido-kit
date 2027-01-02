@@ -8,7 +8,7 @@
  */
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { BASELINE_FILE, overBaseline, readBaseline, total, writeBaseline, type Baseline, type Excess } from "../check/baseline";
+import { BASELINE_FILE, knownRules, overBaseline, readBaseline, total, writeBaseline, type Baseline, type Excess } from "../check/baseline";
 import { lintApp, type Finding, type LintReport } from "../check/lint";
 import { CHECK_FAMILIES, CHECK_RULES, familyOf, type CheckFamilyId } from "../check/rules";
 import { scoreOf } from "../check/score";
@@ -38,7 +38,7 @@ export interface CheckResult {
   families: { id: CheckFamilyId; label: string; found: number; baseline: number; new: number }[];
   /** What the baseline does not allow. */
   over: Excess[];
-  /** Findings of rules that came with a newer Kit than the baseline. They do not fail until the baseline is saved again. */
+  /** Findings of rules that came with a newer Kit than the baseline, or got stricter in it. They do not fail until the baseline is saved again. */
   later: Excess[];
   findings: Finding[];
   unreadable: LintReport["unreadable"];
@@ -63,7 +63,7 @@ function saveBaseline(options: CheckOptions, report: LintReport, baseline: Basel
   if (options.paths.length) throw new Error("--save needs the whole app: run it without file names.");
   if (report.unreadable.length) return false;
   const known = new Set(baseline?.rules ?? []);
-  // A rule that came with a newer Kit starts with what is there today. Every other count may only go down.
+  // A rule that came with a newer Kit, or got stricter in it, starts with what is there today. Every other count may only go down.
   if (baseline && over.length) {
     io.err(`${BASELINE_FILE} was not saved: it can only get smaller. Fix the new findings first.`);
     return false;
@@ -105,7 +105,7 @@ function printReport(result: CheckResult, options: CheckOptions, baseline: Basel
     io.out("\nMore than the baseline allows:");
     for (const { file, rule, found: now, allowed } of result.over.slice(0, LISTED)) io.out(`  ${file}  ${rule}  ${now} found, ${allowed} allowed`);
   }
-  if (result.later.length) io.out(`\nNew rules since the baseline was saved: ${[...new Set(result.later.map(({ rule }) => rule))].join(", ")}, with ${count(result.later.reduce((sum, { found: now, allowed }) => sum + now - allowed, 0), "finding")}. They do not fail the check yet. Fix them, or run "revido check --save" to accept them and stop new ones. Add --all to see them.`);
+  if (result.later.length) io.out(`\nNew or stricter rules since the baseline was saved: ${[...new Set(result.later.map(({ rule }) => rule))].join(", ")}, with ${count(result.later.reduce((sum, { found: now, allowed }) => sum + now - allowed, 0), "finding")}. They do not fail the check yet. Fix them, or run "revido check --save" to accept them and stop new ones. Add --all to see them.`);
   if (result.setup.length) io.out(`\nSetup:\n${result.setup.map((hint) => `  ${hint}`).join("\n")}`);
 }
 
@@ -118,7 +118,7 @@ export async function checkProject(options: CheckOptions, io: CliIO): Promise<Ch
 
   const isGone = (file: string) => !existsSync(join(options.cwd, file));
   const excess = overBaseline(report.counts, baseline, isGone);
-  const known = new Set(baseline?.rules ?? CHECK_RULES.map(({ id }) => id));
+  const known = knownRules(baseline, CHECK_RULES);
   const over = excess.filter(({ rule }) => known.has(rule));
   const later = excess.filter(({ rule }) => !known.has(rule));
   const perRule = (entries: Excess[], id: CheckFamilyId) => entries.filter(({ rule }) => familyOf(rule) === id).reduce((sum, { found, allowed }) => sum + found - allowed, 0);

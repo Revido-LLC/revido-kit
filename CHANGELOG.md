@@ -14,10 +14,14 @@
 
   To upgrade: run `npx @revido/kit upgrade` on a clean git tree, which makes the repairs that have one answer. Then fix what your type check reports. Fix the lint findings that are left, or accept today's with `npx @revido/kit check --save`; when your CI runs ESLint itself, `upgrade` prints the command that accepts them there.
 
-  Three things that were right before need another form:
+  A `kit-baseline.json` from an earlier version takes in the new findings once, with the next `check --save`. The build needs ESLint and its plugins from now on, also in Docker.
+
+  Some things that were right before need another form:
 
   - A `<label>` around a `Checkbox` or `Switch`: put the words inside it, `<Checkbox>Billable</Checkbox>`.
+  - A field in a `<label>`, or in a labelled row of your own: give it a `label`, or the `id` or `aria-labelledby` that connects it with the words.
   - Hidden text in an icon button: use `aria-label`.
+  - A spread with a prop that the part does not have, such as `value` on a `Select`: take it out first. It did nothing.
   - One of two components in a variable, `const Picker = long ? ComboBox : Select`: TypeScript cannot join them. Write both elements, `long ? <ComboBox … /> : <Select … />`.
 
 ### Patch Changes

@@ -91,6 +91,24 @@ describe("check", { timeout: 60_000 }, () => {
     expect((await check(dir)).code).toBe(1);
   });
 
+  it("takes in once what a stricter rule finds, and then only gets smaller again", async () => {
+    const unnamed = 'import { Switch } from "@revido/kit";\nexport const A = () => <Switch />;\n';
+    const dir = app({ "src/main.tsx": MAIN, "src/a.tsx": 'import { Switch } from "@revido/kit";\nexport const A = () => <Switch>Send</Switch>;\n' });
+    await check(dir, "--save");
+    const path = join(dir, BASELINE_FILE);
+    const saved = JSON.parse(readFileSync(path, "utf8")) as { kit: string };
+    writeFileSync(join(dir, "src/a.tsx"), unnamed);
+    expect((await check(dir)).code).toBe(1);
+    writeFileSync(path, JSON.stringify({ ...saved, kit: "0.45.0" }));
+    const first = await check(dir);
+    expect(first.code).toBe(0);
+    expect(first.out).toContain("New or stricter rules since the baseline was saved: missing-name, with 1 finding.");
+    expect((await check(dir, "--save")).code).toBe(0);
+    writeFileSync(join(dir, "src/a.tsx"), unnamed.replace("<Switch />", "<><Switch /><Switch /></>"));
+    expect((await check(dir)).code).toBe(1);
+    expect((await check(dir, "--save")).err).toContain("can only get smaller");
+  });
+
   it("does not mind a moved file", async () => {
     const dir = app({ "src/main.tsx": MAIN, "src/bad.tsx": BAD });
     await check(dir, "--save");
@@ -108,7 +126,7 @@ describe("check", { timeout: 60_000 }, () => {
     // An update of the Kit does not turn an app's check red.
     const updated = await check(dir);
     expect(updated.code).toBe(0);
-    expect(updated.out).toContain("New rules since the baseline was saved: margin, with 1 finding.");
+    expect(updated.out).toContain("New or stricter rules since the baseline was saved: margin, with 1 finding.");
     expect((await check(dir, "--save")).code).toBe(0);
     expect(JSON.parse(readFileSync(path, "utf8")).files["src/bad.tsx"].margin).toBe(1);
     writeFileSync(join(dir, "src/worse.tsx"), BAD);
@@ -153,9 +171,9 @@ export default [
 
   it("asks for the reason of an exception, and leaves the findings that ESLint was told to accept", async () => {
     const line = "export const A = () => <button />;\n";
-    const silent = "// eslint-disable-next-line no-restricted-syntax\n";
+    const comment = "// eslint-disable-next-line no-restricted-syntax";
     const config = 'import parser from "@typescript-eslint/parser";\nimport { kitEslint } from "@revido/kit/eslint";\nexport default [{ files: ["**/*.tsx"], languageOptions: { parser, parserOptions: { ecmaFeatures: { jsx: true } } } }, ...kitEslint()];\n';
-    const dir = app({ "eslint.config.mjs": config, "src/main.tsx": MAIN, "src/a.tsx": silent + line, "src/b.tsx": silent.replace("\n", " -- the bare element is the point here\n") + line });
+    const dir = app({ "eslint.config.mjs": config, "src/main.tsx": MAIN, "src/a.tsx": `${comment}\n${line}`, "src/b.tsx": `${comment} -- the bare element is the point here\n${line}` });
     const found = await data(dir);
     expect(found.findings.map(({ file, rule }) => `${file} ${rule}`)).toEqual(["src/a.tsx silent-exception"]);
     expect(found.findings[0]!.message).toMatch(/^No reason: .* It says: /);

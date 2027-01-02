@@ -19,7 +19,8 @@ the rest of the app is `inert`, and Tab wraps inside it. Escape and the close
 button return focus to the opener.
 
 Floats inset from the viewport like the dashboard content panel (`--shell-inset`
-/ `--peek-inset`), with card radius and shadow — not flush full-bleed.
+/ `--peek-inset`), with dialog radius and shadow. With `--drawer-flush: 1`, for
+example only on phones, it goes from edge to edge: no gap, corners or border.
 Expanded mode keeps the same inset on all sides. Compose with PeekHeader /
 PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 

@@ -211,6 +211,37 @@ describe("Menu", () => {
     expect(screen.getByRole("menuitem", { name: "Move to" })).toHaveAttribute("aria-haspopup", "menu");
   });
 
+  it("keeps the submenu keys of the language where the reading direction is unknown, as in some versions of jsdom", () => {
+    const real = window.getComputedStyle.bind(window);
+    const unknown = vi.spyOn(window, "getComputedStyle").mockImplementation((...args) => new Proxy(real(...args), {
+      get(style, name) {
+        if (name === "direction") return "";
+        const value: unknown = Reflect.get(style, name, style);
+        return typeof value === "function" ? value.bind(style) : value;
+      },
+    }));
+    try {
+      render(
+        <MenuTrigger defaultOpen>
+          <Button>Open</Button>
+          <Menu>
+            <SubmenuTrigger>
+              <MenuItem id="move">Move to</MenuItem>
+              <Menu><MenuItem id="archive">Archive</MenuItem></Menu>
+            </SubmenuTrigger>
+          </Menu>
+        </MenuTrigger>,
+      );
+      const item = screen.getByRole("menuitem", { name: "Move to" });
+      fireEvent.keyDown(item, { key: "ArrowLeft" });
+      expect(screen.queryByRole("menuitem", { name: "Archive" })).toBeNull();
+      fireEvent.keyDown(item, { key: "ArrowRight" });
+      expect(screen.getByRole("menuitem", { name: "Archive" })).toBeInTheDocument();
+    } finally {
+      unknown.mockRestore();
+    }
+  });
+
   it("opens submenus beside their item, not below it (root menus keep bottom start)", () => {
     render(
       <MenuTrigger defaultOpen>

@@ -306,6 +306,7 @@
   --conversation-width: 36rem;
   --drawer-width-sm: clamp(340px, 35vw, 500px);
   --drawer-inset: var(--shell-inset, 0.75rem);
+  --drawer-flush: 0;
   --drawer-width-xs: 18rem;
   --peek-width-default: 480px;
   --drawer-width-md: clamp(420px, 40vw, 680px);

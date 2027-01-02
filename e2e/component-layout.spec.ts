@@ -11,6 +11,14 @@ test("cards in a kanban lane are 8px apart, in the lane or in a wrapper", async 
   expect(await gaps("Wrapped")).toEqual([8, 8]);
 });
 
+test("a kanban lane leaves room for the next one in a narrow board only", async ({ page }) => {
+  await open(page, "lanes");
+  const widths = await page.locator("[data-lanes]").evaluateAll((all) => Object.fromEntries(all.map((part) =>
+    [(part as HTMLElement).dataset.lanes, [...new Set(Array.from(part.querySelectorAll('[data-slot="kanban-column"]'), (lane) => lane.getBoundingClientRect().width))]])));
+  // 300px, without 24px of padding at both sides and 32px for the next lane.
+  expect(widths).toEqual({ wide: [320], narrow: [220], single: [320], own: [280], track: [320], inline: [320] });
+});
+
 for (const dir of ["ltr", "rtl"]) test(`a collapsible card keeps its count and chevron on the title's line, ${dir}`, async ({ page }) => {
   await open(page, "collapsible", `&dir=${dir}`);
   const cards = await page.locator('[data-slot="setup-checklist"], [data-slot="collapsible-card"]').evaluateAll((all) => all.map((card) => {
@@ -26,7 +34,8 @@ for (const dir of ["ltr", "rtl"]) test(`a collapsible card keeps its count and c
   expect(cards).toHaveLength(6);
   for (const card of cards) {
     expect(Math.abs(card.chevron), JSON.stringify(card)).toBeLessThan(0.6);
-    expect(card.toEnd).toBe(25);
+    // The button reaches 8px past the inset, so its arrow stands on it.
+    expect(card.toEnd).toBe(17);
     // Only a badge that leaves the title no room goes under it.
     if (card.width === 240 && card.slot === "collapsible-card") expect(card.below).toBe(true);
     else expect(Math.abs(card.summary), JSON.stringify(card)).toBeLessThan(0.6);
@@ -158,4 +167,68 @@ test("a palette is as wide as asked, with its preview only on wide screens", asy
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(preview).toBeHidden();
+});
+
+test.describe("on a phone", () => {
+  test.use(phone);
+
+  test("a page action answers over 44px, and its row takes no more room", async ({ page }) => {
+    await open(page, "header");
+    const button = page.getByRole("button", { name: "New project" });
+    await expect(button).toBeVisible();
+    const found = await button.evaluate((button) => {
+      const box = button.getBoundingClientRect(), x = box.left + box.width / 2;
+      const hits = (y: number) => button.contains(document.elementFromPoint(x, y)) || document.elementFromPoint(x, y) === button;
+      const header = button.closest('[data-slot="page-header"]')!.getBoundingClientRect();
+      const reach = (44 - box.height) / 2 - 1;
+      return { above: hits(box.top - reach), below: hits(box.bottom + reach), under: header.bottom - box.bottom };
+    });
+    expect(found).toEqual({ above: true, below: true, under: 8 });
+  });
+
+  for (const name of ["drawer", "sheet"]) for (const flush of [false, true]) test(`a ${name} ${flush ? "with --drawer-flush goes from edge to edge" : "floats"}`, async ({ page }) => {
+    await open(page, name, flush ? "&flush=1" : "");
+    const panel = page.locator('[data-slot="peek"], [data-slot="sheet-panel"]');
+    const look = () => panel.evaluate((panel) => { const box = panel.getBoundingClientRect(), style = getComputedStyle(panel); return [box.top, window.innerWidth - box.right, window.innerHeight - box.bottom, parseFloat(style.borderTopLeftRadius) > 0, style.borderTopWidth]; });
+    await expect.poll(look).toEqual(flush ? [0, 0, 0, false, "0px"] : [12, 12, 12, true, "1px"]);
+    if (name === "drawer") expect((await panel.boundingBox())!.width).toBe(flush ? 390 : 366);
+  });
+
+  test("an inset of 0px keeps the corners, a class keeps its padding, and a bottom sheet is never flush", async ({ page }) => {
+    const style = () => page.locator('[data-slot="sheet-panel"]').evaluate((panel) => { const style = getComputedStyle(panel); return [panel.getBoundingClientRect().top, parseFloat(style.borderTopLeftRadius) > 0, style.borderTopWidth, style.paddingTop, style.paddingBottom]; });
+    await open(page, "sheet", "&edge=1&padded=1");
+    await expect.poll(style).toEqual([0, true, "1px", "24px", "24px"]);
+    await open(page, "sheet", "&flush=1&padded=1");
+    await expect.poll(style).toEqual([0, false, "0px", "24px", "24px"]);
+    await open(page, "bottom", "&flush=1");
+    await expect.poll(async () => (await style()).slice(1, 3)).toEqual([true, "1px"]);
+  });
+
+  test("a calendar fills its place", async ({ page }) => {
+    await open(page, "calendar");
+    const grid = page.getByRole("grid");
+    await expect(grid).toBeVisible();
+    expect((await grid.boundingBox())!.width).toBe((await page.getByTestId("place").boundingBox())!.width);
+  });
+
+  test("the label of a group stands closer to its options than they do to each other, and not on them", async ({ page }) => {
+    await open(page, "groups");
+    for (const [role, first, second] of [["radiogroup", "Small", "Large"], ["group", "Monday", "Tuesday"]] as const) {
+      const group = page.getByRole(role);
+      const box = async (text: string) => (await group.getByText(text, { exact: true }).boundingBox())!;
+      const [label, one, two] = [await box(role === "radiogroup" ? "Plan" : "Days"), await box(first), await box(second)];
+      const toFirst = one.y - label.y - label.height, between = two.y - one.y - one.height;
+      expect(toFirst).toBeGreaterThanOrEqual(14);
+      expect(between - toFirst).toBeGreaterThan(4);
+    }
+  });
+
+  test("a sign-in page can start at the top, with its footer at the bottom", async ({ page }) => {
+    await open(page, "signin");
+    expect((await page.getByRole("heading", { name: "Sign in" }).boundingBox())!.y).toBeLessThan(80);
+    const footer = (await page.locator('[data-slot="auth-layout-footer"]').boundingBox())!;
+    const layout = (await page.locator('[data-slot="auth-layout"]').boundingBox())!;
+    expect(layout.height).toBe(844);
+    expect(footer.y + footer.height).toBeCloseTo(layout.y + layout.height - 16, 0);
+  });
 });

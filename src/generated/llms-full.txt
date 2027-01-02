@@ -19,7 +19,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 ## Find a component
 
 - `npx @revido/kit find <words>` searches the installed Kit; `npx @revido/kit docs <Component>` prints its page. Both read the version in node_modules.
-- `npx @revido/kit init` sets up an app: the package, stylesheet, lint rules, provider and check script. `npx @revido/kit check` scores how far the app uses the Kit, lists each place that does not with its fix, and fails on new ones.
+- `npx @revido/kit init --yes` sets up an app: the package, stylesheet, lint rules, provider and check script. `npx @revido/kit check` scores how far the app uses the Kit, lists each place that does not with its fix, and fails on new ones.
 - `@revido/kit/skill/references/components.md` lists when to use, and when not to use, every component.
 
 ## Tokens
@@ -4855,10 +4855,11 @@ authentication in the app. Use Page inside an authenticated app shell.
 | `aside` | `ReactNode` |  | Optional supporting content, visible beside the form on wide screens. Only with the `split` layout. |
 | `description` | `ReactNode` |  | Explain the current step, rather than repeating general product copy. |
 | `eyebrow` | `ReactNode` |  | Short context above the heading, such as “Get started”. |
-| `footer` | `ReactNode` |  | Optional reassurance or legal links below the content. |
+| `footer` | `ReactNode` |  | Optional reassurance or legal links below the content. Stays at the bottom of a layout that is as high as the screen: `className="min-h-dvh"`. |
 | `header` | `ReactNode` |  | Product identity and utilities, such as a theme switch. |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding the layout inside another page. An embedded layout is a plain div; keep it inside that page's main. |
 | `layout` | `"split" \| "centered"` | `"split"` | `split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle at every width, for a short form without an `aside`. |
+| `verticalAlign` | `"center" \| "top"` | `"center"` | Where the title and content stand when the layout is higher than they are, as with `className="min-h-dvh"`. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -4986,13 +4987,22 @@ Usage fragment · Supply the application values shown below.
       "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
       "default": "split"
     },
+    "verticalAlign": {
+      "type": "string",
+      "enum": [
+        "center",
+        "top"
+      ],
+      "description": "Where the title and content stand when the layout is higher than they are, as with `className=\"min-h-dvh\"`.",
+      "default": "center"
+    },
     "aside": {
       "x-kit": "node",
       "description": "Optional supporting content, visible beside the form on wide screens. Only with the `split` layout."
     },
     "footer": {
       "x-kit": "node",
-      "description": "Optional reassurance or legal links below the content."
+      "description": "Optional reassurance or legal links below the content. Stays at the bottom of a layout that is as high as the screen: `className=\"min-h-dvh\"`."
     },
     "children": {
       "x-kit": "node"
@@ -6343,10 +6353,10 @@ export function Example() {
     <Breakdown
       aria-label="Order total"
       lines={[
-        { id: "price", label: "Price", value: "€ 100.00" },
-        { id: "vat", label: "VAT", value: "€ 21.00", operator: "plus" },
+        { id: "price", label: "Price", value: "€100.00" },
+        { id: "vat", label: "VAT", value: "€21.00", operator: "plus" },
       ]}
-      result={{ id: "total", label: "Total", value: "€ 121.00" }}
+      result={{ id: "total", label: "Total", value: "€121.00" }}
     />
   );
 }
@@ -8181,7 +8191,7 @@ Usage fragment · Supply the application values shown below.
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <span className="text-2xl font-semibold tabular-nums">€62,000</span>
       <Badge variant="soft" tone="success">+12% vs last month</Badge>
     </div>
     <div className="flex items-center justify-between">
@@ -8483,7 +8493,7 @@ Usage fragment · Supply the application values shown below.
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <span className="text-2xl font-semibold tabular-nums">€62,000</span>
       <Badge variant="soft" tone="success">+12% vs last month</Badge>
     </div>
     <div className="flex items-center justify-between">
@@ -8620,7 +8630,7 @@ Usage fragment · Supply the application values shown below.
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <span className="text-2xl font-semibold tabular-nums">€62,000</span>
       <Badge variant="soft" tone="success">+12% vs last month</Badge>
     </div>
     <div className="flex items-center justify-between">
@@ -8758,7 +8768,7 @@ Usage fragment · Supply the application values shown below.
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <span className="text-2xl font-semibold tabular-nums">€62,000</span>
       <Badge variant="soft" tone="success">+12% vs last month</Badge>
     </div>
     <div className="flex items-center justify-between">
@@ -8897,7 +8907,7 @@ Usage fragment · Supply the application values shown below.
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <span className="text-2xl font-semibold tabular-nums">€62,000</span>
       <Badge variant="soft" tone="success">+12% vs last month</Badge>
     </div>
     <div className="flex items-center justify-between">
@@ -9033,7 +9043,7 @@ Usage fragment · Supply the application values shown below.
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <span className="text-2xl font-semibold tabular-nums">€62,000</span>
       <Badge variant="soft" tone="success">+12% vs last month</Badge>
     </div>
     <div className="flex items-center justify-between">
@@ -9189,7 +9199,7 @@ Usage fragment · Supply the application values shown below.
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <span className="text-2xl font-semibold tabular-nums">€62,000</span>
       <Badge variant="soft" tone="success">+12% vs last month</Badge>
     </div>
     <div className="flex items-center justify-between">
@@ -39626,8 +39636,9 @@ Usage fragment · Supply the application values shown below.
 
 A status lane with a labelled header and independently scrolling body.
 Width is the --kanban-column-width token, defaulting to 80 spacing units
-(320px in the Kit theme). Override the token for a whole board, not each
-column's width utility. App drag/drop refs and state are optional.
+(320px in the Kit theme). Directly in a board that is narrower than that, as on a
+small phone, it is less, so the edge of the next lane shows; a width of your own
+stays as it is. Override the token for a whole board, not each column's width utility. App drag/drop refs and state are optional.
 
 ## When to use
 
@@ -46713,7 +46724,7 @@ Shows compact and comfortable with MessagePreview. Use it for review a prepared 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MessagePreview text="Prepared reply" supporting="Service: € 208.00" onOpen={open} openLabel="Edit reply" actions={<Button onPress={send}>Send</Button>} />
+<MessagePreview text="Prepared reply" supporting="Service: €208.00" onOpen={open} openLabel="Edit reply" actions={<Button onPress={send}>Send</Button>} />
 ```
 
 ### Pending and failure
@@ -51843,7 +51854,8 @@ the rest of the app is `inert`, and Tab wraps inside it. Escape and the close
 button return focus to the opener.
 
 Floats inset from the viewport like the dashboard content panel (`--shell-inset`
-/ `--peek-inset`), with card radius and shadow — not flush full-bleed.
+/ `--peek-inset`), with dialog radius and shadow. With `--drawer-flush: 1`, for
+example only on phones, it goes from edge to edge: no gap, corners or border.
 Expanded mode keeps the same inset on all sides. Compose with PeekHeader /
 PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 
@@ -69551,6 +69563,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
 - `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
+- `--drawer-flush` — 0 or 1. 1 lets the drawers at the side (Sheet, Peek, RecordDrawer) go from edge to edge of the screen, without gap, corners and border; 0 floats them. For phones only, set it in a media query. (0)
 - `z-overlay`
 
 ## Related
@@ -69769,6 +69782,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
 - `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
+- `--drawer-flush` — 0 or 1. 1 lets the drawers at the side (Sheet, Peek, RecordDrawer) go from edge to edge of the screen, without gap, corners and border; 0 floats them. For phones only, set it in a media query. (0)
 - `z-overlay`
 
 ## Related
@@ -69901,6 +69915,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
 - `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
+- `--drawer-flush` — 0 or 1. 1 lets the drawers at the side (Sheet, Peek, RecordDrawer) go from edge to edge of the screen, without gap, corners and border; 0 floats them. For phones only, set it in a media query. (0)
 - `z-overlay`
 
 ## Related
@@ -70187,6 +70202,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
 - `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
+- `--drawer-flush` — 0 or 1. 1 lets the drawers at the side (Sheet, Peek, RecordDrawer) go from edge to edge of the screen, without gap, corners and border; 0 floats them. For phones only, set it in a media query. (0)
 - `z-overlay`
 
 ## Related
@@ -70297,6 +70313,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
 - `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
+- `--drawer-flush` — 0 or 1. 1 lets the drawers at the side (Sheet, Peek, RecordDrawer) go from edge to edge of the screen, without gap, corners and border; 0 floats them. For phones only, set it in a media query. (0)
 - `z-overlay`
 
 ## Related
@@ -70407,6 +70424,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
 - `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
+- `--drawer-flush` — 0 or 1. 1 lets the drawers at the side (Sheet, Peek, RecordDrawer) go from edge to edge of the screen, without gap, corners and border; 0 floats them. For phones only, set it in a media query. (0)
 - `z-overlay`
 
 ## Related
@@ -70519,6 +70537,7 @@ Usage fragment · Supply the application values shown below.
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
 - `--drawer-inset` — Gap between a floating drawer (Sheet, Peek) and the viewport edge; follows the app shell inset when one is set, or the theme's frame.inset. (var(--shell-inset, 0.75rem))
+- `--drawer-flush` — 0 or 1. 1 lets the drawers at the side (Sheet, Peek, RecordDrawer) go from edge to edge of the screen, without gap, corners and border; 0 floats them. For phones only, set it in a media query. (0)
 - `z-overlay`
 
 ## Related
@@ -74124,7 +74143,7 @@ A number stays whole: it gets smaller where the card has no room for it at full 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<StatCard label="Revenue" value="€1.284.500,00" />
+<StatCard label="Revenue" value="€1,284,500.00" />
 ```
 
 ### Aligned footer actions

@@ -1,5 +1,23 @@
 # @revido/kit
 
+## 0.45.0
+
+### Minor Changes
+
+- `AuthLayout` takes `verticalAlign="top"`: the title and content start at the top instead of in the middle. With `className="min-h-dvh"` the `footer` stays at the bottom of the screen.
+- Drawers can fill a phone from edge to edge. With `--drawer-flush: 1` a `Sheet` at the side, `Peek` and `RecordDrawer` have no gap, corners or border, and the room for a notch is inside. For phones only, after the Kit's styles: `@media (width < 40rem) { :root { --drawer-flush: 1 } }`. Without it they float as before.
+
+### Patch Changes
+
+- On touch screens the actions of a `PageHeader` answer over their full 44px; the row cut that off at 32px. The row is 44px high there.
+- A `Calendar` of one month fills its place on a phone without a `w-full` of your own, as `RangeCalendar` does.
+- On touch screens the label of a `RadioGroup` and `CheckboxGroup` stands further from the first option, in step with the room between the options.
+- `SetupChecklist`: the text, chips and phone button of a step start under its title, not under its icon.
+- `CollapsibleCard`: the arrow stands on the card's edge.
+- `KanbanColumn` is less wide in a narrow board, as on a small phone, so the next lane shows; a `--kanban-column-width` of your own stays as it is.
+- `Menu`: the arrow keys open and close a submenu again in tests where the DOM gives no reading direction.
+- The docs for agents and the hints of `revido check` name `init --yes`.
+
 ## 0.44.0
 
 ### Minor Changes

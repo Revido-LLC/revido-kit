@@ -51,7 +51,7 @@ uses `/examples/record-drawer`. Server tools use
 
 `npx @revido/kit init` does the steps below in one go: the stylesheet, the [lint rules](#lint), the provider
 and a script for [`revido check`](#check). In an app without the Kit it first adds the package, with the app's own
-package manager. It shows every change before it writes, leaves what is there alone, and tells you what to do by hand when a file is too unusual to change. Run it again after an update.
+package manager. It shows every change before it writes, leaves what is there alone, and tells you what to do by hand when a file is too unusual to change. Run it again after an update. Without a terminal, for an agent or in CI, add `--yes`: there is nobody to confirm the changes.
 
 **1. CSS** — once, in your global stylesheet:
 

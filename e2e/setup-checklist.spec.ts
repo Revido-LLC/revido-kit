@@ -15,6 +15,27 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1280]) {
       if (width < 640) expect(step).toMatchObject({ under: true, text: step.row });
       else expect(step.beside).toBe(true);
     }
+    // One line down the start of each step for all its text, and one down the end for the arrow and the badges.
+    const lines = await page.locator('[data-slot="setup-checklist"][data-expanded="true"]').evaluateAll((cards) => cards.map((card) => {
+      const edge = card.querySelector("ol")!.getBoundingClientRect();
+      const arrow = card.querySelector('[data-slot="card-action"] path')!.getBoundingClientRect();
+      return {
+        arrow: Math.abs(edge.right - arrow.right),
+        steps: Array.from(card.querySelectorAll('[data-slot="setup-checklist-step"]'), (step) => {
+          const text = Array.from(step.querySelector('[data-slot="setup-checklist-step-text"]')!.children, (child) => child.getBoundingClientRect().left);
+          const button = step.querySelector(':scope > :last-child > [data-slot="button"]')?.getBoundingClientRect();
+          return { text: new Set(text.map(Math.round)).size, button: button && window.innerWidth < 640 ? Math.abs(button.left - text[0]!) : 0 };
+        }),
+      };
+    }));
+    expect(lines.length).toBeGreaterThan(0);
+    for (const line of lines) {
+      expect(line.arrow).toBeLessThan(1.5);
+      for (const step of line.steps) {
+        expect(step.text).toBe(1);
+        expect(step.button).toBeLessThan(0.6);
+      }
+    }
     // Labels longer than the row wrap.
     await page.locator('[data-slot="setup-checklist-step"][data-done="false"]').first().evaluate((step) => {
       const replaceText = (root: Element, text: string) => { (document.createTreeWalker(root, NodeFilter.SHOW_TEXT).nextNode() as Text).data = text; };

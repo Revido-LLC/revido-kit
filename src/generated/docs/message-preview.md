@@ -67,7 +67,7 @@ Shows compact and comfortable with MessagePreview. Use it for review a prepared 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<MessagePreview text="Prepared reply" supporting="Service: € 208.00" onOpen={open} openLabel="Edit reply" actions={<Button onPress={send}>Send</Button>} />
+<MessagePreview text="Prepared reply" supporting="Service: €208.00" onOpen={open} openLabel="Edit reply" actions={<Button onPress={send}>Send</Button>} />
 ```
 
 ### Pending and failure

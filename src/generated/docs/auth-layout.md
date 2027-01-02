@@ -34,10 +34,11 @@ authentication in the app. Use Page inside an authenticated app shell.
 | `aside` | `ReactNode` |  | Optional supporting content, visible beside the form on wide screens. Only with the `split` layout. |
 | `description` | `ReactNode` |  | Explain the current step, rather than repeating general product copy. |
 | `eyebrow` | `ReactNode` |  | Short context above the heading, such as “Get started”. |
-| `footer` | `ReactNode` |  | Optional reassurance or legal links below the content. |
+| `footer` | `ReactNode` |  | Optional reassurance or legal links below the content. Stays at the bottom of a layout that is as high as the screen: `className="min-h-dvh"`. |
 | `header` | `ReactNode` |  | Product identity and utilities, such as a theme switch. |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Title level. Use 2–6 when embedding the layout inside another page. An embedded layout is a plain div; keep it inside that page's main. |
 | `layout` | `"split" \| "centered"` | `"split"` | `split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle at every width, for a short form without an `aside`. |
+| `verticalAlign` | `"center" \| "top"` | `"center"` | Where the title and content stand when the layout is higher than they are, as with `className="min-h-dvh"`. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Space with parent gaps, not margins. Use props for colour, type, spacing, size and shape. |
 
@@ -165,13 +166,22 @@ Usage fragment · Supply the application values shown below.
       "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
       "default": "split"
     },
+    "verticalAlign": {
+      "type": "string",
+      "enum": [
+        "center",
+        "top"
+      ],
+      "description": "Where the title and content stand when the layout is higher than they are, as with `className=\"min-h-dvh\"`.",
+      "default": "center"
+    },
     "aside": {
       "x-kit": "node",
       "description": "Optional supporting content, visible beside the form on wide screens. Only with the `split` layout."
     },
     "footer": {
       "x-kit": "node",
-      "description": "Optional reassurance or legal links below the content."
+      "description": "Optional reassurance or legal links below the content. Stays at the bottom of a layout that is as high as the screen: `className=\"min-h-dvh\"`."
     },
     "children": {
       "x-kit": "node"

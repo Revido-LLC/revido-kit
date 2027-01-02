@@ -50,9 +50,9 @@ const LISTED = 40;
 
 function setupHints(cwd: string, report: LintReport, isWhole: boolean): string[] {
   const hints: string[] = [];
-  if (isWhole && !hasKitStyles(cwd)) hints.push('No stylesheet imports both Tailwind and "@revido/kit/css". Run: npx @revido/kit init');
+  if (isWhole && !hasKitStyles(cwd)) hints.push('No stylesheet imports both Tailwind and "@revido/kit/css". Run: npx @revido/kit init --yes');
   if (isWhole && !report.hasProvider) hints.push("No KitProvider found. Put one around the app, so links, dates and messages follow your router and language.");
-  if (!report.isConfigured) hints.push("Your ESLint config does not load the Kit's rules, so editors and agents do not see these findings. Run: npx @revido/kit init");
+  if (!report.isConfigured) hints.push("Your ESLint config does not load the Kit's rules, so editors and agents do not see these findings. Run: npx @revido/kit init --yes");
   if (report.isConfigured && report.inactive.length) hints.push(`Not checked, because your ESLint config turns them off or replaces them: ${report.inactive.join(", ")}.`);
   return hints;
 }

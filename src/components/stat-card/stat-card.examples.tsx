@@ -84,11 +84,11 @@ export const { meta, examples } = defineExamples(
       description: "A number stays whole: it gets smaller where the card has no room for it at full size.",
       render: () => (
         <div className="flex max-w-full flex-wrap items-start gap-3">
-          <StatCard className="w-(--size-step-60)" label="Revenue" value="€1.284.500,00" />
-          <StatCard className="w-(--size-step-40)" label="Revenue" value="€1.284.500,00" />
+          <StatCard className="w-(--size-step-60)" label="Revenue" value="€1,284,500.00" />
+          <StatCard className="w-(--size-step-40)" label="Revenue" value="€1,284,500.00" />
         </div>
       ),
-      code: `<StatCard label="Revenue" value="€1.284.500,00" />`,
+      code: `<StatCard label="Revenue" value="€1,284,500.00" />`,
     },
     {
       name: "Aligned footer actions",

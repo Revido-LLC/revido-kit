@@ -50,6 +50,28 @@
   --safe-bottom: max(0px, env(safe-area-inset-bottom, 0px) - var(--keyboard));
 }
 
+/*
+ * The place and look of a panel that floats --panel-inset from the edges of the screen, and further in where a notch or
+ * home bar is. Only variables: the panel names the ones it uses, so classes of an app still win. Goes with `screen-insets`.
+ * With --drawer-flush 1 the panel fills the screen from edge to edge: --panel-open is then 0 instead of very large, which
+ * takes away the gap, the corners and the line, and the room for the notch is inside the panel instead of around it.
+ */
+@utility panel-insets {
+  --panel-inset: var(--drawer-inset);
+  --panel-open: calc((1 - var(--drawer-flush, 0)) * 9999px);
+  --panel-gap: min(var(--panel-inset), var(--panel-open));
+  --panel-top: min(max(var(--panel-inset), var(--safe-top)), var(--panel-open));
+  --panel-right: min(max(var(--panel-inset), var(--safe-right)), var(--panel-open));
+  --panel-bottom: min(max(var(--panel-inset), var(--safe-bottom)), var(--panel-open));
+  --panel-left: min(max(var(--panel-inset), var(--safe-left)), var(--panel-open));
+  --panel-pad-top: max(0px, var(--safe-top) - var(--panel-open));
+  --panel-pad-right: max(0px, var(--safe-right) - var(--panel-open));
+  --panel-pad-bottom: max(0px, var(--safe-bottom) - var(--panel-open));
+  --panel-pad-left: max(0px, var(--safe-left) - var(--panel-open));
+  --panel-radius: min(var(--radius-dialog), var(--panel-open));
+  --panel-line: min(1px, var(--panel-open));
+}
+
 /* Both fades are 0 until something sets them, so the mask alone hides nothing. */
 @utility scroll-fade-x {
   mask-image: linear-gradient(

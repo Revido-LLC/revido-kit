@@ -17,7 +17,7 @@
     {
       "path": "components/dialog-trigger.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-trigger\nimport { DialogTrigger, Button, Dialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">…</Dialog>\n    </DialogTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-trigger\nimport { DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">\n        <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n        <DialogBody>…</DialogBody>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
     }
   ],
   "meta": {

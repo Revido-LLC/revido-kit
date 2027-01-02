@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type ReactElement } from "react";
 import {
   FieldError,
   Group,
@@ -12,6 +12,7 @@ import {
   type TextFieldProps as AriaTextFieldProps,
   type ValidationResult,
 } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { FieldTouchArea } from "../../lib/field-touch-area";
 import { controlInputVariants, controlMultilineVariants, fieldInputTouch, type ControlShape, type ControlSize, type ControlVariant } from "../../lib/control-styles";
@@ -71,6 +72,7 @@ function focusSiblingInput(event: MouseEvent<HTMLElement>) {
  * Use it for new forms. Use the bare Input only when an existing form library
  * owns the label and error rendering.
  */
+export function TextField<P extends TextFieldProps>(props: Complete<P, TextFieldProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement | null;
 export function TextField({
   label,
   hideRequiredMark = false,

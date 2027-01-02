@@ -22471,7 +22471,10 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <DialogTrigger>
   <Button variant="outline">Open</Button>
-  <Dialog size="lg">…</Dialog>
+  <Dialog size="lg">
+    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>
+    <DialogBody>…</DialogBody>
+  </Dialog>
 </DialogTrigger>
 ```
 
@@ -22722,16 +22725,20 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Layered preview
+### Sizes
 
 Shows DialogBody in the Dialog pattern. Use it when composing that part of Dialog.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">
-  <DialogBody>{image}</DialogBody>
-</Dialog>
+<DialogTrigger>
+  <Button variant="outline">Open</Button>
+  <Dialog size="lg">
+    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>
+    <DialogBody>…</DialogBody>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -22782,6 +22789,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `dialog-body/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
 - `dialog-body/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props
@@ -23349,7 +23357,7 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Invoice details
+### Sizes
 
 Shows DialogHeader in the Dialog pattern. Use it when composing that part of Dialog.
 
@@ -23357,16 +23365,10 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger>
-  <Button variant="outline">View invoice</Button>
-  <Dialog>
-    <DialogHeader>
-      <DialogTitle>Invoice INV-204</DialogTitle>
-      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
-    </DialogHeader>
-    <DialogBody>Design work, due on October 31.</DialogBody>
-    <DialogFooter>
-      <DialogClose>Close</DialogClose>
-    </DialogFooter>
+  <Button variant="outline">Open</Button>
+  <Dialog size="lg">
+    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>
+    <DialogBody>…</DialogBody>
   </Dialog>
 </DialogTrigger>
 ```
@@ -23419,6 +23421,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `dialog-header/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
 - `dialog-header/invoice-details` — Compose these parts when people read a record and then return to the page.
 - `dialog-header/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
@@ -23465,7 +23468,7 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Invoice details
+### Sizes
 
 Shows DialogTitle in the Dialog pattern. Use it when composing that part of Dialog.
 
@@ -23473,16 +23476,10 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger>
-  <Button variant="outline">View invoice</Button>
-  <Dialog>
-    <DialogHeader>
-      <DialogTitle>Invoice INV-204</DialogTitle>
-      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
-    </DialogHeader>
-    <DialogBody>Design work, due on October 31.</DialogBody>
-    <DialogFooter>
-      <DialogClose>Close</DialogClose>
-    </DialogFooter>
+  <Button variant="outline">Open</Button>
+  <Dialog size="lg">
+    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>
+    <DialogBody>…</DialogBody>
   </Dialog>
 </DialogTrigger>
 ```
@@ -23536,6 +23533,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `dialog-title/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
 - `dialog-title/invoice-details` — Compose these parts when people read a record and then return to the page.
 - `dialog-title/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 
@@ -23591,7 +23589,10 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <DialogTrigger>
   <Button variant="outline">Open</Button>
-  <Dialog size="lg">…</Dialog>
+  <Dialog size="lg">
+    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>
+    <DialogBody>…</DialogBody>
+  </Dialog>
 </DialogTrigger>
 ```
 
@@ -69496,7 +69497,10 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <DialogTrigger>
   <Button variant="outline">Filters</Button>
-  <Sheet side="left" size="sm">…</Sheet>
+  <Sheet side="left" size="sm">
+    <SheetHeader><SheetTitle>Filters</SheetTitle></SheetHeader>
+    <SheetBody>…</SheetBody>
+  </Sheet>
 </DialogTrigger>
 ```
 
@@ -69824,6 +69828,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `sheet-body/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
+- `sheet-body/sides` — Right is the default; bottom suits mobile-first flows.
 - `sheet-body/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
 - `sheet-body/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
@@ -70466,6 +70471,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `sheet-header/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
+- `sheet-header/sides` — Right is the default; bottom suits mobile-first flows.
 - `sheet-header/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
 - `sheet-header/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 
@@ -70580,6 +70586,7 @@ Usage fragment · Supply the application values shown below.
 ## Candidates
 
 - `sheet-title/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
+- `sheet-title/sides` — Right is the default; bottom suits mobile-first flows.
 - `sheet-title/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
 - `sheet-title/open-in-the-page` — `inline` draws the sheet where you write it, as high as its place, for docs, previews and tests. It covers nothing.
 

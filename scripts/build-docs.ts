@@ -28,6 +28,7 @@ import type { Control, Example, ExamplesMeta } from "../src/lib/examples";
 import { classNameDescription } from "./class-name-doc";
 import { memberComparator, sortPropsBySource, sortUnionText, sourceDeclarations } from "./manifest/source-order";
 import { literalValue, propsToJsonSchema, throwsText, type PropsSchemaResult } from "./manifest/props-schema";
+import { componentSignature, withBody } from "./manifest/component-signature";
 import { buildManifest, renderCatalogs } from "./manifest/build-manifest";
 import { loadActionDeclarations } from "./manifest/action-declarations";
 import { toAgentManifest, toRuntimeManifest } from "./manifest/small-manifests";
@@ -242,7 +243,7 @@ function cleanType(text: string, optional: boolean): string {
 function sourceDefaults(decl: ts.Declaration): Map<string, string> {
   const defaults = new Map<string, string>();
   let fn: ts.SignatureDeclaration | undefined;
-  if (ts.isFunctionDeclaration(decl)) fn = decl;
+  if (ts.isFunctionDeclaration(decl)) fn = withBody(decl);
   else if (ts.isVariableDeclaration(decl) && decl.initializer) {
     const init = decl.initializer;
     if (ts.isArrowFunction(init) || ts.isFunctionExpression(init)) fn = init;
@@ -320,7 +321,7 @@ export function extractComponentTypes(names: string[], onExpansion?: (component:
     if (!decl) continue;
     const isTypeOnly = !(symbol.flags & ts.SymbolFlags.Value);
     const type = isTypeOnly ? checker.getDeclaredTypeOfSymbol(symbol) : checker.getTypeOfSymbolAtLocation(symbol, decl);
-    const signature = type.getCallSignatures()[0];
+    const signature = componentSignature(symbol, type, checker);
     const param = signature?.getParameters()[0];
     const props: PropDoc[] = [];
     const propsType = param ? checker.getTypeOfSymbolAtLocation(param, decl) : isTypeOnly ? type : undefined;

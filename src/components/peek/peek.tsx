@@ -1,5 +1,6 @@
 "use client";
 
+import type { Complete, NeedsOpenHandler } from "../../lib/complete-props";
 import { useKitMessages } from "../../providers/kit-messages";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -11,6 +12,7 @@ import {
   useState,
   type CSSProperties,
   type ReactNode,
+  type ReactElement,
 } from "react";
 import { createPortal } from "react-dom";
 import { OverlayTriggerStateContext } from "react-aria-components";
@@ -114,6 +116,7 @@ const PEEK_INTERACTIVE_TARGETS =
  * Expanded mode keeps the same inset on all sides. Compose with PeekHeader /
  * PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
  */
+export function Peek<P extends PeekProps>(props: Pick<PeekProps, "children"> & Complete<P, PeekProps, NeedsOpenHandler<P>>): ReactElement | null;
 export function Peek({
   children,
   isOpen,

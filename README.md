@@ -246,14 +246,18 @@ An app that already has findings starts with a baseline, and gets better from th
 
 1. `npx @revido/kit check --save` writes today's findings to `kit-baseline.json`. Commit it.
 2. From then on only findings above the baseline fail the check, per file and per rule.
-3. After fixing or deleting some, run `--save` again. The baseline can only get smaller, except for a rule that came with a newer Kit:
+3. After fixing or deleting some, run `--save` again. The baseline can only get smaller, except for a rule that came with a newer Kit or got stricter in it:
    its findings are listed but do not fail the check until the next `--save` takes them in.
 
-Run it in CI next to your tests; it exits with 1 when something new came in:
+`npx @revido/kit init` puts it in front of your `build` script, so an app with a new finding is not built, by people, by agents or
+in a deploy. ESLint and its plugins have to be installed where you build, as TypeScript is. By hand:
 
-```yaml
-- run: npx @revido/kit check
+```json
+"build": "revido check && next build"
 ```
+
+An exception needs its reason. `{/* eslint-disable-next-line revido-kit/no-own-part -- the client sends this date as text */}` is fine;
+the same comment without the words after `--` is a finding of its own.
 
 `npx @revido/kit check src/billing` checks one folder or file, `--all` lists every finding and `--json` prints the result as data.
 
@@ -265,6 +269,10 @@ with an equal prop becomes that prop, an icon button gets the words of its toolt
 `w-80`, the same size at the usual root of 16px. It needs a clean git tree (`--force` skips that), `--dry-run` only shows what
 it would do, and it respects the rules and lines your app turned off. What needs words or a decision is counted, and
 `check --all` lists it.
+
+In 0.46.0 wrong use became an error. To take an app there: run `upgrade`, fix what your type check then reports, and fix what is left of the
+lint findings or accept today's with `revido check --save` (and, when your CI runs ESLint itself, `eslint --suppress-rule`, which
+`upgrade` prints for you). New ones stop the build from then on.
 
 Read the changes before you commit them. Three kinds can be seen: an `Icon` has the line weight of the Kit, a little thinner
 than Lucide's own; text in `text-primary` gets the text shade of that color, which is easier to read; and a `Button` with
@@ -296,16 +304,16 @@ rewrites.
 component owns (colour, type, spacing, size, shape) and names the prop to use.
 Options:
 
-- `restyle`: `"warn"` (default), `"error"` or `"off"`.
+- `restyle`: `"error"` (default), `"warn"` or `"off"`.
 - `strictRestyle`: components that always error (`revido-kit/no-kit-restyle-strict`),
   even when `restyle` is `"off"`. When you add a component here, rename its disable
   comments to `revido-kit/no-kit-restyle-strict`.
-- `margins`: `"warn"` (default), `"error"` or `"off"` for `revido-kit/no-margin`, below.
-- `cutOffButtons`: `"warn"` (default), `"error"` or `"off"` for `revido-kit/no-cut-off-button`: a `Button` is one
+- `margins`: `"error"` (default), `"warn"` or `"off"` for `revido-kit/no-margin`, below.
+- `cutOffButtons`: `"error"` (default), `"warn"` or `"off"` for `revido-kit/no-cut-off-button`: a `Button` is one
   line high, so one that holds a column, a line break or blocks under each other needs `height="content"`.
-- `ownParts`: `"warn"` (default), `"error"` or `"off"` for `revido-kit/no-own-part`, below.
+- `ownParts`: `"error"` (default), `"warn"` or `"off"` for `revido-kit/no-own-part`, below.
 - `allowOwnParts`: parts this app may write itself: `"heading"`, `"date"`, `"status"`, `"confirm"`, `"person"`, `"icon-size"`.
-- `misuse`: `"warn"` (default), `"error"` or `"off"` for `revido-kit/no-misuse`, below.
+- `misuse`: `"error"` (default), `"warn"` or `"off"` for `revido-kit/no-misuse`, below.
 - `kitImportSources`: extra import paths (re-export shims) whose components count as
   Kit components; an entry ending in `*` is a prefix match.
 
@@ -336,7 +344,8 @@ and names the part of the Kit for it:
 | An `Avatar` with the same name beside it | `<PersonName name={…} src={…} />` |
 | A size on a Lucide icon: `<Check className="size-4" />` | `<Icon as={Check} size="md" />`: xs 12, sm 14, md 16, lg 20, xl 24px |
 
-`revido-kit/no-misuse` reports a Kit part that is there but cannot do its work. It says so only when the code shows it for
+`revido-kit/no-misuse` reports a Kit part that is there but cannot do its work. Most of this is in the types too, so
+[TypeScript already refuses it](#types). It says so only when the code shows it for
 sure: an element with `{...props}`, or a part of your own around it, is left alone.
 
 | Found | What it needs |
@@ -350,6 +359,29 @@ sure: an element with `{...props}`, or a part of your own around it, is left alo
 color. The others are suggestions in your editor, and
 [`revido upgrade`](#upgrade) makes those with one answer. `isInvalid` stays a suggestion: an invalid field also stops its form
 from being sent, so clear the error when people change the value.
+
+## Types
+
+The components ask for what they need to work, so a mistake is a type error, with what to do in the message:
+
+```tsx
+<TextField placeholder="Email" />
+// Property 'label' is missing … "⚠ No name. Add `label`. Are the words already on the page? Point to them with `aria-labelledby` …"
+```
+
+| Refused | Write |
+| --- | --- |
+| A field, a group of choices, a checkbox, a switch or an icon button without a name | `label`, words inside, or `aria-label` |
+| A value or open state that never changes, such as `value` without `onChange` or `isOpen` without `onOpenChange` | The handler, or the `default…` prop |
+| `errorMessage` without `isInvalid`, `disabledReason` without `disabled`, `target` or `download` without `href` and `reloadDocument` | The prop it waits for |
+| A prop that the component does not have | The one it has |
+
+A part of your own that hands on its props stays as it is: `<TextField {...props} />` with `props: TextFieldProps` is fine. The
+name goes on the part itself, because the types cannot see what is around it: write `<Checkbox>Billable</Checkbox>` and not a `<label>`
+around it, `aria-label` and not hidden text in an icon button, and give a field in a labelled row of your own a `label`, or the `id` or
+`aria-labelledby` that connects it. What only the page can show, such as the title inside a dialog or an empty state
+beside a list, is left to the [lint rules](#lint). `validateSpec` of
+`@revido/kit/compose` asks the same of JSON pages, with the code `incomplete`.
 
 ## For coding agents
 
@@ -366,10 +398,10 @@ Kit ESLint preset) before finishing, and fix every issue.
 Use props for visual styling (colour, type, spacing, size, shape) and keep
 `className` for placement only (width, position, flex/grid placement):
 Card `padding`, Label `tone`/`size`, Button `variant`, Input `size`. The
-`revido-kit/no-kit-restyle` rule warns by default; fix each warning by switching to the
+`revido-kit/no-kit-restyle` rule fails the lint; fix each finding by switching to the
 prop it names. Use `// eslint-disable-next-line revido-kit/no-kit-restyle -- <reason>`
 only when no prop fits. `validate_kit_snippet` does not check restyles, so run ESLint
-with `--max-warnings 0`.
+or `npx @revido/kit check` too.
 
 For layout spacing, use a parent `gap-*` first, then padding on the container
 that owns an inset. Margins, `space-x-*` and `space-y-*` are not used for spacing:

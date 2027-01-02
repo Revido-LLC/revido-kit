@@ -16,6 +16,7 @@ export const CHECK_FAMILIES = [
   { id: "spacing", label: "Spacing", advice: "Use the parent's gap, then padding. No margins." },
   { id: "sizes", label: "Sizes and layers", advice: "Use the size scale and the Kit's z tiers instead of values in brackets." },
   { id: "conflicts", label: "Conflicting classes", advice: "Keep one of the classes that set the same thing." },
+  { id: "exceptions", label: "Exceptions without a reason", advice: "Follow the rule, or say why not: eslint-disable-next-line <rule> -- <reason>." },
 ] as const satisfies readonly CheckFamily[];
 
 export type CheckFamilyId = (typeof CHECK_FAMILIES)[number]["id"];
@@ -23,12 +24,14 @@ export type CheckFamilyId = (typeof CHECK_FAMILIES)[number]["id"];
 export interface CheckRule {
   id: string;
   family: CheckFamilyId;
-  /** The ESLint rules that report it. */
+  /** The ESLint rules that report it; none when the check finds it itself. */
   eslint: readonly string[];
   /** How the message starts, for ESLint rules that an app can also use for itself. */
   message?: string;
   /** Its name in the `except` option of `no-own-part`. */
   part?: string;
+  /** The version in which it began to find more. A baseline from before may take that in once, as for a new rule. */
+  stricterSince?: string;
 }
 
 const CLASSES = ["better-tailwindcss/no-restricted-classes"];
@@ -47,7 +50,7 @@ export const CHECK_RULES = [
   { id: "browser-dialog", family: "parts", eslint: PARTS, part: "confirm", message: "Browser dialog:" },
   { id: "own-person", family: "parts", eslint: PARTS, part: "person", message: "Own person:" },
   { id: "own-icon-size", family: "parts", eslint: PARTS, part: "icon-size", message: "Own icon size:" },
-  { id: "missing-name", family: "misuse", eslint: MISUSE, message: "No name:" },
+  { id: "missing-name", family: "misuse", eslint: MISUSE, message: "No name:", stricterSince: "0.46.0" },
   { id: "missing-empty-state", family: "misuse", eslint: MISUSE, message: "No empty state:" },
   { id: "dead-control", family: "misuse", eslint: MISUSE, message: "Dead control:" },
   { id: "idle-prop", family: "misuse", eslint: MISUSE, message: "No effect:" },
@@ -63,6 +66,7 @@ export const CHECK_RULES = [
   { id: "arbitrary-size", family: "sizes", eslint: CLASSES, message: "Arbitrary size" },
   { id: "arbitrary-layer", family: "sizes", eslint: CLASSES, message: "Arbitrary z-index." },
   { id: "class-conflict", family: "conflicts", eslint: ["better-tailwindcss/no-conflicting-classes"] },
+  { id: "silent-exception", family: "exceptions", eslint: [] },
 ] as const satisfies readonly CheckRule[];
 
 export type CheckRuleId = (typeof CHECK_RULES)[number]["id"];

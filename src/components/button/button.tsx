@@ -1,9 +1,10 @@
 "use client";
 
 import { type VariantProps } from "class-variance-authority";
-import { useId, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type Ref } from "react";
+import { useId, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributeAnchorTarget, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type Ref, type ReactElement } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-components";
+import type { Complete, NeedsOfButton } from "../../lib/complete-props";
 import { cn, cvaMerged } from "../../lib/cn";
 import { actionIconColor, controlHeight, controlIconSize, touchTarget } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
@@ -182,6 +183,7 @@ export interface ButtonProps extends NativeButtonProps, DocumentLinkAttributes, 
  * props merged in. That keeps it usable both inside React Aria triggers
  * (MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.
  */
+export function Button<P extends ButtonProps>(props: Complete<P, ButtonProps, NeedsOfButton<P>>): ReactElement | null;
 export function Button({
   className,
   variant,

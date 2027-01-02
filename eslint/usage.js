@@ -1,6 +1,5 @@
-// Import-free data for `revido-kit/no-misuse`: what a Kit part needs to work,
-// where its types still allow leaving it out. One list, so a later version can
-// ask for the same things in the types.
+// Import-free data: what a Kit part needs to work. `revido-kit/no-misuse`, the check of JSON pages
+// (`src/compose/needs.ts`) and the types (`src/lib/complete-props.ts`) ask for the same things.
 
 /** Fields that are named by `label` or an `aria-label`. */
 export const NAMED_FIELDS = [

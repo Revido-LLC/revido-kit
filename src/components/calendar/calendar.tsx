@@ -1,5 +1,6 @@
 "use client";
 
+import type { Complete, NeedsHandler } from "../../lib/complete-props";
 import type { KitMessageKey } from "../../lib/messages";
 import { useDateText, type DateText } from "../../lib/date-names";
 import { useKitMessages, useKitTranslation } from "../../providers/kit-messages";
@@ -16,7 +17,7 @@ import {
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useAnimationControls, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import { useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from "react";
+import { useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject, type ReactElement } from "react";
 import {
   Button as AriaButton,
   Calendar as AriaCalendar,
@@ -726,6 +727,7 @@ export interface CalendarProps<T extends DateValue>
  * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
  * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
+export function Calendar<T extends DateValue, P extends CalendarProps<T> = CalendarProps<T>>(props: Pick<CalendarProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, CalendarProps<DateValue>, NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement;
 export function Calendar<T extends DateValue>({
   ref,
   className,
@@ -771,6 +773,7 @@ export interface RangeCalendarProps<T extends DateValue>
  * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
  * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
+export function RangeCalendar<T extends DateValue, P extends RangeCalendarProps<T> = RangeCalendarProps<T>>(props: Pick<RangeCalendarProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, RangeCalendarProps<DateValue>, NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement;
 export function RangeCalendar<T extends DateValue>({
   ref,
   className,

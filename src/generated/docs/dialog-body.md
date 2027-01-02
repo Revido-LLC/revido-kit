@@ -33,16 +33,20 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Layered preview
+### Sizes
 
 Shows DialogBody in the Dialog pattern. Use it when composing that part of Dialog.
 
 Usage fragment · Supply the application values shown below.
 
 ```tsx
-<Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">
-  <DialogBody>{image}</DialogBody>
-</Dialog>
+<DialogTrigger>
+  <Button variant="outline">Open</Button>
+  <Dialog size="lg">
+    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>
+    <DialogBody>…</DialogBody>
+  </Dialog>
+</DialogTrigger>
 ```
 
 ## Tokens
@@ -93,6 +97,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `dialog-body/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
 - `dialog-body/invoice-details` — Compose these parts when people read a record and then return to the page.
 
 ## Unsupported props

@@ -270,6 +270,7 @@ describe("Button disabledReason", () => {
 
   it("ignores the reason when the button is not disabled", () => {
     const onPress = vi.fn();
+    // @ts-expect-error The types ask for `disabled`; plain JavaScript gets here anyway.
     render(<Button disabledReason={REASON} onPress={onPress}>Send reminder</Button>);
     const button = screen.getByRole("button", { name: "Send reminder" });
     expect(button).not.toHaveAttribute("aria-disabled");
@@ -534,6 +535,7 @@ describe("Button reloadDocument", () => {
   });
 
   it("changes nothing without reloadDocument, and nothing without an href", () => {
+    // @ts-expect-error The types refuse both; plain JavaScript gets here anyway.
     render(<><Button href="/a" target="_blank" rel="x">Router</Button><Button reloadDocument>Plain</Button></>);
     const router = screen.getByRole("link", { name: "Router" });
     expect(router).not.toHaveAttribute("target");

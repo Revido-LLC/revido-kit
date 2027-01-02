@@ -10,12 +10,14 @@ import {
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type ReactNode,
+  type ReactElement,
 } from "react";
 import {
   Dialog as AriaDialog,
   Modal,
   ModalOverlay,
 } from "react-aria-components";
+import type { Complete, NeedsOpenHandler } from "../../lib/complete-props";
 import { useControllableState } from "../../hooks/use-controllable-state";
 import { cn } from "../../lib/cn";
 import { createKitContext } from "../../lib/create-kit-context";
@@ -74,6 +76,7 @@ export interface ImageViewerProps {
  * Use for photo galleries, attachment previews and evidence in a review. For a
  * single file of any type use FilePreview; for a thumbnail row use AttachmentList.
  */
+export function ImageViewer<P extends ImageViewerProps>(props: Complete<P, ImageViewerProps, NeedsOpenHandler<P>>): ReactElement | null;
 export function ImageViewer({
   items,
   index: indexProp,

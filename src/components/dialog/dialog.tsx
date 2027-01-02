@@ -1,5 +1,6 @@
 "use client";
 
+import type { Complete, NeedsOpenHandler } from "../../lib/complete-props";
 import { useKitMessages } from "../../providers/kit-messages";
 
 import {
@@ -9,6 +10,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
   type RefObject,
+  type ReactElement,
 } from "react";
 import {
   DialogTrigger as AriaDialogTrigger,
@@ -106,6 +108,7 @@ export interface DialogProps {
  * `isOpen`/`onOpenChange`. Not for confirmations (use `AlertDialog`), side panels
  * (use `Sheet`) or light contextual content (use `Popover`).
  */
+export function Dialog<P extends DialogProps>(props: Pick<DialogProps, "children"> & Complete<P, DialogProps, NeedsOpenHandler<P>>): ReactElement | null;
 export function Dialog({
   children,
   size = "md",

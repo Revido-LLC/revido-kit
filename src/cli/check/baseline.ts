@@ -1,6 +1,7 @@
 /** The findings an app already had. The file may only get smaller, so new ones always show. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { CheckRule } from "./rules";
 
 export const BASELINE_FILE = "kit-baseline.json";
 
@@ -33,10 +34,23 @@ export function readBaseline(cwd: string): Baseline | undefined {
   } catch {
     data = undefined;
   }
-  const isValid = isRecord(data) && Array.isArray(data.rules) && isRecord(data.files)
+  const isValid = isRecord(data) && typeof data.kit === "string" && Array.isArray(data.rules) && isRecord(data.files)
     && Object.values(data.files).every((rules) => isRecord(rules) && Object.values(rules).every((count) => Number.isInteger(count) && (count as number) > 0));
   if (!isValid) throw new Error(`${BASELINE_FILE} is damaged. Restore it from git; do not write a new one, or old findings get lost.`);
   return data as unknown as Baseline;
+}
+
+const isBefore = (version: string, other: string): boolean => {
+  const [a, b] = [version, other].map((each) => each.split(/[.-]/).map(Number)) as [number[], number[]];
+  const at = [0, 1, 2].find((index) => a[index] !== b[index]);
+  return at !== undefined && (a[at] ?? 0) < (b[at] ?? 0);
+};
+
+/** The rules that a baseline speaks for: those that existed then and find no more now. */
+export function knownRules(baseline: Baseline | undefined, rules: readonly CheckRule[]): Set<string> {
+  if (!baseline) return new Set(rules.map(({ id }) => id));
+  const stricter = new Set(rules.filter(({ stricterSince }) => stricterSince && isBefore(baseline.kit, stricterSince)).map(({ id }) => id));
+  return new Set(baseline.rules.filter((id) => !stricter.has(id)));
 }
 
 /** Sorted, so two branches that fix different files merge without a conflict. */

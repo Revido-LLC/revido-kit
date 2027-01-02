@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type ReactNode, type Ref, type ReactElement } from "react";
 import { flushSync } from "react-dom";
+import type { Complete, NeedsHandler } from "../../lib/complete-props";
 import { useAfterPress } from "../../hooks/use-after-press";
 import { useControllableState } from "../../hooks/use-controllable-state";
 import { cn } from "../../lib/cn";
@@ -49,6 +50,7 @@ export interface RecipientFieldsProps extends RecipientFieldBaseProps {
  *
  * Use `variant="plain"` in the header of a composer. For a single list use RecipientField.
  */
+export function RecipientFields<P extends RecipientFieldsProps>(props: Complete<P, RecipientFieldsProps, NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement | null;
 export function RecipientFields({
   ref, value: controlled, defaultValue = EMPTY, onChange, variant = "field", isCollapsible, maxRecipients, name, placeholder, isDisabled, isReadOnly, isRequired, hideRequiredMark,
   description, errorMessage, suggestions, onSearch, className, "aria-label": ariaLabel,

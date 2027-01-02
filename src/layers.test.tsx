@@ -70,7 +70,7 @@ describe("Kit semantic layers", () => {
   });
 
   it("mounts a popover inside its dialog panel", () => {
-    render(<Dialog isOpen aria-label="Edit"><PopoverTrigger><Button>Details</Button><Popover aria-label="Details panel">Ready</Popover></PopoverTrigger></Dialog>);
+    render(<Dialog isOpen onOpenChange={() => {}} aria-label="Edit"><PopoverTrigger><Button>Details</Button><Popover aria-label="Details panel">Ready</Popover></PopoverTrigger></Dialog>);
     fireEvent.click(screen.getByRole("button", { name: "Details" }));
     const modal = document.querySelector('[data-slot="dialog-overlay"] > .z-modal');
     expect(modal).toContainElement(document.querySelector('[data-slot="popover"]'));
@@ -78,7 +78,7 @@ describe("Kit semantic layers", () => {
   });
 
   it("mounts a menu inside its drawer panel", () => {
-    render(<LazyMotion features={domAnimation}><Sheet isOpen aria-label="Drawer"><MenuTrigger><Button>Actions</Button><Menu><MenuItem id="edit">Edit</MenuItem></Menu></MenuTrigger></Sheet></LazyMotion>);
+    render(<LazyMotion features={domAnimation}><Sheet isOpen onOpenChange={() => {}} aria-label="Drawer"><MenuTrigger><Button>Actions</Button><Menu><MenuItem id="edit">Edit</MenuItem></Menu></MenuTrigger></Sheet></LazyMotion>);
     fireEvent.click(screen.getByRole("button", { name: "Actions" }));
     expect(document.querySelector('[data-slot="sheet-panel"]')).toContainElement(document.querySelector('[data-slot="menu-popover"]'));
     expect(document.querySelector('[data-slot="menu-popover"]')).toHaveClass("z-popover");
@@ -87,7 +87,7 @@ describe("Kit semantic layers", () => {
   it("puts every modal root on one layer, so the one opened later is on top", () => {
     function DrawerOpensDialog() {
       const [open, setOpen] = useState(false);
-      return <Sheet isOpen aria-label="Drawer"><Button onPress={() => setOpen(true)}>Answer questions</Button><Dialog isOpen={open} onOpenChange={setOpen} aria-label="Questions">Ready</Dialog></Sheet>;
+      return <Sheet isOpen onOpenChange={() => {}} aria-label="Drawer"><Button onPress={() => setOpen(true)}>Answer questions</Button><Dialog isOpen={open} onOpenChange={setOpen} aria-label="Questions">Ready</Dialog></Sheet>;
     }
     render(<LazyMotion features={domAnimation}><DrawerOpensDialog /></LazyMotion>);
     fireEvent.click(screen.getByRole("button", { name: "Answer questions" }));

@@ -1,9 +1,10 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { useRef, useState, type HTMLAttributes, type ReactNode, type Ref, type ReactElement } from "react";
 import { useDisclosure } from "react-aria";
 import { useDisclosureState } from "react-stately";
+import type { Complete, NeedsHandler } from "../../lib/complete-props";
 import { usePersistedExpanded } from "../../hooks/use-persisted-expanded";
 import { cn } from "../../lib/cn";
 import { collapsiblePanel } from "../../lib/collapsible-panel";
@@ -56,6 +57,7 @@ const ARROW_ON_EDGE = "pe-[calc(var(--card-inset,var(--size-step-6))-var(--size-
  * A Card whose body can be expanded or collapsed from a trailing header chevron.
  * It opens and closes with a smooth height. Once collapsed, the body unmounts, so its state starts fresh next time.
  */
+export function CollapsibleCard<P extends CollapsibleCardProps>(props: Complete<P, CollapsibleCardProps, NeedsHandler<P, "isExpanded", "onExpandedChange", "defaultExpanded">>): ReactElement | null;
 export function CollapsibleCard(props: CollapsibleCardProps) {
   return <CollapsibleCardRegion key={props.persistenceKey} {...props} />;
 }

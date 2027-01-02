@@ -1,9 +1,10 @@
 "use client";
 
+import type { Complete, NeedsHandler, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { useKitMessages } from "../../providers/kit-messages";
 
 import { Search, X } from "lucide-react";
-import type { Ref } from "react";
+import type { Ref, ReactElement } from "react";
 import {
   Button as AriaButton,
   Group,
@@ -49,6 +50,7 @@ export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className"
  * picking one record from a known set (use ComboBox) and not for the global
  * ⌘K palette (use the command menu).
  */
+export function SearchField<P extends SearchFieldProps>(props: Complete<P, SearchFieldProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement | null;
 export function SearchField({
   ref,
   className,

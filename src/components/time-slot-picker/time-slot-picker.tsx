@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useState, type ReactNode, type Ref } from "react";
+import { useId, useState, type ReactNode, type Ref, type ReactElement } from "react";
 import { RadioButton, RadioField, RadioGroup as AriaRadioGroup, useLocale, type RadioRenderProps } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { cachedDateTimeFormat } from "../../lib/intl-formatters";
 import { clock, toDate } from "../../lib/format-date";
@@ -116,6 +117,7 @@ function byPart(slots: ShownSlot[]): { part: Part; slots: ShownSlot[] }[] {
  * The app decides which times are free and how long they last; the picker writes them in `timeZone`. For any time of day
  * use TimeField; for a date with a time in a form use DatePicker.
  */
+export function TimeSlotPicker<P extends TimeSlotPickerProps>(props: Complete<P, TimeSlotPickerProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement | null;
 export function TimeSlotPicker({
   ref,
   slots,

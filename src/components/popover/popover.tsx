@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, type ReactNode } from "react";
+import { useMemo, type ReactNode, type ReactElement } from "react";
 import {
   Dialog as AriaDialog,
   PopoverContext,
@@ -10,6 +10,7 @@ import {
   useSlottedContext,
 } from "react-aria-components";
 import { mergeRefs } from "react-aria/mergeRefs";
+import type { Complete, NeedsOpenHandler } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { useRememberOpeners } from "../../lib/openers";
 import { InlineDialog } from "../../lib/inline-dialog";
@@ -55,6 +56,7 @@ export interface PopoverProps extends Omit<AriaPopoverProps, "children" | "class
  * `triggerRef` + `isOpen`). Not for lists of actions (use `Menu`, which brings its own popover), hints (use
  * `Tooltip`) or blocking tasks (use `Dialog`).
  */
+export function Popover<P extends PopoverProps>(props: Pick<PopoverProps, "children"> & Complete<P, PopoverProps, NeedsOpenHandler<P>>): ReactElement | null;
 export function Popover({
   children,
   className,

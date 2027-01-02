@@ -1,9 +1,10 @@
 "use client";
 
+import type { Complete, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { useKitMessages } from "../../providers/kit-messages";
 
 import { ChevronDown } from "lucide-react";
-import { useContext, useId, type ReactNode, type Ref } from "react";
+import { useContext, useId, type ReactNode, type Ref, type ReactElement } from "react";
 import {
   Button as AriaButton,
   Collection,
@@ -216,6 +217,7 @@ export interface SelectProps
  * always-visible choices (RadioGroup / segmented Tabs), not for long or
  * searchable lists (ComboBox), and not for actions (Menu).
  */
+export function Select<P extends SelectProps>(props: Complete<P, SelectProps, NeedsName<P> & NeedsInvalid<P>>): ReactElement | null;
 export function Select({
   ref,
   className,

@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, type ComponentProps } from "react";
+import { useMemo, type ComponentProps, type ReactElement } from "react";
 import { useLocale, type Key } from "react-aria-components";
 import { getAddressCountries } from "../address-fields/address-format";
+import type { Complete, NeedsHandler, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { useCountryName, type CountryNames } from "../../lib/country-names";
 import { ComboBox } from "../combobox/combobox";
 import { hasCountryFlag } from "../country-flag/has-country-flag";
@@ -31,6 +32,7 @@ export interface CountrySelectProps
  * origin, shipping destinations, filters). In a postal address use AddressFields; for a dialling
  * code use PhoneField.
  */
+export function CountrySelect<P extends CountrySelectProps>(props: Complete<P, CountrySelectProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement | null;
 export function CountrySelect({ value, defaultValue, onChange, countries, preferredCountries, countryNames, ...props }: CountrySelectProps) {
   const { locale } = useLocale();
   const countryName = useCountryName(countryNames);

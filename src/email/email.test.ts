@@ -127,6 +127,11 @@ describe("renderEmailText", () => {
     const body = [emailNotice({ title: "Late", body: "It is late." }), emailItems([{ title: "First", meta: ["Task", "Sam"], href: "https://a.test/1", linkLabel: "Open task" }, { title: "Second" }]), emailStats([{ value: 12, label: "Open" }])];
     expect(renderEmailText({ ...base, body })).toBe("Title\n\nLate\nIt is late.\n\nFirst\nTask · Sam\nOpen task: https://a.test/1\n\nSecond\n\n12\nOpen");
   });
+  it("puts each action on a line of its own", () => {
+    const body = [emailActions({ label: "Join the call", href: "https://a.test/call" }, { label: "Move or cancel", href: "https://a.test/b#1" }), "Bye"];
+    expect(renderEmailText({ ...base, body })).toBe("Title\n\nJoin the call: https://a.test/call\nMove or cancel: https://a.test/b#1\n\nBye");
+    expect(renderEmailText({ ...base, body: [emailSection("Next", body[0]!, "Bye")] })).toContain("Move or cancel: https://a.test/b#1\n");
+  });
   it("spaces with rows and padding, never with a margin", () => {
     const html = renderEmail({ ...base, body: [emailNotice({ title: "Late", body: "x" }), emailItems([{ title: "First", meta: ["Task"], href: "https://a.test" }]), emailStats([{ value: 1, label: "Open" }]), emailSection("More", "text")] });
     expect([...html.matchAll(/margin[a-z-]*:\s*([^;"]+)/g)].map((match) => match[1]!.trim()).filter((value) => value !== "0")).toEqual([]);

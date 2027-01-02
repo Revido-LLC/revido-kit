@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState, type ReactNode, type Ref } from "react";
+import { useId, useState, type ReactNode, type Ref, type ReactElement } from "react";
+import type { Complete, NeedsName } from "../../lib/complete-props";
 import { useTokenDraft } from "../../hooks/use-token-draft";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants } from "../../lib/control-styles";
@@ -64,6 +65,7 @@ export function splitTags(text: string): string[] {
  * Use for open-ended keywords or labels. For people with an e-mail address use
  * RecipientField, for choices from a fixed list MultiComboBox, for one value TextField.
  */
+export function TagField<P extends TagFieldProps>(props: Complete<P, TagFieldProps, NeedsName<P>>): ReactElement | null;
 export function TagField({
   ref,
   value,

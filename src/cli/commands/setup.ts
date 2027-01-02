@@ -204,6 +204,35 @@ export function providerStep(cwd: string, framework: Framework): SetupStep {
 export const CHECK_SCRIPT = "revido check";
 const SCRIPT_NAME = "kit:check";
 
+type Scripts = Record<string, string>;
+
+/** `revido check` itself, and not a longer name. */
+const CALLS_CHECK = /(?:^|[\s/&|;("'])(?:revido|@revido\/kit(?:@\S+)?) check(?![\w:-])/;
+const callsScript = (script: string, name: string) => {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:\\b(?:npm|pnpm|yarn|bun)(?: run)?(?: -\\S+)*|\\b(?:run-s|run-p|npm-run-all|turbo)\\b[^&|;]*) ${escaped}(?![\\w:-])`).test(script);
+};
+
+/** The scripts that run when the app is built, with the ones they call by name. */
+function buildRuns(scripts: Scripts, name = "build", seen = new Set<string>()): boolean {
+  if (seen.has(name)) return false;
+  seen.add(name);
+  return [`pre${name}`, name].some((each) => {
+    const script = scripts[each] ?? "";
+    return CALLS_CHECK.test(script) || Object.keys(scripts).some((other) => other !== each && callsScript(script, other) && buildRuns(scripts, other, seen));
+  });
+}
+
+/** The build stops when a screen does not follow the Kit. True as well for an app without a build script of its own. */
+export function buildRunsCheck(cwd: string): boolean {
+  try {
+    const { scripts = {} } = JSON.parse(readFileSync(join(cwd, "package.json"), "utf8")) as { scripts?: Scripts };
+    return scripts.build === undefined || buildRuns(scripts);
+  } catch {
+    return true;
+  }
+}
+
 export function scriptStep(cwd: string): SetupStep | undefined {
   const path = join(cwd, "package.json");
   if (!existsSync(path)) return undefined;
@@ -214,16 +243,26 @@ export function scriptStep(cwd: string): SetupStep | undefined {
   } catch {
     return undefined;
   }
-  if (Object.values(pkg.scripts ?? {}).some((script) => script.includes(CHECK_SCRIPT))) return { summary: "= A script already runs the check" };
-  if (pkg.scripts?.[SCRIPT_NAME] !== undefined) return { summary: `= "${SCRIPT_NAME}" is a script of your own` };
-  const wanted = JSON.stringify({ ...pkg, scripts: { ...pkg.scripts, [SCRIPT_NAME]: CHECK_SCRIPT } });
+  const scripts = pkg.scripts ?? {};
+  const hasCheck = Object.values(scripts).some((script) => CALLS_CHECK.test(script));
+  const isOwn = !hasCheck && scripts[SCRIPT_NAME] !== undefined;
+  const gate = scripts.build !== undefined && !buildRuns(scripts) ? `${CHECK_SCRIPT} && ${scripts.build}` : undefined;
+  if (gate === undefined && (hasCheck || isOwn)) return { summary: hasCheck ? "= The build already runs the check" : `= "${SCRIPT_NAME}" is a script of your own` };
+  const addsScript = !hasCheck && !isOwn;
+  const wanted = JSON.stringify({ ...pkg, scripts: { ...scripts, ...(gate ? { build: gate } : {}), ...(addsScript ? { [SCRIPT_NAME]: CHECK_SCRIPT } : {}) } });
   const newline = text.includes("\r\n") ? "\r\n" : "\n";
   const indent = /^([ \t]+)"/m.exec(text)?.[1] ?? "  ";
   // One new line after the last script, so the rest of the file stays as it is.
-  const last = Object.entries(pkg.scripts ?? {}).at(-1)?.map((part) => JSON.stringify(part)).join(": ");
-  const added = last && text.includes(last) ? text.replace(last, () => `${last},${newline}${indent}${indent}"${SCRIPT_NAME}": "${CHECK_SCRIPT}"`) : "";
+  const written = (name: string, script: string) => `${JSON.stringify(name)}: ${JSON.stringify(script)}`;
+  const last = Object.entries(scripts).at(-1);
+  let added = last && addsScript ? text.replace(written(...last), (line) => `${line},${newline}${indent}${indent}${written(SCRIPT_NAME, CHECK_SCRIPT)}`) : text;
+  if (gate) added = added.replace(written("build", scripts.build!), () => written("build", gate));
   const content = isSame(added, wanted) ? added : `${JSON.stringify(JSON.parse(wanted), null, indent).replaceAll("\n", newline)}${text.endsWith("\n") ? newline : ""}`;
-  return { edit: { file: "package.json", content, isNew: false }, summary: `+ "${SCRIPT_NAME}" script` };
+  return {
+    edit: { file: "package.json", content, isNew: false },
+    summary: [addsScript ? `+ "${SCRIPT_NAME}" script` : "", gate ? `+ the check in "build", so a screen that does not follow the Kit is not built` : ""].filter(Boolean).join(", "),
+    ...(gate ? { manual: `The build runs "${CHECK_SCRIPT}" first, so ESLint and its plugins must be installed where you build, as TypeScript is. In an app that has screens already, run "npx @revido/kit check --save" once and commit kit-baseline.json: that accepts what is there today and stops new findings.` } : {}),
+  };
 }
 
 function isSame(json: string, wanted: string): boolean {

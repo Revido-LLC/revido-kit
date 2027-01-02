@@ -1,7 +1,8 @@
 "use client";
 
 import { Circle, CircleCheck } from "lucide-react";
-import type { HTMLAttributes, ReactNode, Ref } from "react";
+import type { HTMLAttributes, ReactNode, Ref, ReactElement } from "react";
+import type { Complete, NeedsHandler } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { useKitMessages } from "../../providers/kit-messages";
 import { Badge } from "../badge/badge";
@@ -77,6 +78,7 @@ const ACTION_UNDER_TITLE = "max-sm:ps-(--size-step-6)";
  * Highlights the first incomplete step with a primary action button and surfaces optional
  * linked pending-item chips under incomplete steps.
  */
+export function SetupChecklist<P extends SetupChecklistProps>(props: Complete<P, SetupChecklistProps, NeedsHandler<P, "isExpanded", "onExpandedChange", "defaultExpanded">>): ReactElement | null;
 export function SetupChecklist({
   title,
   description,

@@ -4417,7 +4417,7 @@
         {
           "path": "components/dialog.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog\nimport { Dialog, DialogTrigger, Button } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">…</Dialog>\n    </DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog\nimport { Dialog, DialogTrigger, Button, DialogHeader, DialogTitle, DialogBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">\n        <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n        <DialogBody>…</DialogBody>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4446,7 +4446,7 @@
         {
           "path": "components/dialog-body.tsx",
           "type": "registry:ui",
-          "content": "\"use client\";\n\n// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-body\n// Supply your own: previewOpen, setPreviewOpen, image\nimport { DialogBody, Dialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label=\"Attachment preview\">\n      <DialogBody>{image}</DialogBody>\n    </Dialog>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-body\nimport { DialogBody, DialogTrigger, Button, Dialog, DialogHeader, DialogTitle } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">\n        <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n        <DialogBody>…</DialogBody>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4562,7 +4562,7 @@
         {
           "path": "components/dialog-header.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-header\nimport { DialogHeader, DialogTrigger, Button, Dialog, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View invoice</Button>\n      <Dialog>\n        <DialogHeader>\n          <DialogTitle>Invoice INV-204</DialogTitle>\n          <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n        </DialogHeader>\n        <DialogBody>Design work, due on October 31.</DialogBody>\n        <DialogFooter>\n          <DialogClose>Close</DialogClose>\n        </DialogFooter>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-header\nimport { DialogHeader, DialogTrigger, Button, Dialog, DialogTitle, DialogBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">\n        <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n        <DialogBody>…</DialogBody>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4591,7 +4591,7 @@
         {
           "path": "components/dialog-title.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-title\nimport { DialogTitle, DialogTrigger, Button, Dialog, DialogHeader, DialogDescription, DialogBody, DialogFooter, DialogClose } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">View invoice</Button>\n      <Dialog>\n        <DialogHeader>\n          <DialogTitle>Invoice INV-204</DialogTitle>\n          <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>\n        </DialogHeader>\n        <DialogBody>Design work, due on October 31.</DialogBody>\n        <DialogFooter>\n          <DialogClose>Close</DialogClose>\n        </DialogFooter>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-title\nimport { DialogTitle, DialogTrigger, Button, Dialog, DialogHeader, DialogBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">\n        <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n        <DialogBody>…</DialogBody>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -4620,7 +4620,7 @@
         {
           "path": "components/dialog-trigger.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-trigger\nimport { DialogTrigger, Button, Dialog } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">…</Dialog>\n    </DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido/kit\n// Docs: https://kit.revido.co/components/dialog-trigger\nimport { DialogTrigger, Button, Dialog, DialogHeader, DialogTitle, DialogBody } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">\n        <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>\n        <DialogBody>…</DialogBody>\n      </Dialog>\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {

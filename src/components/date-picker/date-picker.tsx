@@ -233,7 +233,7 @@ export interface DatePickerProps<T extends DateValue>
  * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
  * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
-export function DatePicker<T extends DateValue, P extends DatePickerProps<T>>(props: Pick<DatePickerProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, DatePickerProps<DateValue>, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement;
+export function DatePicker<T extends DateValue, P extends DatePickerProps<T> = DatePickerProps<T>>(props: Pick<DatePickerProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, DatePickerProps<DateValue>, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement;
 export function DatePicker<T extends DateValue>({
   ref,
   className,
@@ -324,7 +324,7 @@ export interface DateRangePickerProps<T extends DateValue>
  * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
  * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
-export function DateRangePicker<T extends DateValue, P extends DateRangePickerProps<T>>(props: Pick<DateRangePickerProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, DateRangePickerProps<DateValue>, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement;
+export function DateRangePicker<T extends DateValue, P extends DateRangePickerProps<T> = DateRangePickerProps<T>>(props: Pick<DateRangePickerProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, DateRangePickerProps<DateValue>, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement;
 export function DateRangePicker<T extends DateValue>({
   ref,
   className,

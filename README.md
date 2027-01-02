@@ -376,8 +376,10 @@ The components ask for what they need to work, so a mistake is a type error, wit
 | `errorMessage` without `isInvalid`, `disabledReason` without `disabled`, `target` or `download` without `href` and `reloadDocument` | The prop it waits for |
 | A prop that the component does not have | The one it has |
 
-A part of your own that hands on its props stays as it is: `<TextField {...props} />` with `props: TextFieldProps` is fine. What only
-the page can show, such as a label beside a field or the title inside a dialog, is left to the [lint rules](#lint). `validateSpec` of
+A part of your own that hands on its props stays as it is: `<TextField {...props} />` with `props: TextFieldProps` is fine. The
+name goes on the part itself: a `<label>` around a `Checkbox`, or hidden text in an icon button, is not seen, so write
+`<Checkbox>Billable</Checkbox>` and `aria-label`. What only the page can show, such as the title inside a dialog or an empty state
+beside a list, is left to the [lint rules](#lint). `validateSpec` of
 `@revido/kit/compose` holds JSON pages to the same list, with the code `incomplete`.
 
 ## For coding agents

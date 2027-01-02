@@ -54,7 +54,7 @@ const touchSegment = "pointer-coarse:inline-flex pointer-coarse:h-(--size-step-1
  * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
  * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
-export function TimeField<T extends TimeValue, P extends TimeFieldProps<T>>(props: Pick<TimeFieldProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, TimeFieldProps<TimeValue>, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement;
+export function TimeField<T extends TimeValue, P extends TimeFieldProps<T> = TimeFieldProps<T>>(props: Pick<TimeFieldProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, TimeFieldProps<TimeValue>, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement;
 export function TimeField<T extends TimeValue = TimeValue>({
   ref,
   className,

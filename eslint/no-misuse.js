@@ -111,16 +111,22 @@ const noMisuse = {
       return found;
     }
 
-    /** A label around it, or a wrapper of the app with a label that may reach the field. */
+    /**
+     * A label around it, or a wrapper of the app that may hand its own label on. A title is only that for what stands right
+     * inside: the title of a drawer does not name the fields in it.
+     */
     function isNamedFromOutside(node) {
       for (const parent of ancestors(node)) {
         if (parent.type !== "JSXElement") continue;
         const component = kit(parent);
         if (component === "Label" || parent.openingElement.name.name === "label") return true;
-        if (!component && !isNative(parent) && (hasSpread(parent.openingElement) || has(parent.openingElement, ["label", "title", "name"]))) return true;
+        if (!component && !isNative(parent) && (has(parent.openingElement, ["label", "name"]) || (parent === node.parent && (hasSpread(parent.openingElement) || has(parent.openingElement, ["title"]))))) return true;
       }
       return false;
     }
+
+    /** A wrapper with a label names the field in it, never a button. */
+    const isInLabel = (node) => [...ancestors(node)].some((parent) => parent.type === "JSXElement" && (kit(parent) === "Label" || parent.openingElement.name.name === "label"));
 
     /** Only pictures inside, none with a name. */
     function hasOnlyIcons(node) {
@@ -130,7 +136,7 @@ const noMisuse = {
 
     function checkButtonName(node) {
       const opening = node.openingElement;
-      if (has(opening, ["aria-label", "aria-labelledby", "title", "asChild", "id"]) || !hasOnlyIcons(node) || isNamedFromOutside(node)) return;
+      if (has(opening, ["aria-label", "aria-labelledby", "title", "asChild", "id"]) || !hasOnlyIcons(node) || isInLabel(node)) return;
       const around = node.parent?.type === "JSXElement" && kit(node.parent) === "Tooltip" ? attribute(node.parent.openingElement, "content") : undefined;
       const text = valueOf(around);
       const label = isPlainText(text) ? `aria-label=${sourceCode.getText(around.value)}` : undefined;

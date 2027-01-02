@@ -63,6 +63,7 @@ export function Accepted({ props, select, date, mine: { hint, ...mine }, field, 
     <TextField label="Name" isRequired errorMessage={(validation) => validation.validationErrors.join(" ")} />
     <TextField {...name} />
     <DatePicker label="Due" value={day} onChange={setDay} /><DatePicker label="Due" value={day} onChange={(next) => setDay(next?.add({ days: 1 }) ?? null)} />
+    <DatePicker<CalendarDate> label="Due" value={day} onChange={setDay} isInvalid={Boolean(error)} errorMessage={error} />
     <Input type="hidden" value="1" /><Input aria-label="Name" value="Anna" onChange={(event) => event.currentTarget.value} />
     <Checkbox aria-label="Choose" /><Checkbox slot="selection" /><Switch>Send</Switch>
     <PopoverTrigger><Button size="icon" aria-label="More"><svg /></Button><Popover aria-label="More">{({ close }) => <Button onPress={close}>Close</Button>}</Popover></PopoverTrigger>

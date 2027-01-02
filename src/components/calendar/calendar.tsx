@@ -727,7 +727,7 @@ export interface CalendarProps<T extends DateValue>
  * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
  * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
-export function Calendar<T extends DateValue, P extends CalendarProps<T>>(props: Pick<CalendarProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, CalendarProps<DateValue>, NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement;
+export function Calendar<T extends DateValue, P extends CalendarProps<T> = CalendarProps<T>>(props: Pick<CalendarProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, CalendarProps<DateValue>, NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement;
 export function Calendar<T extends DateValue>({
   ref,
   className,
@@ -773,7 +773,7 @@ export interface RangeCalendarProps<T extends DateValue>
  * With Next.js `cacheComponents` (on in new apps) wrap it in `<Suspense>`: it reads the
  * current date while rendering, which stops `next build`. See "Next.js Cache Components" in the README.
  */
-export function RangeCalendar<T extends DateValue, P extends RangeCalendarProps<T>>(props: Pick<RangeCalendarProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, RangeCalendarProps<DateValue>, NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement;
+export function RangeCalendar<T extends DateValue, P extends RangeCalendarProps<T> = RangeCalendarProps<T>>(props: Pick<RangeCalendarProps<T>, "value" | "defaultValue" | "onChange"> & Complete<P, RangeCalendarProps<DateValue>, NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement;
 export function RangeCalendar<T extends DateValue>({
   ref,
   className,

@@ -19,6 +19,22 @@ test("a kanban lane leaves room for the next one in a narrow board only", async 
   expect(widths).toEqual({ wide: [320], narrow: [220], single: [320], own: [280], track: [320], inline: [320] });
 });
 
+test("a page bar is 44px high in one row, and has room around both rows when it wraps", async ({ page }) => {
+  await open(page, "bar");
+  await expect(page.getByRole("button", { name: "New project" })).toHaveCount(2);
+  const room = (name: string) => page.locator(`[data-bar="${name}"] [data-slot="page-bar"]`).evaluate((bar) => {
+    const inside = bar.firstElementChild!.getBoundingClientRect();
+    const title = bar.querySelector("h2")!.getBoundingClientRect();
+    const buttons = Array.from(bar.querySelectorAll("button"), (button) => button.getBoundingClientRect());
+    const [top, bottom] = [Math.min(...buttons.map((box) => box.top)), Math.max(...buttons.map((box) => box.bottom))];
+    return { height: inside.height, above: title.top - inside.top, between: top - title.bottom, below: inside.bottom - bottom };
+  });
+  expect((await room("one")).height).toBe(44);
+  const two = await room("two");
+  for (const space of [two.above, two.between, two.below]) expect(space).toBeGreaterThanOrEqual(8);
+  expect(two.height).toBeLessThanOrEqual(80);
+});
+
 for (const dir of ["ltr", "rtl"]) test(`a collapsible card keeps its count and chevron on the title's line, ${dir}`, async ({ page }) => {
   await open(page, "collapsible", `&dir=${dir}`);
   const cards = await page.locator('[data-slot="setup-checklist"], [data-slot="collapsible-card"]').evaluateAll((all) => all.map((card) => {

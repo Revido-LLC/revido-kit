@@ -132,11 +132,12 @@ it('moves the focus in the same moment, so no key press falls in between', async
 });
 
 /** As a table that measures its room first: in the browser its controls come a moment later than the part. */
-function Late() {
+function Late({after = 200}: {after?: number}) {
   const [isHere, setHere] = useState(typeof document === 'undefined' || isDrawing);
-  useEffect(() => {const timer = setTimeout(() => setHere(true), 200); return () => clearTimeout(timer);}, []);
+  useEffect(() => {const timer = setTimeout(() => setHere(true), after); return () => clearTimeout(timer);}, [after]);
   return createElement('div', null, createElement('button', {type: 'button'}, 'Another'), isHere ? createElement(Counter) : null);
 }
+const Later = () => createElement(Late, {after: 1300});
 let isDrawing = false;
 
 it('waits for a control that the live part draws a moment later', async () => {
@@ -271,6 +272,34 @@ it('gives no key press to the control beside the one that comes later', async ()
   expect(fireEvent.keyDown(beside, {key: 'Tab'})).toBe(true);
   await waitFor(() => expect(document.activeElement).toBe(box.querySelectorAll('button')[1]));
   expect(fireEvent.keyDown(document.activeElement!, {key: 'Enter'})).toBe(true);
+});
+
+it.each([['another key at once', 'x', 0], ['Enter after a second', 'Enter', 1100]])('leaves somebody alone who uses the control beside it: %s', async (_, key, later) => {
+  isDrawing = true;
+  const drawn = serverDrawn(Later);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelectorAll('button')[1]!.focus());
+  await arrive();
+  const beside = box.querySelectorAll('button')[0]!;
+  expect(document.activeElement).toBe(beside);
+  const clock = vi.spyOn(performance, 'now').mockReturnValue(performance.now() + later);
+  expect(fireEvent.keyDown(beside, {key})).toBe(true);
+  clock.mockRestore();
+  await waitFor(() => expect(box.querySelectorAll('button')).toHaveLength(2), {timeout: 3000});
+  await settle();
+  expect(document.activeElement).toBe(beside);
+});
+
+it('waits for a control that comes much later, as on a slow machine', async () => {
+  isDrawing = true;
+  const drawn = serverDrawn(Later);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelectorAll('button')[1]!.focus());
+  await arrive();
+  await waitFor(() => expect(box.querySelectorAll('button')).toHaveLength(2), {timeout: 3000});
+  await waitFor(() => expect(document.activeElement).toBe(box.querySelectorAll('button')[1]));
 });
 
 it('does not call somebody back who went on meanwhile', async () => {

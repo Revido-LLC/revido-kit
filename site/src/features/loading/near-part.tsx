@@ -68,6 +68,8 @@ function focusBeside(root: HTMLElement, around: string[]): Element | null {
 
 /** A table measures its room first and draws its rows after that, so a control can arrive later than the part it is in. */
 const PATIENCE = 1000;
+/** On a slow machine that is much later. The focus waits for it this long, as long as nobody uses what it waits on. */
+const FOCUS_PATIENCE = 10_000;
 /** It can no longer hold the focus. The text of a tab stays, but loses its `tabindex`. */
 const isGone = (element: HTMLElement) => !element.isConnected || element.tabIndex < 0 && !element.hasAttribute('tabindex');
 /**
@@ -75,7 +77,7 @@ const isGone = (element: HTMLElement) => !element.isConnected || element.tabInde
  * Tab would begin at the top of the page. A live part can draw itself twice at the start, so this looks for a while.
  */
 function keepFocus(root: HTMLElement, {place, around}: Focused) {
-  const until = performance.now() + PATIENCE;
+  const since = performance.now();
   const isNowhere = () => !document.activeElement || document.activeElement === document.body;
   let given: Element | null = null;
   let isBeside = false;
@@ -84,7 +86,7 @@ function keepFocus(root: HTMLElement, {place, around}: Focused) {
   /** Somebody who went on is not called back: the focus is elsewhere, or they took it from something that is still there. */
   const hasLeft = () => isNowhere() ? given instanceof HTMLElement && (placed.has(given) ? given.isConnected : !isGone(given)) : document.activeElement !== given;
   const look = () => {
-    if (performance.now() > until || !root.isConnected || hasLeft()) return stop();
+    if (performance.now() - since > FOCUS_PATIENCE || !root.isConnected || hasLeft()) return stop();
     if (!isNowhere() && !isBeside) return;
     const target = elementAt(root, place);
     target?.focus({preventScroll: true});
@@ -96,11 +98,13 @@ function keepFocus(root: HTMLElement, {place, around}: Focused) {
     isBeside = !target || document.activeElement !== target;
     given = isBeside && isNowhere() ? focusBeside(root, around) : document.activeElement;
   };
-  // A press was meant for the control that is not there yet, never for the one beside it. A screen reader sends a click
-  // without a key; with a pointer this is over before the click. The presses that are made up for the live part go through.
+  // At first a press was meant for the control that is not there yet, not for the one beside it. A screen reader sends a
+  // click without a key; with a pointer this is over before the click. The presses made up for the live part go through.
+  // After that, and with any other key, somebody uses what has the focus, and it stays there.
   const hush = (event: KeyboardEvent | MouseEvent) => {
     if (!isBeside || document.activeElement !== given) return;
-    if ('key' in event ? event.key !== 'Enter' && event.key !== ' ' : !event.isTrusted || given === root || !given?.contains(event.target as Node)) return;
+    if ('key' in event ? /^(Tab|Shift|Control|Alt|Meta)$/.test(event.key) : !event.isTrusted || given === root || !given?.contains(event.target as Node)) return;
+    if (performance.now() - since > PATIENCE || 'key' in event && event.key !== 'Enter' && event.key !== ' ') return stop();
     event.preventDefault();
     // The Kit's buttons listen to the key itself.
     event.stopPropagation();
@@ -114,7 +118,7 @@ function keepFocus(root: HTMLElement, {place, around}: Focused) {
     root.removeEventListener('click', hush, true);
     window.removeEventListener('pointerdown', stop, true);
   };
-  const timer = setTimeout(stop, PATIENCE);
+  const timer = setTimeout(stop, FOCUS_PATIENCE);
   watch.observe(root, {childList: true, subtree: true, attributes: true, attributeFilter: ['tabindex', 'disabled']});
   root.addEventListener('keydown', hush, true);
   root.addEventListener('click', hush, true);

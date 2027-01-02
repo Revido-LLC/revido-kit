@@ -109,7 +109,8 @@ const PEEK_INTERACTIVE_TARGETS =
  * button return focus to the opener.
  *
  * Floats inset from the viewport like the dashboard content panel (`--shell-inset`
- * / `--peek-inset`), with card radius and shadow — not flush full-bleed.
+ * / `--peek-inset`), with dialog radius and shadow. With `--drawer-flush: 1`, for
+ * example only on phones, it goes from edge to edge: no gap, corners or border.
  * Expanded mode keeps the same inset on all sides. Compose with PeekHeader /
  * PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
  */
@@ -362,14 +363,11 @@ export function Peek({
   const maxWidthPx = Math.max(MIN_WIDTH_PX, Math.floor((typeof window === "undefined" ? 0 : window.innerWidth) * MAX_WIDTH_RATIO));
   const transition = reduceMotion ? { duration: 0 } : springs.panel;
   const style = {
-    top: `max(${PEEK_INSET}, var(--safe-top))`,
-    // direction-exception: Peek is anchored to the physical right screen edge
-    right: `max(${PEEK_INSET}, var(--safe-right))`,
-    bottom: `max(${PEEK_INSET}, var(--safe-bottom))`,
+    "--panel-inset": PEEK_INSET,
     // direction-exception: expanding Peek reaches the physical left screen edge
-    left: fills ? `max(${PEEK_INSET}, var(--safe-left))` : undefined,
+    left: fills ? "var(--panel-left)" : undefined,
     width: fills ? undefined : width === null ? `var(${WIDTHS[size]})` : `${width}px`,
-    maxWidth: fills ? undefined : `calc(100% - 2 * ${PEEK_INSET})`,
+    maxWidth: fills ? undefined : "calc(100% - 2 * var(--panel-gap))",
   } as CSSProperties;
 
   if (!mounted) return null;
@@ -391,8 +389,13 @@ export function Peek({
                 // panel, and a hidden-overflow box is still a scroll container, so focus or scrollIntoView on an
                 // overlay reaching past the bottom edge scrolled the whole drawer away. A clipped box never scrolls.
                 `screen-insets fixed z-modal flex max-w-full flex-col overflow-clip ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
-                // Always a floating panel (inset, border, dialog corners), on phones and expanded too.
-                "rounded-dialog border border-border",
+                // A floating panel (inset, border, dialog corners), on phones and expanded too. Edge to edge only with `--drawer-flush: 1`.
+                "panel-insets top-(--panel-top) bottom-(--panel-bottom) rounded-(--panel-radius) border-(length:--panel-line) border-border pt-(--panel-pad-top) pb-(--panel-pad-bottom)",
+                // direction-exception: Peek is anchored to the physical right screen edge
+                "right-(--panel-right) pr-(--panel-pad-right)",
+                fills &&
+                  // direction-exception: expanding Peek reaches the physical left screen edge
+                  "pl-(--panel-pad-left)",
                 className,
               )}
               style={style}

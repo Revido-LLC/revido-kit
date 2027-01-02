@@ -229,8 +229,8 @@ export function CheckboxGroup({
   return (
     <AriaCheckboxGroup {...props} ref={ref} data-slot="checkbox-group" className={cn(fieldStyles.root, className)}>
       {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
-      {/* On touch the boxes stand 44px apart, the height of the area to press of each. */}
-      <div className={cn("flex gap-2", orientation === "vertical" ? "flex-col pointer-coarse:gap-6" : "flex-row flex-wrap gap-x-4 pointer-coarse:gap-y-6")}>
+      {/* On touch the boxes stand 44px apart, the height of the area to press of each, and the label further from the first. */}
+      <div className={cn("flex gap-2", orientation === "vertical" ? "flex-col pointer-coarse:gap-6" : "flex-row flex-wrap gap-x-4 pointer-coarse:gap-y-6", label && "pointer-coarse:pt-2")}>
         {/* The group's label slot belongs to the group, not to labels inside items. */}
         <LabelContext.Provider value={null}>{children}</LabelContext.Provider>
       </div>

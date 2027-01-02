@@ -743,7 +743,7 @@ export function Calendar<T extends DateValue>({
       ref={ref}
       visibleDuration={{ months: visibleMonths }}
       data-slot="calendar"
-      className={cn("inline-block", className)}
+      className={cn("inline-block max-sm:block", className)}
     >
       <CalendarBody name={props["aria-label"]} range={false} timeZone={timeZone} size={size} visibleMonths={visibleMonths} showFooter={showFooter} errorMessage={errorMessage} />
     </AriaCalendar>

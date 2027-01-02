@@ -2416,7 +2416,7 @@
           "name": "footer",
           "type": "ReactNode",
           "required": false,
-          "description": "Optional reassurance or legal links below the content.",
+          "description": "Optional reassurance or legal links below the content. Stays at the bottom of a layout that is as high as the screen: `className=\"min-h-dvh\"`.",
           "source": "kit"
         },
         {
@@ -2440,6 +2440,14 @@
           "required": false,
           "default": "\"split\"",
           "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
+          "source": "kit"
+        },
+        {
+          "name": "verticalAlign",
+          "type": "\"center\" | \"top\"",
+          "required": false,
+          "default": "\"center\"",
+          "description": "Where the title and content stand when the layout is higher than they are, as with `className=\"min-h-dvh\"`.",
           "source": "kit"
         },
         {
@@ -3395,7 +3403,7 @@
           "source": "dom"
         }
       ],
-      "sample": "import { Breakdown } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Breakdown\n      aria-label=\"Order total\"\n      lines={[\n        { id: \"price\", label: \"Price\", value: \"€ 100.00\" },\n        { id: \"vat\", label: \"VAT\", value: \"€ 21.00\", operator: \"plus\" },\n      ]}\n      result={{ id: \"total\", label: \"Total\", value: \"€ 121.00\" }}\n    />\n  );\n}\n"
+      "sample": "import { Breakdown } from \"@revido/kit\";\n\nexport function Example() {\n  return (\n    <Breakdown\n      aria-label=\"Order total\"\n      lines={[\n        { id: \"price\", label: \"Price\", value: \"€100.00\" },\n        { id: \"vat\", label: \"VAT\", value: \"€21.00\", operator: \"plus\" },\n      ]}\n      result={{ id: \"total\", label: \"Total\", value: \"€121.00\" }}\n    />\n  );\n}\n"
     },
     {
       "slug": "bulk-action-bar",
@@ -4507,7 +4515,7 @@
         {
           "name": "Anatomy",
           "description": "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card. Space content siblings with flex/grid gaps, then container padding; cards have no outer margins.",
-          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
+          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         },
         {
           "name": "Interactive",
@@ -4628,7 +4636,7 @@
         {
           "name": "Anatomy",
           "description": "Shows CardAction in the Card pattern. Use it when composing that part of Card.",
-          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
+          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         }
       ],
       "props": [
@@ -4690,7 +4698,7 @@
         {
           "name": "Anatomy",
           "description": "Shows CardContent in the Card pattern. Use it when composing that part of Card.",
-          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
+          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         }
       ],
       "props": [
@@ -4752,7 +4760,7 @@
         {
           "name": "Anatomy",
           "description": "Shows CardDescription in the Card pattern. Use it when composing that part of Card.",
-          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
+          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         }
       ],
       "props": [
@@ -4814,7 +4822,7 @@
         {
           "name": "Anatomy",
           "description": "Shows CardFooter in the Card pattern. Use it when composing that part of Card.",
-          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
+          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         }
       ],
       "props": [
@@ -4876,7 +4884,7 @@
         {
           "name": "Anatomy",
           "description": "Shows CardHeader in the Card pattern. Use it when composing that part of Card.",
-          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
+          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         }
       ],
       "props": [
@@ -4945,7 +4953,7 @@
         {
           "name": "Anatomy",
           "description": "Shows CardTitle in the Card pattern. Use it when composing that part of Card.",
-          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
+          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€62,000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         }
       ],
       "props": [
@@ -19147,7 +19155,7 @@
       "category": "layout",
       "status": "stable",
       "description": "A status lane with a labelled header and independently scrolling body.",
-      "docs": "A status lane with a labelled header and independently scrolling body.\nWidth is the --kanban-column-width token, defaulting to 80 spacing units\n(320px in the Kit theme). Override the token for a whole board, not each\ncolumn's width utility. App drag/drop refs and state are optional.",
+      "docs": "A status lane with a labelled header and independently scrolling body.\nWidth is the --kanban-column-width token, defaulting to 80 spacing units\n(320px in the Kit theme). Directly in a board that is narrower than that, as on a\nsmall phone, it is less, so the edge of the next lane shows; a width of your own\nstays as it is. Override the token for a whole board, not each column's width utility. App drag/drop refs and state are optional.",
       "whenToUse": [
         "Use KanbanColumn when composing KanbanBoard.",
         "Workflow boards with a status lane per column, inside Page bleed fill.",
@@ -23475,7 +23483,7 @@
         {
           "name": "Compact and comfortable",
           "description": "Shows compact and comfortable with MessagePreview. Use it for review a prepared reply before an explicit action.",
-          "code": "<MessagePreview text=\"Prepared reply\" supporting=\"Service: € 208.00\" onOpen={open} openLabel=\"Edit reply\" actions={<Button onPress={send}>Send</Button>} />"
+          "code": "<MessagePreview text=\"Prepared reply\" supporting=\"Service: €208.00\" onOpen={open} openLabel=\"Edit reply\" actions={<Button onPress={send}>Send</Button>} />"
         },
         {
           "name": "Pending and failure",
@@ -26635,7 +26643,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset.",
-      "docs": "Record peek: springs in from the right beside the page, drag (or ←/→ on the\nhandle) resizes it, width is remembered in a cookie, Enter expands to full\nwidth when focus is inside.\n\nFocus containment: page controls that sit under the Peek are made `inert`, so\nTab never lands on something you cannot see. A partial-width Peek leaves the\nvisible rest of the page usable, also the free part of a page-wide list (Tab\nfrom its last control returns to the opener). When the Peek is as wide as the viewport it is modal: `aria-modal`,\nthe rest of the app is `inert`, and Tab wraps inside it. Escape and the close\nbutton return focus to the opener.\n\nFloats inset from the viewport like the dashboard content panel (`--shell-inset`\n/ `--peek-inset`), with card radius and shadow — not flush full-bleed.\nExpanded mode keeps the same inset on all sides. Compose with PeekHeader /\nPeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.",
+      "docs": "Record peek: springs in from the right beside the page, drag (or ←/→ on the\nhandle) resizes it, width is remembered in a cookie, Enter expands to full\nwidth when focus is inside.\n\nFocus containment: page controls that sit under the Peek are made `inert`, so\nTab never lands on something you cannot see. A partial-width Peek leaves the\nvisible rest of the page usable, also the free part of a page-wide list (Tab\nfrom its last control returns to the opener). When the Peek is as wide as the viewport it is modal: `aria-modal`,\nthe rest of the app is `inert`, and Tab wraps inside it. Escape and the close\nbutton return focus to the opener.\n\nFloats inset from the viewport like the dashboard content panel (`--shell-inset`\n/ `--peek-inset`), with dialog radius and shadow. With `--drawer-flush: 1`, for\nexample only on phones, it goes from edge to edge: no gap, corners or border.\nExpanded mode keeps the same inset on all sides. Compose with PeekHeader /\nPeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.",
       "whenToUse": [
         "Space-to-peek on a list row (details beside the list).",
         "Quick inspection of a record without leaving the page."
@@ -35031,6 +35039,7 @@
         "drawer-width-lg",
         "drawer-width-xl",
         "drawer-inset",
+        "drawer-flush",
         "z-overlay"
       ],
       "related": [
@@ -35263,6 +35272,7 @@
         "drawer-width-lg",
         "drawer-width-xl",
         "drawer-inset",
+        "drawer-flush",
         "z-overlay"
       ],
       "related": [
@@ -35331,6 +35341,7 @@
         "drawer-width-lg",
         "drawer-width-xl",
         "drawer-inset",
+        "drawer-flush",
         "z-overlay"
       ],
       "related": [
@@ -35490,6 +35501,7 @@
         "drawer-width-lg",
         "drawer-width-xl",
         "drawer-inset",
+        "drawer-flush",
         "z-overlay"
       ],
       "related": [
@@ -35558,6 +35570,7 @@
         "drawer-width-lg",
         "drawer-width-xl",
         "drawer-inset",
+        "drawer-flush",
         "z-overlay"
       ],
       "related": [
@@ -35626,6 +35639,7 @@
         "drawer-width-lg",
         "drawer-width-xl",
         "drawer-inset",
+        "drawer-flush",
         "z-overlay"
       ],
       "related": [
@@ -35694,6 +35708,7 @@
         "drawer-width-lg",
         "drawer-width-xl",
         "drawer-inset",
+        "drawer-flush",
         "z-overlay"
       ],
       "related": [
@@ -37896,7 +37911,7 @@
         {
           "name": "In a narrow place",
           "description": "A number stays whole: it gets smaller where the card has no room for it at full size.",
-          "code": "<StatCard label=\"Revenue\" value=\"€1.284.500,00\" />"
+          "code": "<StatCard label=\"Revenue\" value=\"€1,284,500.00\" />"
         },
         {
           "name": "Aligned footer actions",

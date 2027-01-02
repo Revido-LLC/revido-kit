@@ -248,7 +248,7 @@ export function PageHeader({
   }
 
   return (
-    <div data-slot="page-header" className={cn("flex flex-col gap-3", inRow, className)}>
+    <div data-slot="page-header" className={cn("flex flex-col gap-3 pointer-coarse:gap-y-1", inRow, className)}>
       {/* max-w-full keeps a non-stretching parent (align-items: flex-start) from sizing this column to max-content, so the title can truncate. */}
       <div className="flex min-w-0 max-w-full flex-col gap-1">
         <div className={cn("flex min-w-0 items-center gap-2", accessoryPlacement === "inline" ? "flex-nowrap" : "flex-wrap")}>
@@ -269,7 +269,12 @@ export function PageHeader({
 function ActionsRow({ className, ...props }: ComponentProps<"div">) {
   const ref = useRef<HTMLDivElement>(null);
   useScrollFade(ref);
-  return <div {...props} ref={ref} className={cn("flex items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x [&::-webkit-scrollbar]:hidden", className)} />;
+  return <div {...props} ref={ref} className={cn(
+    "flex items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x [&::-webkit-scrollbar]:hidden",
+    // A row that scrolls also cuts off what reaches out of it above and below: room for the touch area of its buttons.
+    "pointer-coarse:min-h-(--size-step-11)",
+    className,
+  )} />;
 }
 
 /** Below md, custom (non-structured) page actions keep one right-aligned row with reserved height. */

@@ -78,6 +78,8 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
         // spacing-exception: breakout — padding cannot widen a child
         breakout && "-mx-4 md:-mx-6",
         scrollable && "scroll-fade-x",
+        // In a narrow board a lane leaves room for the edge of the next one. Only here: elsewhere a share of the parent may be a share of the lane itself.
+        "*:data-[slot=kanban-column]:not-only:[--kanban-column-room:calc(100%-var(--spacing)*8)]",
         className,
       )}
       onKeyDown={(event) => {
@@ -155,14 +157,15 @@ function secondaryCountName({ value, label }: { value: number | string; label: s
 /**
  * A status lane with a labelled header and independently scrolling body.
  * Width is the --kanban-column-width token, defaulting to 80 spacing units
- * (320px in the Kit theme). Override the token for a whole board, not each
- * column's width utility. App drag/drop refs and state are optional.
+ * (320px in the Kit theme). Directly in a board that is narrower than that, as on a
+ * small phone, it is less, so the edge of the next lane shows; a width of your own
+ * stays as it is. Override the token for a whole board, not each column's width utility. App drag/drop refs and state are optional.
  */
 export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, secondaryCount, tooltip, trailing, addAction,
   setNodeRef, isOver = false, bodyClassName, children, className, style, ...props }: KanbanColumnProps) {
   return (
     <section {...props} aria-label={props["aria-label"] ?? name} data-slot="kanban-column"
-      style={{ width: "var(--kanban-column-width, calc(var(--spacing) * 80))", ...style }}
+      style={{ width: "var(--kanban-column-width, min(calc(var(--spacing) * 80), var(--kanban-column-room, 100vw)))", ...style }}
       className={cn("relative flex h-full min-h-0 shrink-0 snap-start flex-col gap-1 rounded-card border border-border-subtle p-1.5", surfaceTier.lane, className)}>
       <div data-slot="kanban-column-header" className="flex h-(--size-step-8) shrink-0 items-center gap-2 px-1 text-body">
         <StatusIcon category={statusIcon} color={statusColor} />

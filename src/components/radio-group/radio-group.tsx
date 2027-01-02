@@ -136,7 +136,7 @@ export function RadioGroup({
       {label ? <FieldLabel hideRequiredMark={hideRequiredMark}>{label}</FieldLabel> : null}
       {/* The group's label slot belongs to the group, not to labels inside items. */}
       <LabelContext.Provider value={null}>
-        {hasChrome ? <HasTouchRoomContext value><div className={cn(itemsLayout, orientation === "horizontal" ? "pointer-coarse:gap-y-6" : "pointer-coarse:gap-6")}>{children}</div></HasTouchRoomContext> : children}
+        {hasChrome ? <HasTouchRoomContext value><div className={cn(itemsLayout, orientation === "horizontal" ? "pointer-coarse:gap-y-6" : "pointer-coarse:gap-6", label && "pointer-coarse:pt-2")}>{children}</div></HasTouchRoomContext> : children}
       </LabelContext.Provider>
       {hasChrome ? <FieldHelp description={description} errorMessage={errorMessage} /> : null}
     </AriaRadioGroup>

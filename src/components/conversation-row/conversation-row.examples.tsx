@@ -24,7 +24,7 @@ function Inbox() {
         title="Hanna Vos"
         time="10:32"
         preview="Is my bike ready today?"
-        reply={{ icon: <PencilLine />, text: "Reply ready: new chain and brake pads", value: "€ 84.50" }}
+        reply={{ icon: <PencilLine />, text: "Reply ready: new chain and brake pads", value: "€84.50" }}
         owner={<Avatar size="sm" name="Milan Peters" />}
         actions={rowActions}
         isUnread

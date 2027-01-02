@@ -17,9 +17,11 @@ export interface AuthLayoutProps extends Omit<ComponentProps<"main">, "title"> {
    * at every width, for a short form without an `aside`.
    */
   layout?: "split" | "centered";
+  /** Where the title and content stand when the layout is higher than they are, as with `className="min-h-dvh"`. @default "center" */
+  verticalAlign?: "center" | "top";
   /** Optional supporting content, visible beside the form on wide screens. Only with the `split` layout. */
   aside?: ReactNode;
-  /** Optional reassurance or legal links below the content. */
+  /** Optional reassurance or legal links below the content. Stays at the bottom of a layout that is as high as the screen: `className="min-h-dvh"`. */
   footer?: ReactNode;
 }
 
@@ -36,6 +38,7 @@ export function AuthLayout({
   description,
   header,
   layout = "split",
+  verticalAlign = "center",
   aside,
   footer,
   children,
@@ -66,7 +69,7 @@ export function AuthLayout({
       ) : null}
       <div
         data-slot="auth-layout-body"
-        className={cn("grid w-full min-w-0 max-w-5xl flex-1 self-center content-center justify-items-center gap-8 py-8 sm:py-12", isSplit && "lg:grid-cols-2 lg:items-center lg:gap-16")}
+        className={cn("grid w-full min-w-0 max-w-5xl flex-1 self-center justify-items-center gap-8 py-8 sm:py-12", verticalAlign === "top" ? "content-start" : "content-center", isSplit && "lg:grid-cols-2 lg:gap-16", isSplit && verticalAlign === "center" && "lg:items-center")}
       >
         <div
           data-slot="auth-layout-intro"

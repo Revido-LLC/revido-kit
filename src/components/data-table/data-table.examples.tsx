@@ -52,9 +52,9 @@ const previewColumns = previewHelper.columns([
 
 type Invoice = { id: string; number: string; client: string; due: string; status: "paid" | "open"; amount: string };
 const INVOICES: Invoice[] = [
-  { id: "1", number: "2026-041", client: "Van Dijk Bikes", due: "12 Jan 2027", status: "open", amount: "€ 1.240,00" },
-  { id: "2", number: "2026-040", client: "Noor Interiors", due: "4 Jan 2027", status: "open", amount: "€ 860,50" },
-  { id: "3", number: "2026-039", client: "Atelier Claes", due: "28 Dec 2026", status: "paid", amount: "€ 2.115,00" },
+  { id: "1", number: "2026-041", client: "Van Dijk Bikes", due: "12 Jan 2027", status: "open", amount: "€1,240.00" },
+  { id: "2", number: "2026-040", client: "Noor Interiors", due: "4 Jan 2027", status: "open", amount: "€860.50" },
+  { id: "3", number: "2026-039", client: "Atelier Claes", due: "28 Dec 2026", status: "paid", amount: "€2,115.00" },
 ];
 const invoiceHelper = createDataTableColumnHelper<Invoice>();
 const invoiceColumns = invoiceHelper.columns([

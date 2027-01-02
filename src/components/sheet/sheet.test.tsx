@@ -103,7 +103,7 @@ describe("Sheet", () => {
     // The panel owns the room for the home bar, so a sheet without a footer has it too.
     expect(document.querySelector('[data-slot="sheet-panel"]')).toHaveClass("pb-(--safe-bottom)");
   });
-  it.each([["left", "border"], ["right", "border"], ["bottom", "border-t"]] as const)("uses the shared border and drawer layer on the %s side", (side, border) => {
+  it.each([["left", "border-(length:--panel-line)"], ["right", "border-(length:--panel-line)"], ["bottom", "border-t"]] as const)("uses the shared border and drawer layer on the %s side", (side, border) => {
     render(<Example side={side} />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     expect(document.querySelector('[data-slot="sheet-panel"]')).toHaveClass("border-border", border);
@@ -117,10 +117,10 @@ describe("Sheet", () => {
     render(<Example side={side} />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
-    // Inset on top, bottom and its own edge (token gap), at every size, rather than flush full-bleed.
-    expect(panel).toHaveClass("top-[max(var(--drawer-inset),var(--safe-top))]", `${side}-[max(var(--drawer-inset),var(--safe-${side}))]`, "rounded-dialog", "border", "shadow-dialog");
+    // Inset on top, bottom and its own edge (token gap), at every size. Only --drawer-flush takes that away.
+    expect(panel).toHaveClass("panel-insets", "top-(--panel-top)", `${side}-(--panel-${side})`, "rounded-(--panel-radius)", "border-(length:--panel-line)", "shadow-dialog");
     expect(panel).not.toHaveClass("inset-y-0", "h-full");
-    expect(panel.style.maxWidth).toContain("--drawer-inset");
+    expect(panel.style.maxWidth).toContain("--panel-gap");
   });
 
   it("keeps the bottom sheet attached to the bottom edge", () => {

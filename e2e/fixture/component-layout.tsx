@@ -1,6 +1,6 @@
-import { Component, useState, type ReactNode } from "react";
+import { Component, useState, type CSSProperties, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { Badge, Button, Card, CardAction, CardDescription, CardHeader, CardTitle, CollapsibleCard, ComboChart, CommandDialog, CommandInput, CommandItem, CommandList, DataTable, defineStatuses, DialogTrigger, KanbanBoard, KanbanCard, KanbanCardTitle, KanbanColumn, KanbanEmptyState, KitProvider, Menu, MenuItem, MenuTrigger, Popover, ResizableGroup, ResizableHandle, ResizablePanel, SetupChecklist, Status, SubmenuTrigger } from "../../src";
+import { AuthLayout, Badge, Button, Calendar, Card, CardAction, CardDescription, CardHeader, CardTitle, Checkbox, CheckboxGroup, CollapsibleCard, ComboChart, CommandDialog, CommandInput, CommandItem, CommandList, DataTable, defineStatuses, DialogTrigger, KanbanBoard, KanbanCard, KanbanCardTitle, KanbanColumn, KanbanEmptyState, KitProvider, Menu, MenuItem, MenuTrigger, PageHeader, Popover, Radio, RadioGroup, RecordDrawer, ResizableGroup, ResizableHandle, ResizablePanel, SetupChecklist, Sheet, Status, SubmenuTrigger } from "../../src";
 import "./style.css";
 
 /** Small layouts that only a browser can measure: `?case=kanban`, with `&theme=dark` and `&dir=rtl`. */
@@ -8,9 +8,13 @@ const query = new URLSearchParams(location.search);
 const dir = query.get("dir") === "rtl" ? "rtl" : "ltr";
 document.documentElement.classList.toggle("dark", query.get("theme") === "dark");
 document.documentElement.dir = dir;
+if (query.has("flush")) document.documentElement.style.setProperty("--drawer-flush", "1");
+if (query.has("edge")) document.documentElement.style.setProperty("--shell-inset", "0px");
 
 const card = (title: string) => <KanbanCard key={title}><KanbanCardTitle>{title}</KanbanCardTitle></KanbanCard>;
 const cards = ["Client portal", "Invoice export", "Team calendar"].map(card);
+
+const lane = (name: string) => <KanbanColumn key={name} name={name} count={1}>{card(name)}</KanbanColumn>;
 
 const work = defineStatuses({ doing: { label: "In progress", category: "in-progress" }, late: { label: "Overdue", tone: "danger" } });
 const tasks = [{ id: "1", name: "Client portal", status: "doing", owner: "Ada Lovelace", due: "12 Oct" }, { id: "2", name: "Invoice export", status: "late", owner: "Bo Smith", due: "14 Oct" }];
@@ -46,6 +50,23 @@ const CASES: Record<string, ReactNode> = {
     <KanbanColumn name="Empty" count={0}><KanbanEmptyState message="No items yet" onAction={() => {}} actionLabel="Add item" /></KanbanColumn>
     <KanbanColumn name="Over" count={0} isOver><KanbanEmptyState message="No items yet" isOver onAction={() => {}} actionLabel="Add item" /></KanbanColumn>
   </KanbanBoard>,
+  lanes: <>{([["wide", 800, 2], ["narrow", 300, 2], ["single", 300, 1]] as const).map(([name, width, count]) => <div key={name} data-lanes={name} style={{ width }}>
+    <KanbanBoard aria-label={name} fill={false}>{["To do", "Done"].slice(0, count).map(lane)}</KanbanBoard>
+  </div>)}
+    <div data-lanes="own" style={{ width: 300, "--kanban-column-width": "280px" } as CSSProperties}><KanbanBoard aria-label="own" fill={false}>{["To do", "Done"].map(lane)}</KanbanBoard></div>
+    <div data-lanes="track" className="overflow-x-auto"><div className="flex w-max">{["To do", "Done"].map(lane)}</div></div>
+    <div data-lanes="inline" className="inline-flex">{lane("To do")}</div>
+  </>,
+  header: <div className="py-4"><PageHeader title="Projects" primaryAction={{ label: "New project", onPress: () => {} }} /></div>,
+  drawer: <RecordDrawer isOpen onOpenChange={() => {}} recordType="Task" title="Client portal">Details</RecordDrawer>,
+  sheet: <Sheet isOpen aria-label="Filters" {...(query.has("padded") ? { className: "p-6" } : {})}>Body</Sheet>,
+  bottom: <Sheet isOpen side="bottom" aria-label="Filters">Body</Sheet>,
+  calendar: <div data-testid="place"><Calendar aria-label="Date" /></div>,
+  groups: <div className="flex flex-col gap-6 p-4">
+    <RadioGroup label="Plan"><Radio value="a">Small</Radio><Radio value="b">Large</Radio></RadioGroup>
+    <CheckboxGroup label="Days"><Checkbox value="a">Monday</Checkbox><Checkbox value="b">Tuesday</Checkbox></CheckboxGroup>
+  </div>,
+  signin: <AuthLayout layout="centered" verticalAlign="top" className="min-h-dvh" title="Sign in" footer="Private">Form</AuthLayout>,
   collapsible: <>{[240, 320, 480].map((width) => <div key={width} className="contents">
     {narrow(width, <SetupChecklist title="Set up your workspace" description="Finish these steps to start working." steps={steps} />)}
     {narrow(width, <CollapsibleCard title="Billing summary" summary={<Badge tone="success">Paid in full</Badge>}>Body</CollapsibleCard>)}

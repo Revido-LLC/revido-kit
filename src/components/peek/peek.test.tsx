@@ -145,15 +145,12 @@ describe("Peek", () => {
     const panel = document.querySelector('[data-slot="peek"]') as HTMLElement;
     expect(panel).toBeTruthy();
     expect(panel.hasAttribute("data-inset")).toBe(true);
-    // Rounded and bordered at every width (no phone-only flush variant), and inset even without an app shell.
-    expect(panel.className).toContain("rounded-dialog");
+    // Rounded and bordered at every width (edge to edge only with --drawer-flush), and inset even without an app shell.
+    expect(panel).toHaveClass("panel-insets", "rounded-(--panel-radius)", "top-(--panel-top)", "right-(--panel-right)", "bottom-(--panel-bottom)");
     expect(panel.className).not.toContain("rounded-none");
     expect(panel.className).not.toContain("max-md:");
     expect(panel.className).toContain("shadow-dialog");
-    for (const edge of [panel.style.top, panel.style.right, panel.style.bottom]) {
-      expect(edge).toContain("--peek-inset");
-      expect(edge).toContain("--drawer-inset");
-    }
+    expect(panel.style.getPropertyValue("--panel-inset")).toBe("var(--peek-inset, var(--drawer-inset))");
   });
 
   it("notifies onExitComplete after isOpen becomes false", async () => {

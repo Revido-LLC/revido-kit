@@ -110,7 +110,7 @@ function StatesExample() {
       <ChatBubble messageId="unsupported" sender="Sarah" time="17:58" direction="in" position="middle" unsupported />
       <ChatBubble messageId="unavailable" sender="Sarah" time="17:59" direction="in" position="last" attachments={[{ id: "missing", kind: "unavailable" }]} />
     </ChatMessageGroup>
-    <ChatBubble messageId="draft" sender="You" direction="out" status="draft" header="Reply ready" draftLabel="not sent yet" text="Shall we take the old sofa with us? It's € 45." onOpen={() => {}} openLabel="Edit reply" footer={<><Button variant="outline" size="sm">Edit</Button><Button size="sm">Send</Button></>} />
+    <ChatBubble messageId="draft" sender="You" direction="out" status="draft" header="Reply ready" draftLabel="not sent yet" text="Shall we take the old sofa with us? It's €45." onOpen={() => {}} openLabel="Edit reply" footer={<><Button variant="outline" size="sm">Edit</Button><Button size="sm">Send</Button></>} />
   </>;
 }
 

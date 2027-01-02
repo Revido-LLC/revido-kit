@@ -49,7 +49,7 @@ export const { meta, examples } = defineExamples(
           <CardTitle>{title}</CardTitle>
           <CardDescription>Invoiced, excl. VAT</CardDescription>
         </CardHeader>
-        <CardContent><div className="text-2xl font-semibold tabular-nums">€ 48.250</div></CardContent>
+        <CardContent><div className="text-2xl font-semibold tabular-nums">€48,250</div></CardContent>
       </Card>
     ),
   },
@@ -84,7 +84,7 @@ export const { meta, examples } = defineExamples(
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+              <span className="text-2xl font-semibold tabular-nums">€62,000</span>
               <Badge variant="soft" tone="success">+12% vs last month</Badge>
             </div>
             <div className="flex items-center justify-between">
@@ -123,7 +123,7 @@ export const { meta, examples } = defineExamples(
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
     <div className="flex items-baseline gap-2">
-      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <span className="text-2xl font-semibold tabular-nums">€62,000</span>
       <Badge variant="soft" tone="success">+12% vs last month</Badge>
     </div>
     <div className="flex items-center justify-between">

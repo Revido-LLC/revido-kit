@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import {createElement, useEffect, useState, type ChangeEvent, type ComponentType} from 'react';
+import {createElement, useEffect, useLayoutEffect, useState, type ChangeEvent, type ComponentType} from 'react';
 import {act, cleanup, fireEvent, waitFor} from '@testing-library/react';
 import {hydrateRoot, type Root} from 'react-dom/client';
 import {renderToString} from 'react-dom/server';
@@ -150,6 +150,57 @@ it('waits for a control that the live part draws a moment later', async () => {
   await arrive();
   await waitFor(() => expect(box.querySelectorAll('button')[1]?.textContent).toBe('Pressed 1'));
   expect(document.activeElement).toBe(box.querySelectorAll('button')[1]);
+});
+
+it('keeps the focus beside a control that comes later, on the side somebody came from', async () => {
+  isDrawing = true;
+  const drawn = serverDrawn(Late);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelectorAll('button')[1]!.focus());
+  await arrive();
+  // Never on the page itself: the next Tab would begin at its top.
+  expect(document.activeElement).toBe(box.querySelectorAll('button')[0]);
+  await waitFor(() => expect(document.activeElement).toBe(box.querySelectorAll('button')[1]));
+});
+
+/** The live part has no button like the one that was drawn. */
+const Renamed = () => createElement('button', {type: 'button'}, typeof document === 'undefined' || isDrawing ? 'Old name' : 'New name');
+
+it('keeps the focus in the part when its control is gone for good', async () => {
+  isDrawing = true;
+  const drawn = serverDrawn(Renamed);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelector('button')!.focus());
+  await arrive();
+  await waitFor(() => expect(box.textContent).toContain('New name'));
+  expect(document.activeElement).not.toBe(document.body);
+  expect(document.activeElement!.contains(box.querySelector('button')) || box.contains(document.activeElement)).toBe(true);
+});
+
+/** As tabs do: the first live drawing is replaced by another one at once. */
+function Twice() {
+  const [isSecond, setSecond] = useState(false);
+  useLayoutEffect(() => setSecond(true), []);
+  return createElement('div', {key: String(isSecond)}, createElement(Counter));
+}
+
+it('keeps the focus when the live part draws itself twice', async () => {
+  const {box, arrive} = await serverDrawn(Twice);
+  act(() => box.querySelector('input')!.focus());
+  await arrive();
+  expect(document.activeElement).toBe(box.querySelector('input'));
+});
+
+it('leaves somebody alone who takes the focus away from the part', async () => {
+  const {box, arrive} = await serverDrawn();
+  act(() => box.querySelector('input')!.focus());
+  await arrive();
+  act(() => box.querySelector('input')!.blur());
+  box.append(document.createElement('p'));
+  await act(() => new Promise(resolve => setTimeout(resolve, 20)));
+  expect(document.activeElement).toBe(document.body);
 });
 
 it('does not call somebody back who went on meanwhile', async () => {

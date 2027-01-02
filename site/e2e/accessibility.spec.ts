@@ -131,6 +131,30 @@ test('somebody faster than the home page goes back up with the keyboard and miss
   }
 });
 
+// Each of these is drawn a moment later than its part, or twice: a table measures its room first, and so do tabs.
+for (const [what, selector, name] of [['a column of a table', 'main button', 'Status'], ['a field in a row of a table', 'main button', 'Status of Winter routes'], ['the text of a tab', 'main [role=tabpanel][tabindex]', '']] as const) {
+  test(`the focus on ${what} stays on the page while the home page goes live`, async ({page}) => {
+    await page.addInitScript(([selector, name]) => {
+      addEventListener('DOMContentLoaded', () => {
+        const drawn = [...document.querySelectorAll<HTMLElement>(selector)].find(element => !name || (element.getAttribute('aria-label') ?? element.textContent) === name)!;
+        drawn.focus({preventScroll: true});
+        const seen = {had: document.activeElement === drawn, isLive: false, lost: 0};
+        Object.assign(window, {seen});
+        const look = () => {
+          seen.isLive ||= !drawn.isConnected;
+          if (document.activeElement === document.body) seen.lost += 1;
+          requestAnimationFrame(look);
+        };
+        look();
+      });
+    }, [selector, name] as const);
+    await page.goto('/');
+    await expect.poll(() => page.evaluate(() => (window as unknown as {seen: object}).seen)).toMatchObject({had: true, isLive: true});
+    await page.waitForTimeout(1200);
+    expect(await page.evaluate(() => (window as unknown as {seen: object}).seen)).toEqual({had: true, isLive: true, lost: 0});
+  });
+}
+
 test('the sample app on a phone does not repeat the name of the site menu', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   for (const path of ['/', '/colors']) {

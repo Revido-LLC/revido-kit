@@ -35,6 +35,8 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
   const chosen = useRef<Element | null>(null);
   const hovered = useRef<Element | null>(null);
   const shared = useRef<Element[]>([]);
+  /** How often the whole page was looked at. What is outlined with a part is looked up again then: the page can have been drawn anew. */
+  const [looks, setLooks] = useState(0);
 
   // Everything known about the page belongs to one page, mode and theme.
   const known = useRef<{page: string; look?: StageView['look']}>({page: ''});
@@ -52,8 +54,13 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
     if (pageChanged || lookChanged) trace.reset(look, mode, leads && !pageChanged);
     known.current = {page, look};
     const again = () => {
+      setLooks(count => count + 1);
       // Another value can matter now: the corners of the sheet only do once there is room around it.
-      if (leads && chosen.current?.isConnected) tell({kit: 'known', part: trace.partAt(chosen.current)?.info ?? null});
+      const part = chosen.current;
+      if (!leads || !part?.isConnected) return;
+      tell({kit: 'known', part: trace.partAt(part)?.info ?? null});
+      // It can have been chosen after this look at the page began, and have come too late for it.
+      trace.catchUp(part);
     };
     const timer = setTimeout(() => {
       // The other side of a divider only shows what is chosen; on a large page it does without the rest.
@@ -71,6 +78,7 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
       const found = tracer.current!.partAt(target);
       chosen.current = found?.element ?? null;
       tell({kit: 'chosen', part: found?.info ?? null});
+      if (found) tracer.current!.catchUp(found.element);
     };
     const block = (event: Event) => {
       if (!inPage(event.target)) return;
@@ -137,7 +145,7 @@ export function StageMarks({view, content, tell}: {view: StageView; content: str
     const {elements} = tracer.current!.sharedBy(marked, chosen.current);
     const visible = elements.filter(element => boxOf(element, 0));
     shared.current = visible.length <= MOST ? visible : [];
-  }, [editing, selected, marked, content, mode]);
+  }, [editing, selected, marked, content, mode, looks]);
 
   // The page scrolls, moves and changes size under the outlines, so they follow it every frame while there are any.
   useEffect(() => {

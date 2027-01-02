@@ -1,19 +1,23 @@
 import type {Metadata} from 'next';
-import {Button, Icon, PageInset} from '@revido/kit';
-import {ArrowUpRight} from 'lucide-react';
-import {StudioSlot} from '../../features/studio/provider';
-export const metadata:Metadata={title:'Shared page — Revido Kit',robots:{index:false,follow:false},referrer:'no-referrer'};
+import {Button, Icon} from '@revido/kit';
+import {ArrowRight} from 'lucide-react';
+import {SharedPage} from '../../features/docs/shared-page';
+import {SITE_NAME} from '../../features/seo/site';
+
+export const metadata: Metadata = {title: `Shared page | ${SITE_NAME}`, robots: {index: false, follow: false}, referrer: 'no-referrer'};
+
 export default function SharePage() {
   return <main id="main-content" tabIndex={-1} className="document">
-    <div className="document-hero">
-      <PageInset className="document-head">
+    <div className="document-head share-head">
+      <div className="grid gap-4">
         <h1>Shared page</h1>
-        <Button href="/build" variant="outline" shape="control">Build your own page <Icon as={ArrowUpRight} size="sm" /></Button>
-      </PageInset>
+        <p>Somebody made this page with Kit components, and shared it with you.</p>
+      </div>
+      <Button size="lg" variant="outline" href="/build">Build your own page<Icon as={ArrowRight} className="rtl:-scale-x-100" /></Button>
     </div>
-    <PageInset className="document-body share-body">
-      <StudioSlot mode="share" />
+    <div className="document-body share-body">
+      <SharedPage />
       <noscript>JavaScript is required to view this shared page.</noscript>
-    </PageInset>
+    </div>
   </main>;
 }

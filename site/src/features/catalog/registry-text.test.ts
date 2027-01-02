@@ -18,6 +18,13 @@ describe('registry text', () => {
     expect(html('See [MDN](https://example.com/a#b).')).toMatch(/^See <a [^>]*href="https:\/\/example\.com\/a#b"[^>]*>MDN.*<\/a>\.$/);
     expect(html('See [MDN](https://example.com/a#b).', false)).toBe('See MDN.');
   });
+  it('links the names of other components when it knows their pages', () => {
+    const pathOf = (name: string) => ['Switch', 'DataTable'].includes(name) ? `/components/${name.toLowerCase()}` : undefined;
+    const linked = renderToStaticMarkup(createElement(RegistryText, {pathOf, children: 'Switch rows — use Switch, `DataTable` or KanbanBoard.'}));
+    expect(linked.match(/href="[^"]+"/g)).toEqual(['href="/components/switch"', 'href="/components/datatable"']);
+    expect(linked.startsWith('Switch rows')).toBe(true);
+    expect(html('The row of an {@link AccordionItem}.')).toBe('The row of an <code>AccordionItem</code>.');
+  });
   it('does not turn a script address into a link', () => {
     expect(html('[x](javascript:alert)')).toBe('[x](javascript:alert)');
   });

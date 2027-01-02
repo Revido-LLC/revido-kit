@@ -1,53 +1,92 @@
 'use client';
 
-import {Avatar, Badge, Button, Card, Icon, Link, StatCard} from '@revido/kit';
-import {ArrowUpRight} from 'lucide-react';
+import type {CSSProperties, ReactNode} from 'react';
+import {Avatar, Button, Icon, StatCard, Status, defineStatuses} from '@revido/kit';
+import {ArrowRight} from 'lucide-react';
 import {useRouter} from 'next/navigation';
-import {AssistantMark} from '../brand/assistant-mark';
 import {useStudio} from '../studio/provider';
 import {starterGallery, type StudioSeed} from '../studio/starters';
-import {inspirationOf, workflowExamples} from './workflow-examples';
+import {AppPicture} from './app-picture';
+import {SHOWCASE} from './showcase';
+import {workflowExamples, type WorkflowSlug} from './workflow-examples';
 import styles from '../../app/examples/examples.module.css';
 
+const exampleOf = (slug: WorkflowSlug) => workflowExamples.find(example => example.slug === slug)!;
+
+function Words({slug}: {slug: WorkflowSlug}) {
+  const {title, description} = exampleOf(slug);
+  return <div className={styles.words}>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <Button href={`/examples/${slug}`} variant="outline" size="lg">Open {title.toLowerCase()}<Icon as={ArrowRight} className="rtl:-scale-x-100" /></Button>
+  </div>;
+}
+
+/** A click on the picture opens the app too. The button says the same, so this one is for the mouse alone. */
+function PictureLink({slug}: {slug: WorkflowSlug}) {
+  const router = useRouter();
+  return <div className={styles.over} aria-hidden onClick={() => router.push(`/examples/${slug}`)} />;
+}
+
+/** An app on its color, as wide as the page. */
+function PosterTile({slug, layout}: {slug: WorkflowSlug; layout: 'below' | 'end' | 'start'}) {
+  const {poster} = SHOWCASE[slug];
+  return <article className={styles.poster} data-layout={layout} style={{'--stage': `var(--poster-${poster})`, '--stage-ink': `var(--poster-${poster}-ink)`} as CSSProperties}>
+    <Words slug={slug} />
+    <div className={styles.window}><AppPicture slug={slug} /><PictureLink slug={slug} /></div>
+  </article>;
+}
+
+/** An app on the quiet stage, next to another one. */
+function Tile({slug, wide}: {slug: WorkflowSlug; wide?: number}) {
+  const {phone} = SHOWCASE[slug];
+  return <article className={styles.tile}>
+    <div className={styles.stage} data-phone={phone}><div className={phone ? styles.phone : styles.window}><AppPicture slug={slug} phone={phone} wide={wide} /><PictureLink slug={slug} /></div></div>
+    <Words slug={slug} />
+  </article>;
+}
+
+const Pair = ({wide, children}: {wide: 'start' | 'end' | 'none'; children: ReactNode}) => <div className={styles.pair} data-wide={wide}>{children}</div>;
+const starterStatuses = defineStatuses({
+  Done: {label: 'Done', tone: 'success'}, Paid: {label: 'Paid', tone: 'success'}, 'On track': {label: 'On track', tone: 'success'}, 'In progress': {label: 'In progress', tone: 'primary'},
+  'In review': {label: 'In review', tone: 'neutral'}, Onboarding: {label: 'Onboarding', tone: 'neutral'}, Sent: {label: 'Sent', tone: 'neutral'}, Draft: {label: 'Draft', tone: 'neutral'},
+});
+
 /** The examples index body. A client component (it starts builder sessions); app/examples/page.tsx adds metadata and structured data. */
-export function ExamplesIndex(){
-  const router=useRouter();
-  const {startFresh}=useStudio();
-  function start(seed:StudioSeed){startFresh(seed);router.push('/build')}
+export function ExamplesIndex() {
+  const router = useRouter();
+  const {startFresh} = useStudio();
+  const start = (seed: StudioSeed) => {startFresh(seed); router.push('/build');};
   return <main id="main-content" tabIndex={-1} className={styles.page}>
     <header className={styles.intro}>
-      <h1>Good ideas.<br/><span>A head start.</span></h1>
-      <p>Try a working React workflow with sample data, or start with an example in the builder.</p>
+      <h1>Whole apps, with all their code</h1>
+      <p>Every screen here is a small working app. Use it, switch its theme, then copy the files into your project.</p>
     </header>
-    <section className={styles.workflowList} aria-labelledby="workflow-list-title">
-      <h2 id="workflow-list-title">Run a workflow.</h2>
-      <div className={styles.workflowLinks}>
-        {workflowExamples.map(example => <Card key={example.slug} padding="none" className={styles.workflowCard}>
-          <p>{inspirationOf(example) ? `Inspired by ${inspirationOf(example)}` : 'Whole app screen'}</p>
-          <h3>{example.title}</h3>
-          <p>{example.description}</p>
-          <Button href={`/examples/${example.slug}`} variant="outline" shape="control">Try {example.title.toLowerCase()} <Icon as={ArrowUpRight} size="sm" /></Button>
-        </Card>)}
-      </div>
+    <section className={styles.gallery} aria-labelledby="apps-title">
+      <h2 id="apps-title" className="sr-only">Run an app</h2>
+      <PosterTile slug="projects" layout="below" />
+      <Pair wide="end"><Tile slug="delivery" /><Tile slug="inbox" wide={1120} /></Pair>
+      <PosterTile slug="clinic" layout="end" />
+      <Pair wide="start"><Tile slug="invoice-review" wide={1000} /><Tile slug="settings" wide={820} /></Pair>
+      <PosterTile slug="finance" layout="start" />
+      <Pair wide="none"><Tile slug="event-explorer" wide={980} /><Tile slug="monitor-settings" wide={980} /></Pair>
+      <PosterTile slug="support" layout="end" />
     </section>
-    <div className={styles.gallery}>
-      {starterGallery.map(example=><article className={styles.example} key={example.id}>
-        <div className={styles.exampleInfo}><div><h2>{example.title}</h2><p>{example.description}</p></div><Button variant="outline" shape="control" onPress={()=>start(example.id)} aria-label={`Start with ${example.title}`}>Use example <Icon as={ArrowUpRight} size="sm" /></Button></div>
-        <div className={`site-grid ${styles.canvas} ${styles[example.id]}`}>
-          <Card className={styles.window} aria-label={`${example.title} example preview`}>
-            <div className={styles.windowBar}><span><AssistantMark size="md" /> {example.category}</span><Badge size="sm" tone="neutral">Sample data</Badge></div>
-            <div className={styles.previewBody}>
-              <p className={styles.previewTitle}>{example.title}</p>
-              <StatCard label={example.metric} value={example.value} detail={example.detail}/>
-              <div className={styles.previewList}>
-                <strong>{example.id==='billing'?'Recent invoices':example.id==='clients'?'Your clients':'Project tasks'}</strong>
-                <ul>{example.rows.map(([name,status])=><li className={styles.row} key={name}><Avatar name={name} shape="company" size="sm"/><strong>{name}</strong><Badge size="sm" tone={status==='Paid'||status==='Done'?'success':status==='In progress'?'primary':'neutral'}>{status}</Badge></li>)}</ul>
-              </div>
-            </div>
-          </Card>
+    <section className={styles.starters} aria-labelledby="starters-title">
+      <header><h2 id="starters-title">Start with one page</h2><p>Open a page in the page builder, try it, and download it as a React project.</p></header>
+      <div className={styles.starterList}>{starterGallery.map(example => <article key={example.id} className={styles.starter}>
+        <div className={styles.starterPage} aria-hidden inert>
+          <StatCard label={example.metric} value={example.value} detail={example.detail} />
+          <ul>{example.rows.map(([name, status]) => <li key={name}><Avatar name={name} shape="company" size="lg" isDecorative /><span>{name}</span><Status of={starterStatuses} value={status} variant="badge" /></li>)}</ul>
         </div>
-      </article>)}
-    </div>
-    <div className={styles.bottom}><h2>Build from components.</h2><Link href="/components">Explore the components <Icon as={ArrowUpRight} size="sm" /></Link></div>
-  </main>
+        <h3>{example.title}</h3>
+        <p>{example.description}</p>
+        <Button variant="outline" size="lg" onPress={() => start(example.id)}>Start with {example.title}</Button>
+      </article>)}</div>
+    </section>
+    <section className={styles.more} aria-labelledby="more-title">
+      <div><h2 id="more-title">Need only a part?</h2><p>Every screen above is made of the same components. Take the ones you need, one by one.</p></div>
+      <Button size="lg" variant="outline" href="/components">Browse the components<Icon as={ArrowRight} className="rtl:-scale-x-100" /></Button>
+    </section>
+  </main>;
 }

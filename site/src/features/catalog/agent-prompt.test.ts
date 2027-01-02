@@ -1,16 +1,22 @@
 import {describe,expect,it} from 'vitest';
 import registry from '@revido/kit/registry.json';
-import {agentLinks,buildAgentPrompt,kitLlmsTxt,rewriteKitLinks,type AgentPromptInput} from './agent-prompt';
+import {agentLinks,buildAgentPrompt,kitLlmsTxt,rewriteKitLinks,textForAgents,type AgentPromptInput} from './agent-prompt';
 
 const button:AgentPromptInput={name:'Button',slug:'button',description:'Action or styled navigation.',version:'0.10.2',importLine:'import { Button } from "@revido/kit";',exampleName:'Variants',exampleCode:'<Button variant="primary">Save</Button>'};
 
 describe('buildAgentPrompt',()=>{
  const prompt=buildAgentPrompt(button);
- it('pins the exact Kit version and names the setup the Kit needs',()=>{
-  expect(prompt).toContain('npm install --save-exact @revido/kit@0.10.2');
-  expect(prompt).toContain('@import "tailwindcss";');
-  expect(prompt).toContain('@import "@revido/kit/css";');
-  expect(prompt).toMatch(/KitProvider/);
+ it('sets the Kit up in the exact version, with a command that does not wait for an answer',()=>{
+  expect(prompt).toContain('npx @revido/kit@0.10.2 init --yes');
+  expect(prompt).not.toContain('npm install');
+  expect(prompt).toContain('@revido/kit/css');
+  expect(prompt).toMatch(/provider/);
+  expect(prompt).toContain('Tailwind CSS v4');
+ });
+ it('names no version when none is released',()=>{
+  const preview=buildAgentPrompt({...button,version:undefined});
+  expect(preview).toContain('development preview');
+  expect(preview).not.toMatch(/@revido\/kit@| init/);
  });
  it('includes the import line and the example as a fenced block',()=>{
   expect(prompt).toContain(button.importLine);
@@ -75,6 +81,14 @@ describe('rewriteKitLinks',()=>{
  });
  it('leaves other text alone, including a path that merely contains "design"',()=>{
   expect(rewriteKitLinks('A design system, /designer/x and /design-tokens stay.')).toBe('A design system, /designer/x and /design-tokens stay.');
+ });
+});
+
+describe('textForAgents',()=>{
+ it('adds --yes to every setup command, once',()=>{
+  expect(textForAgents('Run `npx @revido/kit init` or `npx @revido/kit@0.44.0 init`, `pnpm exec revido init`.')).toBe('Run `npx @revido/kit init --yes` or `npx @revido/kit@0.44.0 init --yes`, `pnpm exec revido init --yes`.');
+  expect(textForAgents('`npx @revido/kit init --yes`')).toBe('`npx @revido/kit init --yes`');
+  expect(textForAgents('`npx @revido/kit initial`')).toBe('`npx @revido/kit initial`');
  });
 });
 

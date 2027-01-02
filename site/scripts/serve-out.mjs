@@ -1,6 +1,7 @@
 // Serves the production export (out/) the way Cloudflare's static assets do: /x is out/x.html, and a missing
-// file is a plain 404. Used by the Playwright suite for checks that need real, fast pages (scanning every
-// component page against `next dev` is too slow for CI). Run `pnpm build` first. Usage: node scripts/serve-out.mjs <port>
+// file answers 404 with out/404.html (`not_found_handling: "404-page"` in wrangler.jsonc). Used by the Playwright suite for
+// checks that need real, fast pages (scanning every component page against `next dev` is too slow for CI).
+// Run `pnpm build` first. Usage: node scripts/serve-out.mjs <port>
 import {createServer} from 'node:http';
 import {existsSync, readFileSync, statSync} from 'node:fs';
 import {extname, join, normalize, resolve} from 'node:path';
@@ -22,8 +23,10 @@ function find(pathname) {
 createServer((request, response) => {
   const file = find(new URL(request.url ?? '/', 'http://localhost').pathname);
   if (!file) {
-    response.writeHead(404, {'content-type': 'text/plain; charset=utf-8'});
-    response.end('Not found');
+    const page = join(root, '404.html');
+    const found = existsSync(page);
+    response.writeHead(404, {'content-type': found ? types['.html'] : types['.txt']});
+    response.end(found ? readFileSync(page) : 'Not found');
     return;
   }
   // Hashed build assets never change, so the browser may keep them (and their compiled code) while a test scans many pages.

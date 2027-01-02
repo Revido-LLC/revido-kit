@@ -1,28 +1,28 @@
+import {GITHUB_URL} from '../navigation/site-links';
 import {shareCardPath} from './share-card/cards';
-import {absoluteUrl, SITE_NAME, SITE_URL} from './site';
+import {absoluteUrl, PAGE_BUILDER, SITE_NAME, SITE_URL} from './site';
 
-/** A schema.org node. Values are plain JSON so the builders stay trivially testable and serialisable. */
+/** A schema.org node. Values are plain JSON so the builders stay trivially testable and serializable. */
 export type JsonLd = Record<string, unknown>;
 
 const CONTEXT = 'https://schema.org';
-export const NPM_PACKAGE_URL = 'https://www.npmjs.com/package/@revido/kit';
-export const GITHUB_REPO_URL = 'https://github.com/Revido-LLC/revido-kit';
+const NPM_PACKAGE_URL = 'https://www.npmjs.com/package/@revido/kit';
 const PUBLISHER = {'@type': 'Organization', name: 'Revido', url: 'https://revido.co', logo: absoluteUrl('/apple-icon.png')} as const;
 
-/** The npm package the whole site documents. Answer engines use it to tie the docs to the thing you install. */
-export function kitPackageJsonLd(version: string): JsonLd {
+/** The npm package the whole site documents, so answer engines tie the docs to the thing you install. `version`: only one that is on npm. */
+export function kitPackageJsonLd(version?: string): JsonLd {
   return {
     '@context': CONTEXT,
     '@type': 'SoftwareSourceCode',
     name: '@revido/kit',
     alternateName: SITE_NAME,
-    description: 'Themable, accessible React component kit (React Aria, Tailwind CSS v4) for the Revido ERP and the client apps Revido builds.',
+    description: 'Themable, accessible React component kit (React Aria, Tailwind CSS v4) for any kind of app.',
     url: SITE_URL,
-    sameAs: [NPM_PACKAGE_URL, GITHUB_REPO_URL],
+    sameAs: [NPM_PACKAGE_URL, GITHUB_URL],
     programmingLanguage: 'TypeScript',
     runtimePlatform: 'React 19',
     license: 'https://opensource.org/licenses/MIT',
-    version,
+    ...(version ? {version} : {}),
     publisher: PUBLISHER,
   };
 }
@@ -45,7 +45,7 @@ function article({path, headline, name, description, card}: {path: string; headl
 export function docsPageJsonLd(): JsonLd {
   return {
     ...article({path: '/docs', headline: 'Install Revido Kit', name: 'Quickstart — install the React component kit', description: 'Install Revido Kit in a React 19 and Tailwind CSS v4 app, load the font and theme, or start from the Next.js starter. Includes a guide for coding agents.', card: 'docs'}),
-    about: {'@type': 'SoftwareSourceCode', name: '@revido/kit', sameAs: [NPM_PACKAGE_URL, GITHUB_REPO_URL]},
+    about: {'@type': 'SoftwareSourceCode', name: '@revido/kit', sameAs: [NPM_PACKAGE_URL, GITHUB_URL]},
   };
 }
 
@@ -71,18 +71,18 @@ export function examplePageJsonLd({slug, title, description}: {slug: string; tit
   return article({path: `/examples/${slug}`, headline: title, name: `${title} — working React example`, description, card: `examples-${slug}`});
 }
 
-/** The builder is a free web app; WebApplication lets answer engines list it as a tool, not just a page. */
+/** The page builder is a free web app; WebApplication lets answer engines list it as a tool, not just a page. */
 export function builderJsonLd(): JsonLd {
   return {
     '@context': CONTEXT,
     '@type': 'WebApplication',
-    name: 'Revido Kit Builder',
+    name: PAGE_BUILDER.title,
     url: absoluteUrl('/build'),
-    description: 'Describe a page and the builder composes it from Revido Kit components. Adjust it in conversation, then copy the React code or share a link.',
+    description: PAGE_BUILDER.description,
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Any (web browser)',
     image: absoluteUrl(shareCardPath('build')),
-    offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+    offers: {'@type': 'Offer', price: '0', priceCurrency: 'EUR'},
     isPartOf: websiteReference(),
     publisher: PUBLISHER,
   };
@@ -94,7 +94,7 @@ export function webSiteJsonLd(): JsonLd {
     '@type': 'WebSite',
     name: SITE_NAME,
     url: SITE_URL,
-    description: 'React components, themes, and a builder you can chat with.',
+    description: 'React components that fit together. Choose your colors, corners and font once, and every screen follows.',
     inLanguage: 'en',
     publisher: PUBLISHER,
   };

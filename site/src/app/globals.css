@@ -1,5 +1,10 @@
 @import "tailwindcss";
 @import "@revido/kit/css";
+@import "../styles/fonts.css";
+@import "../styles/navigation.css";
+@import "../styles/document.css";
+@import "../styles/preview.css";
+@import "../styles/catalog.css";
 /* Defaults for what sits in a preview stage. They stay in the base layer so a preview's own utilities win. */
 @layer base{
   /* spacing-exception: a preview can be inline text or a block, and only this centers both */
@@ -13,226 +18,44 @@
 /* Public site identity, derived from the active Kit token palette. */
 :root {
   --site-display-font: var(--site-brand-heading, var(--font-landing-display), var(--font-sans), sans-serif);
-  --site-brand-paper: color-mix(in srgb, var(--brand-100) 34%, var(--background));
-  --site-brand-border: color-mix(in srgb, var(--brand-300) 39%, var(--border));
-}
-:root.dark {
-  --site-brand-paper: color-mix(in srgb, var(--brand-900) 46%, var(--background));
-  --site-brand-border: color-mix(in srgb, var(--brand-600) 36%, var(--border));
 }
 .site {
-  --site-nav-height: 68px;
-  --site-frame-width: 1480px;
+  --site-nav-height: 64px;
+  /* On a very wide screen the page grows with it, up to where a line of tiles is still one look. */
+  --site-frame-width: clamp(1480px, 68vw, 1760px);
   --site-ink: var(--foreground);
   --site-muted: var(--foreground-secondary);
-  --site-surface: var(--background-canvas);
-  --site-stage: color-mix(in oklab, var(--brand-200) 25%, var(--background-sunken));
-  --site-grid-ink: color-mix(in srgb, var(--primary-text) 10%, transparent);
-  --site-grid-size: 22px 22px;
+  --site-surface: var(--background);
+  /* The quiet surface behind a live preview. */
+  --site-stage: var(--background-canvas);
+  /* Type of the site's own headlines. Product text inside previews keeps the Kit's sizes. */
+  --type-display: 600 clamp(44px, 7vw, 104px)/.98 var(--site-display-font);
+  --type-title: 600 clamp(36px, 4.4vw, 60px)/1.02 var(--site-display-font);
+  --type-section: 600 clamp(30px, 3.6vw, 48px)/1.06 var(--site-display-font);
+  --type-heading: 600 clamp(19px, 1.6vw, 22px)/1.25 var(--font-sans), sans-serif;
+  --type-lead: 400 clamp(17px, 1.4vw, 20px)/1.5 var(--font-sans), sans-serif;
+  --track-display: -.03em;
+  --track-title: -.026em;
+  /* Four poster colors, one per section that shows something off. Each has its own ink. */
+  --poster-cobalt: #3448d8; --poster-cobalt-ink: #ffffff;
+  --poster-mint: #b9e2c4; --poster-mint-ink: #0b3b30;
+  --poster-lime: #cdf25a; --poster-lime-ink: #1b2203;
+  --poster-coral: #ffb79b; --poster-coral-ink: #4a1410;
+  --site-edge: clamp(18px, 3.4vw, 48px);
+  --site-section-gap: clamp(88px, 11vw, 176px);
+  --site-round: clamp(20px, 2.4vw, 36px);
   color: var(--site-ink);
   background: var(--site-surface);
   min-block-size: 100dvh;
 }
 .dark .site {
-  --site-stage: color-mix(in oklab, var(--brand-800) 28%, var(--background-sunken));
-}
-.site-grid {
-  background-image: linear-gradient(var(--site-grid-ink) 1px, transparent 1px), linear-gradient(90deg, var(--site-grid-ink) 1px, transparent 1px);
-  background-position: center;
-  background-size: var(--site-grid-size);
+  /* Between the page and a card, so a Kit card on the stage still stands out. */
+  --site-stage: color-mix(in srgb, var(--background) 50%, var(--background-raised));
 }
 /* A frame of limited width stands in the middle because its parent puts it there. */
 :is(.nav,.site-footer,.document,.document-hero,.components-frame){display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 :is(.nav-inner,.site-footer-inner,.document-hero,.document-head,.document-body,.full-preview-header,.components-shell){inline-size:100%}
-.nav{grid-template-rows:minmax(0,1fr);position:sticky;inset-block-start:0;z-index:var(--layer-sticky-header);block-size:var(--site-nav-height);border-block-end:1px solid var(--site-brand-border);background:var(--site-brand-paper)}
-.nav-inner{display:flex;align-items:center;gap:clamp(18px,4vw,64px);max-inline-size:var(--site-frame-width);block-size:100%}
-.nav-content{display:flex;justify-content:flex-end;align-items:center;gap:var(--size-step-4);min-inline-size:0;flex:1}
-.nav-content>nav{flex:1;display:flex;align-items:center;gap:clamp(16px,2.5vw,30px);font-size:13px;color:var(--site-muted);font-weight:600;white-space:nowrap}
-.nav-end{display:flex;align-items:center;gap:clamp(4px,1.1vw,16px);min-inline-size:0}
-.brand{color:var(--foreground);display:flex;align-items:center;gap:9px;font-family:var(--site-display-font);font-size:19px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;flex:none}
-.brand b{color:var(--foreground-secondary);font-weight:550}
-.brand[data-hovered]{color:var(--primary-text)}
-.brand-mark{flex:none}
-.theme-toggle,.appearance-toggle{color:var(--foreground);flex:none}
-.nav .site-search-trigger{gap:8px;padding-inline:9px;border-color:var(--border);min-block-size:32px}
-.site-spotlight{--background-hover:color-mix(in srgb,var(--primary-text) 11%,var(--popover))}
-.spotlight-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px 10px 8px 6px;background:var(--site-brand-paper);border-block-end:1px solid var(--site-brand-border)}
-.spotlight-field [data-slot=command-input]{border-block-end:0}
-.spotlight-field .spotlight-input{font-size:16px}
-.site-search-results{max-block-size:min(var(--size-step-80),65dvh);padding:6px}
-.site-appearance-content{display:grid;gap:12px}
-.site-appearance-content h2{font:700 19px/1.2 var(--site-display-font);letter-spacing:-.025em}
-.site-appearance-content p{font-size:13px;color:var(--foreground-secondary)}
-.site-appearance-presets,.site-appearance-actions{display:flex;flex-wrap:wrap;gap:6px}
-.site-appearance-presets [aria-pressed=true]{border-color:var(--ring);background:var(--site-brand-paper)}
-/* In the navigation popover the presets sit in an even grid; the toolbar keeps them in a row. */
-.site-appearance-content .site-appearance-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.site-appearance-content .site-appearance-presets>*{justify-content:flex-start}
-/* A preview tile: the neutral as a frame, accent and stage split on the diagonal, corners at half the preset's card radius so sharp and soft presets read differently. */
-.appearance-swatch{inline-size:18px;block-size:14px;flex:none;border-radius:calc(var(--swatch-radius,8px) / 2);background:linear-gradient(135deg,var(--swatch) 0 52%,var(--swatch-stage,var(--swatch)) 52% 100%);box-shadow:inset 0 0 0 2px var(--swatch-neutral,transparent),0 0 0 1px color-mix(in oklch,var(--foreground) 14%,transparent)}
-.site-appearance-presets [aria-pressed=true] .appearance-swatch{box-shadow:inset 0 0 0 2px var(--swatch-neutral,transparent),0 0 0 1px var(--ring)}
-.site-appearance-actions{border-block-start:1px solid var(--site-brand-border);padding-block-start:8px}
-.site-footer{border-block-start:1px solid var(--site-brand-border);background:var(--site-brand-paper)}
-.site-footer-inner{max-inline-size:var(--site-frame-width);padding-block:28px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;color:var(--site-muted);font-size:12px}
-.site-skip{position:fixed;inset-block-start:8px;inset-inline-start:16px;z-index:var(--layer-modal)}
-.site-skip:not(:focus-within){clip-path:inset(50%);pointer-events:none}
-#main-content{scroll-margin-block-start:var(--site-nav-height)}
-#main-content:focus{outline:none}
-@media(min-width:768px){
-  .site[data-catalog] .nav-inner{display:grid;grid-template-columns:var(--sidebar-width) minmax(0,1fr);gap:0}
-}
-@media(max-width:767px){
-  .site{--site-nav-height:60px}
-  .nav-inner{gap:10px}
-  .nav .brand{font-size:16px;gap:7px}
-  .nav .brand-mark{inline-size:22px;block-size:22px}
-  .site-footer-inner{padding-block:22px}
-}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-.document{align-content:start;min-block-size:calc(100dvh - var(--site-nav-height));padding-block-end:clamp(36px,6vw,88px)}
-.document-hero{background:var(--site-brand-paper);border-block-end:1px solid var(--site-brand-border)}
-.document-head,.document-body{max-inline-size:54rem}
-.document-head{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px;padding-block:clamp(32px,6vw,66px)}
-.document-head h1{font:740 clamp(40px,6vw,76px)/.98 var(--site-display-font);letter-spacing:-.053em;text-wrap:balance}
-.document-head p{max-inline-size:55ch;color:var(--site-muted);font-size:clamp(15px,1.4vw,18px);line-height:1.5}
-.document-actions{display:flex;flex-wrap:wrap;gap:8px}
-.install-commands{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;inline-size:min(100%,30rem)}
-.install-command{display:flex;align-items:center;justify-content:space-between;gap:12px;min-inline-size:0;max-inline-size:100%;padding:8px 10px 8px 14px;border:1px solid var(--site-brand-border);border-radius:var(--radius-control);background:var(--background-raised);box-shadow:var(--shadow-card)}
-.install-command pre{min-inline-size:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(11px,1.2vw,13px)}
-.document-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-block-start:clamp(20px,3vw,40px)}
-.document-body [id]{scroll-margin-block-start:calc(var(--site-nav-height) + 20px)}
-.share-body{max-inline-size:var(--site-frame-width)}
-.share-body [role=alert],.share-body [role=status]{padding:12px 16px;border-radius:var(--radius-control);background:var(--background-raised);color:var(--site-muted)}
-.full-preview-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding-block:14px;max-inline-size:var(--site-frame-width)}
-.full-preview-header h1{font:690 clamp(18px,2.2vw,28px)/1.1 var(--site-display-font);letter-spacing:-.03em}
-.doc-preview{border:1px solid var(--site-brand-border);border-radius:var(--radius-dialog);background:var(--background-raised)}
-.preview-label{padding:13px 18px;border-block-end:1px solid var(--site-brand-border);border-start-start-radius:inherit;border-start-end-radius:inherit;background:var(--site-brand-paper);font-size:11px;letter-spacing:.08em;color:var(--site-muted);font-weight:650}
-/* --preview-height: the known height of a tall preview (preview-heights.ts), kept free while it loads. */
-.preview-content{--preview-height:var(--preview-height-wide,0px);--preview-pad:clamp(16px,2vw,32px);min-block-size:max(160px,calc(var(--preview-height) + 2*var(--preview-pad)));display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:var(--preview-pad)}
-@media(max-width:479px){.preview-content{--preview-height:var(--preview-height-phone,0px)}}
-/* Every live preview sits in this box (see preview-stage.tsx). Inline components are centred on the line and blocks keep
-   their natural width, never less than the floor. Two kinds of part have no natural width: one that measures its container
-   (Tailwind's @container) and one drawn along a track (a slider, meter, progress bar or resize handle). A preview holding
-   either takes the whole stage. */
-.preview-stage{inline-size:fit-content;min-inline-size:min(100%,10rem);max-inline-size:100%;justify-self:center;text-align:center}
-.preview-stage:has([class*="@container"],input[type=range],:is([role=meter],[role=progressbar],[role=separator])[aria-valuenow]){inline-size:100%}
-
-.mobile-menu-toggle{display:none}
-.mobile-navigation{display:flex;flex-direction:column;gap:2px}
-.mobile-navigation a{display:flex;align-items:center;padding:8px 10px;font-size:14px;border-radius:var(--radius-control);color:var(--foreground-secondary);transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
-.mobile-navigation a:hover{background:var(--background-hover);color:var(--foreground)}
-.mobile-navigation a:active{background:var(--background-active);color:var(--foreground)}
-.mobile-navigation a[aria-current=page]{background:var(--primary-subtle);color:var(--primary-text);font-weight:500}
-.mobile-navigation a[aria-current=page]:hover{background:var(--background-selected);color:var(--primary-text-hover)}
-.mobile-navigation a:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 28%,transparent)}
-.nav-content>nav a{padding:6px 10px;border-radius:var(--radius-control);transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
-.nav-content>nav a:hover{background:var(--background-hover);color:var(--foreground)}
-.nav-content>nav a:active{background:var(--background-active);color:var(--foreground)}
-.nav-content>nav a[aria-current=page]{background:var(--primary-subtle);color:var(--primary-text)}
-.nav-content>nav a[aria-current=page]:hover{background:var(--background-selected);color:var(--primary-text-hover)}
-.nav-content>nav a:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 28%,transparent)}
-.nav-action[aria-current=page]{border-color:var(--primary)}
-.nav .nav-action{min-block-size:38px}
-/* The five links need room: first the search button gives up its words, then the links move into the menu. */
-@media(max-width:1279px){
-  .nav .site-search-trigger{justify-content:center;inline-size:36px;min-block-size:36px;padding:0}
-  .nav .site-search-trigger>span,.nav .site-search-trigger>kbd{display:none}
-}
-@media(max-width:1119px){
-  .nav .mobile-menu-toggle{display:inline-flex;min-inline-size:36px;min-block-size:36px}
-  .nav-content>nav{display:none}
-}
-@media(max-width:480px){
-  .nav .theme-toggle{display:none}
-  .nav .nav-action{justify-content:center;inline-size:36px;min-block-size:36px;padding:0}
-  .nav .nav-action>span{display:none}
-}
-
-/* The catalog uses the same outer frame and sidebar width as the header. PageContent owns the body gutter. */
-.components-shell{display:flex;align-items:flex-start;max-inline-size:var(--site-frame-width)}
-.components-rail{position:sticky;inset-block-start:var(--site-nav-height);align-self:flex-start;block-size:calc(100dvh - var(--site-nav-height));border-inline-end:1px solid var(--site-brand-border)}
-.catalog-sidebar {
-  --sidebar: var(--site-brand-paper);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-accent: color-mix(in srgb, var(--primary-text) 15%, var(--sidebar));
-  --sidebar-accent-foreground: var(--primary-text);
-  --background-hover: color-mix(in srgb, var(--primary-text) 8%, transparent);
-  --input: var(--site-brand-border);
-  display: flex;
-  flex: 1;
-  min-block-size: 0;
-  flex-direction: column;
-  background: var(--sidebar);
-}
-.catalog-sections {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--size-step-1);
-  font-family: var(--site-display-font);
-}
-.catalog-section-links {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-step-0-5);
-  padding-inline-start: var(--size-step-6);
-  font-family: var(--font-sans), sans-serif;
-}
-/* A component and, while it or one of its parts is the current page, its parts nested beneath it. */
-.catalog-item{display:flex;flex-direction:column;gap:var(--size-step-0-5);min-inline-size:0}
-.catalog-part-count{font-size:12px;font-variant-numeric:tabular-nums;color:var(--foreground-tertiary)}
-.catalog-part-links{display:flex;flex-direction:column;gap:var(--size-step-0-5);padding-inline-start:var(--size-step-3);border-inline-start:1px solid var(--site-brand-border)}
-.components-main{flex:1;min-inline-size:0}
-.catalog-content{gap:16px;overflow:visible;padding-block:clamp(20px,3vw,36px) 96px}
-.components-empty{padding:12px;color:var(--sidebar-foreground);font-size:12px}
-.components-mobilebar{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
-@media(min-width:768px){.components-mobilebar{display:none}}
-/* Components overview: category sections of cards, each with a lazily mounted live thumbnail. */
-.components-overview>[data-slot=page]>[data-slot=page-body]{gap:clamp(28px,4vw,44px)}
-.components-intro h1{font:740 clamp(38px,5vw,64px)/1 var(--site-display-font);letter-spacing:-.052em}
-.components-intro p{color:var(--site-muted);font-size:15px;margin:0}
-.components-category{display:flex;flex-direction:column;gap:16px;scroll-margin-block-start:calc(var(--site-nav-height) + 16px)}
-.components-category-head{display:flex;align-items:baseline;gap:10px}
-.components-category-head h2{font:690 23px/1.1 var(--site-display-font);letter-spacing:-.03em;margin:0}
-.components-category-head span{color:var(--site-muted);font-size:12px}
-.components-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.components-card{position:relative;overflow:hidden}
-.components-card-body{padding:12px 14px}
-.components-card-link{display:flex;flex-direction:column;gap:2px;font-size:13px}
-.components-card-link span:not([data-slot=badge]){color:var(--site-muted);font-size:12px}
-.components-card-link .components-card-part{font-weight:600}
-.components-card-link .components-card-use{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;padding-block:2px}
-.components-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
-.components-toolbar{display:flex;flex-direction:column;gap:10px;padding-block:10px;background:var(--site-surface);border-block-end:1px solid var(--site-brand-border)}
-/* Sticky only where everything fits in two rows; narrower screens get a taller toolbar that scrolls away. A focused card link keeps clear of the nav and the toolbar through a scroll margin on the link itself: a scroll padding on the root would also act on the toolbar's own buttons, and focusing one would scroll the page. */
-@media(min-width:1440px){.components-toolbar{position:sticky;inset-block-start:var(--site-nav-height);z-index:var(--layer-sticky)}.components-card-link{scroll-margin-block-start:calc(var(--site-nav-height) + 136px)}}
-.components-toolbar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
-.components-search{flex:1 1 260px;max-inline-size:420px}
-.components-appearance{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.components-appearance-label{color:var(--site-muted);font-size:12px;font-weight:600}
-.components-appearance .site-appearance-presets,.components-appearance .site-appearance-actions{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0}
-/* On narrow screens the job chips scroll sideways inside the Kit SegmentedControl, which fades the edges that hide more.
-   The control measures that after hydration, so until then this clip keeps the chips from widening the page; the margin
-   leaves room for the focus ring. */
-.components-jobs{flex:1 0 min(100%,804px);min-inline-size:0;overflow:clip;overflow-clip-margin:4px}
-@media(max-width:479px){.components-appearance-label{display:none}.components-appearance .appearance-name{display:none}}
-@media(max-width:719px){.components-appearance .appearance-action-label{display:none}}
-.components-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.components-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.components-start{display:flex;flex-direction:column;gap:16px;scroll-margin-block-start:calc(var(--site-nav-height) + 16px)}
-.components-grid-large{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
-.components-category-blurb{margin:0;color:var(--site-muted);font-size:13px}
-.components-empty-state{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-block:40px;color:var(--site-muted)}
-.components-empty-state p{margin:0}
-.components-card-link::after{content:"";position:absolute;inset:0}
-.thumbnail{position:relative;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;block-size:200px;--site-grid-ink:color-mix(in srgb,var(--primary-text) 5%,transparent);overflow:hidden;contain:layout paint;pointer-events:none;background-color:var(--site-stage);border-block-end:1px solid var(--site-brand-border)}
-.components-card[data-size=large] .thumbnail{block-size:260px}
-.thumbnail:not([data-thumbnail=ready]){background-image:none}
-/* The preview keeps its natural size, then shrinks around its centre so it sits in the middle of the frame. */
-.thumbnail-stage{inline-size:max-content;max-inline-size:220%;padding:20px;transform:scale(var(--thumbnail-scale,.62));transform-origin:center;pointer-events:none}
-.component-header code,.example-block-head code,[data-slot=live-examples] p code{padding-inline:4px;border-radius:4px;background:var(--background-sunken);font-size:.92em}
-.code-block:focus-visible,.example-canvas:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
-.thumbnail-stage:has([class*="@container"],[data-slot=map-view],input[type=range],:is([role=meter],[role=progressbar],[role=separator])[aria-valuenow]){min-inline-size:340px}
-.thumbnail-fallback{padding:14px;font-size:12px;line-height:1.5;color:var(--site-muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 /* The theme editor is a tool of its own, and its plain views show only the components, for screenshots. */
 body:has([data-playground]) :is(.nav,.site-footer){display:none}
 .playground-code .code-block{margin:0;max-block-size:min(24rem,45dvh);padding:14px 16px;overflow:auto;border-radius:var(--radius-card);background:var(--background-sunken);font-family:var(--font-mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -242,3 +65,4 @@ body:has([data-playground]) :is(.nav,.site-footer){display:none}
 [data-playground=stage][data-editing] :is(a,button,input,textarea,label,[role]){cursor:default}
 /* While the editor tries out a value to see what it reaches, nothing may start to move. */
 html[data-measuring] :is(*,*::before,*::after){transition:none!important}
+

@@ -79,15 +79,15 @@ export function BrandGuideDialog({isOpen, onOpenChange, value, onChange}: BrandG
     if (!description.trim()) return;
     const result = guideFromDescription(description, draft);
     setDraft(result.guide);
-    setFeedback(result.applied ? 'Style applied to the preview.' : 'Saved as a note for the builder.');
+    setFeedback(result.applied ? 'The preview shows your theme.' : 'Saved as a note for the page builder.');
     setDescription('');
   }
 
   return <Dialog size={fullscreen ? 'full' : 'xl'} isOpen={isOpen} onOpenChange={onOpenChange}>
     <DialogHeader className={styles.header}>
       <div className={styles.title}>
-        <DialogTitle>Fine-tune your brand</DialogTitle>
-        <DialogDescription>Try a look, then apply it across the site and builder preview.</DialogDescription>
+        <DialogTitle>Fine-tune your theme</DialogTitle>
+        <DialogDescription>Try a theme here, then use it on this site and in the page builder.</DialogDescription>
       </div>
       <Button variant="ghost" size="icon" aria-label={fullscreen ? 'Exit full screen' : 'Full screen'} onPress={() => setFullscreen(current => !current)}>
         <Icon as={fullscreen ? Minimize2 : Maximize2} />
@@ -96,7 +96,7 @@ export function BrandGuideDialog({isOpen, onOpenChange, value, onChange}: BrandG
 
     <DialogBody className={styles.body}>
       <div className={styles.layout}>
-        <div role="region" aria-label="Brand preview" className={styles.preview} style={previewVars}>
+        <div role="region" aria-label="Theme preview" className={styles.preview} style={previewVars}>
           <div className={styles.previewBar}>
             <span><AssistantMark size="sm" /> Live preview</span>
             <SegmentedControl aria-label="Preview mode" size="sm" iconOnly value={mode} onChange={(previewMode: Mode) => set({previewMode})} options={MODE_OPTIONS} />
@@ -109,8 +109,8 @@ export function BrandGuideDialog({isOpen, onOpenChange, value, onChange}: BrandG
                 <Badge tone="success" variant="soft" size="sm">On track</Badge>
               </div>
               <div className={styles.specimenBody}>
-                <h3>Make room for good work.</h3>
-                <p>Plan your next launch, keep the team in sync, and see what’s ready to ship.</p>
+                <h3>The launch is on track.</h3>
+                <p>Four tasks are left before the new site goes live.</p>
                 <div className={styles.progress}>
                   <span>Launch checklist</span>
                   <strong>8 of 12</strong>
@@ -122,13 +122,13 @@ export function BrandGuideDialog({isOpen, onOpenChange, value, onChange}: BrandG
         </div>
 
         <Tabs defaultSelectedKey="palette">
-          <TabList aria-label="Brand settings">
+          <TabList aria-label="Theme settings">
             <Tab id="palette">Palette</Tab>
             <Tab id="type">Typography</Tab>
             <Tab id="details">Details</Tab>
           </TabList>
           <TabPanel id="palette" className={styles.controls}>
-            <div role="group" aria-label="Brand presets" className={styles.presets}>
+            <div role="group" aria-label="Ready themes" className={styles.presets}>
               {brandDirections.map(option => <Button
                 key={option.id}
                 variant="outline"
@@ -140,16 +140,16 @@ export function BrandGuideDialog({isOpen, onOpenChange, value, onChange}: BrandG
                 {option.title}
               </Button>)}
             </div>
-            <TextField label="Brand name" value={draft.name} onChange={name => set({name})} placeholder="Fieldwork Studio" />
-            <div className={styles.palette} role="group" aria-label="Brand colors">
+            <TextField label="Theme name" value={draft.name} onChange={name => set({name})} placeholder="Fieldwork Studio" />
+            <div className={styles.palette} role="group" aria-label="Theme colors">
               {palette.map(({key, label, defaultColor, presets}) => <div className={styles.paletteCell} key={key}>
                 <ColorPicker aria-label={`${label} color`} value={draft[key] || defaultColor} onChange={color => set({[key]:color})} presets={[...presets]} />
                 <span>{label}<code>{draft[key] || defaultColor}</code></span>
               </div>)}
             </div>
             <div className={styles.description}>
-              <TextField label="Describe a style" value={description} onChange={setDescription} placeholder="Forest green, softer corners" />
-              <Button variant="outline" shape="control" disabled={!description.trim()} onPress={applyDescription}>Try style</Button>
+              <TextField label="Describe a theme" value={description} onChange={setDescription} placeholder="Forest green, softer corners" />
+              <Button variant="outline" shape="control" disabled={!description.trim()} onPress={applyDescription}>Try it</Button>
             </div>
             {feedback && <p className={styles.help} role="status">{feedback}</p>}
           </TabPanel>
@@ -172,15 +172,15 @@ export function BrandGuideDialog({isOpen, onOpenChange, value, onChange}: BrandG
               <NumberField label="Cards" minValue={0} maxValue={24} value={draft.radiusCard} onChange={radiusCard => set({radiusCard})} size="compact" />
               <NumberField label="Dialogs" minValue={0} maxValue={28} value={draft.radiusDialog} onChange={radiusDialog => set({radiusDialog})} size="compact" />
             </div>
-            <TextField multiline label="Style notes for the builder" value={draft.notes} onChange={notes => set({notes})} placeholder="Quiet colors, editorial headings, generous spacing" />
+            <TextField multiline label="Notes for the page builder" value={draft.notes} onChange={notes => set({notes})} placeholder="Quiet colors, editorial headings, generous spacing" />
           </TabPanel>
         </Tabs>
       </div>
     </DialogBody>
     <DialogFooter>
-      {value && <Button variant="ghost" onPress={() => {onChange(null);onOpenChange(false);}}>Clear guide</Button>}
+      {value && <Button variant="ghost" onPress={() => {onChange(null);onOpenChange(false);}}>Clear theme</Button>}
       <DialogClose />
-      <Button shape="control" onPress={() => {onChange(sanitizeBrandGuide(draft));onOpenChange(false);}}>Apply style</Button>
+      <Button shape="control" onPress={() => {onChange(sanitizeBrandGuide(draft));onOpenChange(false);}}>Use theme</Button>
     </DialogFooter>
   </Dialog>;
 }

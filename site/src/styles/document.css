@@ -1,0 +1,28 @@
+/* Pages with a title and one thing below it: a shared page, a page that is not there, and a preview in full. The docs
+   have their own file, src/features/docs/docs.module.css. */
+.document{align-content:start;min-block-size:calc(100dvh - var(--site-nav-height));padding-block-end:clamp(64px,8vw,120px)}
+.error-ways{display:flex;flex-wrap:wrap;gap:8px}
+.document-head,.document-body{max-inline-size:var(--site-frame-width);padding-inline:var(--site-edge)}
+.document-head{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:20px;padding-block:clamp(36px,4.4vw,64px) clamp(24px,3vw,40px)}
+.document-head h1{font:var(--type-title);letter-spacing:var(--track-title);text-wrap:balance}
+.document-head p{max-inline-size:44ch;font:var(--type-lead);color:var(--foreground-secondary);text-wrap:pretty}
+.document-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:768px){.share-head{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+.full-preview-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding-block:14px;max-inline-size:var(--site-frame-width)}
+.full-preview-header h1{font:600 clamp(18px,2.2vw,28px)/1.1 var(--site-display-font);letter-spacing:-.022em}
+/* Behind the frame of an app, until the app covers it. */
+.app-wait{display:grid;place-items:center;color:var(--foreground-secondary)}
+/* The frame lies on top, and what it shows when it did not load is the browser's own page or nothing. */
+.app-wait[data-late]{position:relative;z-index:var(--layer-raised);align-content:center;gap:16px;inline-size:100%;block-size:100%;padding:32px 20px;background:var(--background);color:var(--foreground);font-size:16px;line-height:1.5;text-align:center;text-wrap:balance}
+/* When code did not arrive: in place of the part, or at the bottom of the window for a press that did nothing. */
+.load-problem{display:grid;align-content:center;justify-items:center;gap:16px;inline-size:100%;min-block-size:min(100%,240px);padding:32px 20px;background:var(--background);color:var(--foreground);font-size:16px;line-height:1.5;text-align:center;text-wrap:balance}
+.load-notice{position:fixed;inset-block-end:16px;inset-inline:16px;z-index:var(--layer-toast);display:grid;justify-content:center;pointer-events:none}
+.load-notice[data-open]{grid-template-columns:fit-content(40ch) auto auto;align-items:center;gap:8px;inline-size:fit-content;max-inline-size:calc(100% - 32px);justify-self:center;inset-inline:0;padding:12px 12px 12px 18px;border-radius:var(--radius-card);background:var(--background-raised);color:var(--foreground);box-shadow:0 0 0 1px var(--border),var(--shadow-dialog);font-size:15px;line-height:1.4;pointer-events:auto}
+@media(max-width:599px){.load-notice[data-open]{grid-template-columns:auto auto 1fr;justify-items:start}.load-notice p{grid-column:1/-1}}
+/* Messages the builder itself puts in its place. */
+.share-body [data-studio-mode] :is([role=alert],[role=status]){padding:20px 24px;border-radius:16px;background:var(--site-stage);font-size:15px;color:var(--foreground-secondary)}
+/* While a shared page loads: its frame, so that nothing jumps when it comes in. */
+.share-wait{display:grid;align-content:center;justify-items:center;gap:20px;min-block-size:clamp(280px,50dvh,520px);padding:32px 20px;border-radius:20px;background:var(--site-stage);text-align:center;color:var(--foreground-secondary)}
+.share-wait h2{font:var(--type-heading);color:var(--foreground)}
+.share-wait p{max-inline-size:48ch;font-size:16px;text-wrap:pretty}
+@media(scripting:none){.share-wait{display:none}}

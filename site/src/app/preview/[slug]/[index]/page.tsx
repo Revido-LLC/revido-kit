@@ -17,7 +17,7 @@ export default async function ExamplePage({params}:{params:Promise<{slug:string;
  if(!component||!Number.isInteger(index)||index<0||index>=component.examples.length)notFound();
  return <main id="main-content" tabIndex={-1} className="w-full bg-background text-foreground">
   <div className="document-hero"><PageInset className="full-preview-header">
-   <Link href={`/components/${slug}`} variant="subtle"><Icon as={ArrowLeft} size="xs"/>{component.component}</Link>
+   <Link href={`/components/${slug}`} variant="subtle"><Icon as={ArrowLeft} size="xs" className="rtl:-scale-x-100" />{component.component}</Link>
    <h1>{component.examples[index]!.name}</h1>
   </PageInset></div>
   <ExampleCanvas slug={slug} index={index}/>

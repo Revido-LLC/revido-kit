@@ -178,6 +178,10 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.59.1-noble
       options: --ipc=host
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -189,11 +193,14 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm --filter @revido-kit/site test
-      - run: pnpm --filter @revido-kit/site typecheck
-      - run: pnpm --filter @revido-kit/site lint
+      - if: matrix.shard == 1
+        run: pnpm --filter @revido-kit/site test
+      - if: matrix.shard == 1
+        run: pnpm --filter @revido-kit/site typecheck
+      - if: matrix.shard == 1
+        run: pnpm --filter @revido-kit/site lint
       - run: pnpm --filter @revido-kit/site build
-      - run: pnpm --filter @revido-kit/site test:e2e
+      - run: pnpm --filter @revido-kit/site exec playwright test --forbid-only --shard=${{ matrix.shard }}/2
   kit-checks:
     if: always()
     needs: [changes, package, package-contract, pr-kit-static, pr-kit-test, pr-kit-smoke, pr-kit-e2e, site]

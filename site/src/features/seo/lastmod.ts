@@ -29,25 +29,29 @@ export function lastModifiedFor(sources: readonly string[], dates: ReadonlyMap<s
   return newest;
 }
 
-const EXAMPLE_SOURCES = ['site/src/features/examples/workflow-demo.tsx', 'site/src/features/examples/workflow-examples.ts', 'site/src/app/examples/[workflow]/'];
-const PAGE_SOURCES: Record<string, string[]> = {
-  '/': ['site/src/app/page.tsx', 'site/src/features/home/'],
-  '/components': ['src/components/'],
-  '/examples': ['site/src/app/examples/', 'site/src/features/examples/'],
+const EXAMPLE_SOURCES = ['site/src/features/examples/workflow-demo.tsx', 'site/src/features/examples/workflow-examples.ts', 'site/src/app/examples/[workflow]/', 'site/src/features/examples/apps/', 'site/src/features/examples/showcase.ts'];
+/** What the site itself writes or draws on every component page. */
+const COMPONENT_SOURCES = ['site/src/app/components/[slug]/', 'site/src/features/examples/component-preview.tsx',
+  ...['plain-words.ts', 'stage-code.ts', 'site-stages.ts', 'site-examples.ts', 'stage-pictures.ts', 'example-blocks.tsx', 'use-cases.tsx', 'component-doc-helpers.ts', 'showcase/'].map(file => `site/src/features/catalog/${file}`)];
+export const PAGE_SOURCES: Record<string, string[]> = {
+  '/': ['site/src/app/page.tsx', 'site/src/features/home/', 'site/src/features/docs/commands.ts'],
+  '/components': ['src/components/', 'site/src/app/components/page.tsx', ...['components-index.tsx', 'component-jobs.ts', 'gallery-layout.ts', 'index-card.tsx', 'index-model.ts', 'plain-words.ts', 'showcase/'].map(file => `site/src/features/catalog/${file}`)],
+  '/examples': ['site/src/app/examples/page.tsx', 'site/src/features/examples/', 'site/src/features/studio/starters.ts'],
   '/colors': ['site/src/app/colors/', 'site/src/features/colors/'],
   '/playground': ['site/src/app/playground/', 'site/src/features/playground/'],
-  '/docs': ['site/src/app/docs/'],
-  '/build': ['site/src/app/build/'],
+  '/docs': ['site/src/app/docs/', 'site/src/features/docs/'],
+  '/build': ['site/src/app/build/', 'site/src/features/studio/', 'site/src/features/home/project-workspace.tsx', 'site/src/features/home/agent-start.ts'],
 };
 
-/** Where each sitemap page's content lives. A component page is its component's folder (code, docs and examples). */
+/** Where each sitemap page's content lives. A component page is its component's folder (code, docs and examples) and
+ * what this site adds to it. */
 export function pageSources({componentSources}: {componentSources: Readonly<Record<string, string>>}): Sources {
   return path => {
     if (PAGE_SOURCES[path]) return PAGE_SOURCES[path];
     const component = path.match(/^\/components\/([^/]+)$/)?.[1];
     if (component) {
       const source = componentSources[component];
-      return source ? [source.slice(0, source.lastIndexOf('/') + 1)] : [];
+      return source ? [source.slice(0, source.lastIndexOf('/') + 1), ...COMPONENT_SOURCES] : [];
     }
     return path.startsWith('/examples/') ? EXAMPLE_SOURCES : [];
   };

@@ -1,5 +1,4 @@
-import {Icon, Link, Page, Prose} from '@revido/kit';
-import {ArrowUpRight} from 'lucide-react';
+import {Disclosure, Link, Page} from '@revido/kit';
 import { notFound } from 'next/navigation';
 import registry from '@revido/kit/registry.json';
 import '../../../features/catalog/component-detail.css';
@@ -9,13 +8,25 @@ import { examplesUsing } from '../../../features/examples/workflow-examples';
 import { jobNeighbors, toIndexComponents } from '../../../features/catalog/index-model';
 import { componentImport, relatedComponentPath } from '../../../features/catalog/documentation';
 import { AgentMenu } from '../../../features/catalog/agent-menu';
-import { ComponentHeader } from '../../../features/catalog/component-header';
-import { buildCompositionSkeleton, groupPropsBySource } from '../../../features/catalog/component-doc-helpers';
-import { ExampleBlocks, type PreviewControls } from '../../../features/catalog/example-blocks';
+import { ComponentHeader, ComponentPager } from '../../../features/catalog/component-header';
+import { anchor, elementParts, goodToKnow, groupPropsBySource, importStatement } from '../../../features/catalog/component-doc-helpers';
+import { ExampleBlocks, type ExampleItem } from '../../../features/catalog/example-blocks';
+import { halfWidth } from '../../../features/catalog/compact-examples';
+import { SITE_STAGES } from '../../../features/catalog/site-stages';
+import { isDrawnOnly } from '../../../features/catalog/stage-pictures';
+import { SITE_EXAMPLES } from '../../../features/catalog/site-examples';
+import { stageSamples } from '../../../features/catalog/stage-code';
+import { importPathsFor } from '../../../features/catalog/import-paths';
+import type { PreviewControls } from '../../../features/catalog/prop-controls';
 import type { PreviewPolicy } from '../../../features/catalog/preview-policy';
-import { CodeBlock } from '../../../features/catalog/code-block';
-import { RegistryText } from '../../../features/catalog/registry-text';
+import { CodeBlock, CopyCode } from '../../../features/catalog/code-block';
+import { KeyboardTable } from '../../../features/catalog/keyboard-table';
+import { exampleWords, plainLine, plainNotes, propHint, saysNothing } from '../../../features/catalog/plain-words';
+import { OnThisPage, type PageSection } from '../../../features/catalog/on-this-page';
 import { PropsTable } from '../../../features/catalog/props-table';
+import { RegistryText } from '../../../features/catalog/registry-text';
+import { RelatedComponents, type RelatedComponent } from '../../../features/catalog/related-components';
+import { UseCases } from '../../../features/catalog/use-cases';
 import { StructuredData } from '../../../features/seo/json-ld';
 import { componentDescription, componentMetadata } from '../../../features/seo/metadata';
 import { breadcrumbJsonLd, componentPageJsonLd } from '../../../features/seo/structured-data';
@@ -26,8 +37,8 @@ type RegistryComponent = (typeof registry.components)[number];
 function snippetSource(component: RegistryComponent) {
   return {
     component: component.component,
-    description: component.description,
-    docs: 'docs' in component ? component.docs : undefined,
+    // The same plain sentence the page starts with: somebody who finds it in a search reads that first.
+    description: plainLine({ slug: component.slug, description: component.description, isPart: 'composedWith' in component }),
     whenToUse: component.whenToUse,
     composedWith: 'composedWith' in component ? String(component.composedWith) : undefined,
   };
@@ -48,69 +59,144 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const component = registry.components.find(item => item.slug === slug);
   if (!component) notFound();
-  const related = component.related.map(name => ({ name, path: relatedComponentPath(name, registry.components) }));
   const items = toIndexComponents(registry.components);
   const current = items.find(item => item.slug === slug)!;
   const around = jobNeighbors(items, slug);
+  const importLine = componentImport(component);
+  const ownStage = Object.hasOwn(SITE_STAGES, slug) ? SITE_STAGES[slug]! : undefined;
+  const importPaths = importPathsFor(component, registry.components, ownStage ?? stageSamples(slug, component.controls as unknown as PreviewControls));
+  // The names of other components inside a text lead to their pages.
+  const pathOf = (name: string) => name === component.component ? undefined : relatedComponentPath(name, registry.components);
+
   const recipe = component.examples.find(example => 'recipe' in example && typeof example.recipe === 'string');
-  const parent = 'composedWith' in component ? String(component.composedWith) : undefined;
-  const parentPath = parent && relatedComponentPath(parent, registry.components);
-  const usedIn = examplesUsing(component.component);
-  const previewPolicy = (component as { previewPolicy?: PreviewPolicy }).previewPolicy;
+  // Code that is complete as it is, where no example of the registry is.
+  const sample = 'sample' in component && typeof component.sample === 'string' ? { name: 'Complete code', description: 'Paste it into your app as it is.', code: component.sample.trim(), isCodeOnly: true } : undefined;
+  const examples = component.examples.map((example, index): ExampleItem => ({
+    name: example.name,
+    description: exampleWords(example.description),
+    code: 'recipe' in example ? String(example.recipe) : example.code,
+    fullPage: revDraftSlugs.has(slug) ? `/preview/${slug}/${index}` : undefined,
+  }));
+  // With controls the stage is a playground. Without them it shows the first example, which then is not repeated below.
+  // A map can only be drawn here, so there are no props to try.
+  const controls = isDrawnOnly(slug) ? {} : component.controls as unknown as PreviewControls;
+  const hasControls = Object.keys(controls).length > 0;
+  // "ChatSystemNotice part" is the part without the thing it belongs to. The stage shows it in place.
+  const shown = [...(hasControls ? examples : ownStage ? examples.filter(example => !example.name.endsWith(' part')) : examples.slice(1)), ...(SITE_EXAMPLES[slug] ? [SITE_EXAMPLES[slug]] : []), ...(sample ? [sample] : [])];
+  const halves = halfWidth(slug, shown.map(example => example.name));
+  const listed = shown.map((example, index): ExampleItem => ({ ...example, isHalf: halves[index] }));
+
   const propGroups = groupPropsBySource(component.props);
   const propSections = [
-    { label: 'Kit Props', rows: propGroups.kit },
-    { label: 'React Aria Props', rows: propGroups.reactAria },
-    { label: 'DOM Props', rows: propGroups.dom },
+    { id: 'kit-props', label: 'From the Kit', rows: propGroups.kit },
+    { id: 'react-aria-props', label: 'From React Aria', rows: propGroups.reactAria },
+    { id: 'dom-props', label: 'From the browser', rows: propGroups.dom },
   ].filter(section => section.rows.length > 0);
   const hasStateAttributes = propGroups.reactAria.length > 0
     || component.props.some(prop => /^(is[A-Z]|on[A-Z]|data-|aria-)|^(disabled|selected|open|value|defaultValue)$/.test(prop.name));
-  const anatomy = buildCompositionSkeleton(component.component, component.subcomponents);
+  const parts = elementParts(component.component, component.subcomponents)
+    .map(name => ({ name, entry: registry.components.find(item => item.component === name) }));
+  const importAll = importStatement([component.component, ...parts.map(part => part.name)], importPaths[component.component] ?? '@revido/kit');
+  const line = plainLine(current);
+  // A few plain points for people. What the registry says stays in the page, folded, for who builds with it every day.
+  const points = plainNotes(slug);
+  const notesTitle = points.length > 0 ? 'Good to know' : 'Details';
+  const controlNotes = Object.entries(controls).flatMap(([name, { description }]) => description && description !== propHint(slug, name) ? [{ name, description }] : []);
+  const notes = goodToKnow(component.description, 'docs' in component ? component.docs : undefined, line).filter(note => !saysNothing(note));
+  const hasNotes = points.length > 0 || notes.length > 0 || controlNotes.length > 0 || hasStateAttributes;
+  const related = component.related.flatMap((name): RelatedComponent[] => {
+    const item = items.find(candidate => candidate.component === name);
+    return item ? [{ slug: item.slug, name: item.component, summary: plainLine(item), hasPreview: registry.components.some(entry => entry.slug === item.slug && entry.hasPreview), previewPolicy: item.previewPolicy, job: item.job, isPart: item.isPart }] : [];
+  });
+  const usedIn = examplesUsing(component.component);
+  const sections: PageSection[] = [
+    ...(listed.length > 0 ? [{ id: 'examples', label: 'Examples', items: listed.length > 1 ? listed.map(example => ({ id: anchor(example.name), label: example.name })) : undefined }] : []),
+    { id: 'when-to-use', label: 'When to use' },
+    ...(component.keyboard.length > 0 ? [{ id: 'keyboard', label: 'Keyboard' }] : []),
+    ...(parts.length > 0 ? [{ id: 'anatomy', label: 'Anatomy' }] : []),
+    ...(propSections.length > 0 ? [{ id: 'props', label: 'Props', items: propSections.length > 1 ? propSections.map(({ id, label }) => ({ id, label })) : undefined }] : []),
+    ...(hasNotes ? [{ id: 'good-to-know', label: notesTitle }] : []),
+    ...(related.length > 0 || usedIn.length > 0 ? [{ id: 'related', label: 'Related' }] : []),
+  ];
+
   return <main id="main-content" tabIndex={-1} className="component-detail">
     <StructuredData data={[
-      componentPageJsonLd({ slug, component: component.component, description: componentDescription(snippetSource(component)), parentName: parent }),
+      componentPageJsonLd({ slug, component: component.component, description: componentDescription(snippetSource(component)), parentName: current.parent?.name }),
       breadcrumbJsonLd([{ name: 'Components', path: '/components' }, { name: component.component, path: `/components/${slug}` }]),
     ]} />
     <Page>
       <ComponentHeader
         component={current}
-        prev={around?.prev ?? null}
-        next={around?.next ?? null}
-        actions={<AgentMenu slug={slug} name={component.component} description={component.description} importLine={componentImport(component)} example={recipe && 'recipe' in recipe ? {name: recipe.name, code: String(recipe.recipe)} : undefined} />}
+        line={line}
+        actions={<AgentMenu slug={slug} name={component.component} description={component.description} importLine={importLine} example={recipe && 'recipe' in recipe ? {name: recipe.name, code: String(recipe.recipe)} : sample} />}
       />
-      {parent && parentPath ? <Prose><p>See <Link href={parentPath}>{parent}</Link> for the complete composition.</p></Prose>
-        : (component.hasPreview || revDraftSlugs.has(slug)) && <ComponentPreview slug={slug}/>}
-      <ExampleBlocks slug={slug} parentSlug={current.parent?.slug} component={component.component} controls={component.controls as unknown as PreviewControls} previewPolicy={previewPolicy} previewAbove={revDraftSlugs.has(slug)} examples={component.examples.map(example => ({ name: example.name, description: 'description' in example && example.description ? String(example.description) : undefined, code: 'recipe' in example ? String(example.recipe) : example.code, runnable: 'recipe' in example }))} />
-      <Prose>
-        <h2>When to use</h2><ul>{component.whenToUse.map(item => <li key={item}><RegistryText>{item}</RegistryText></li>)}</ul>
-        {component.whenNotToUse.length > 0 && <><h2>Consider an alternative</h2><ul>{component.whenNotToUse.map(item => <li key={item}><RegistryText>{item}</RegistryText></li>)}</ul></>}
-        {usedIn.length > 0 && <section aria-labelledby="used-in-examples" className="flex flex-col gap-2">
-          <h2 id="used-in-examples">See it in a working example</h2>
-          <ul>{usedIn.map(example => <li key={example.slug}><Link href={`/examples/${example.slug}`}>{example.title}</Link>: {example.description}</li>)}</ul>
-        </section>}
-        <h2>Import</h2><CodeBlock label="Import code">{componentImport(component)}</CodeBlock>
-        {'sample' in component && typeof component.sample === 'string' && <><h2>Sample</h2><CodeBlock label="Sample code">{component.sample.trim()}</CodeBlock></>}
-        {component.keyboard.length > 0 && <><h2>Keyboard interaction</h2><ul>{component.keyboard.map(item => <li key={item}><RegistryText>{item}</RegistryText></li>)}</ul></>}
-        {anatomy.includes('\n') && <>
-          <h2>Anatomy</h2>
-          <p>Compose {component.component} from its exported parts.</p>
-          <CodeBlock label="Anatomy code">{anatomy}</CodeBlock>
-        </>}
-        {propSections.length > 0 && <>
-          <h2>Props</h2>
-          <p>Props documented by the Kit. Refer to the TypeScript types for the complete interface, including inherited props.</p>
-          {propSections.map(section => <section key={section.label}>
-            <h3>{section.label}</h3>
-            <PropsTable rows={section.rows.map(prop => ({id:prop.name,name:prop.name+(prop.required?' (required)':''),type:prop.type ?? '',defaultValue:prop.default != null ? String(prop.default) : '—',description:prop.description ?? ''}))} />
-          </section>)}
-        </>}
-        {hasStateAttributes && <>
-          <h2>State attributes (<code>data-*</code>)</h2>
-          <p>Style states through the attributes React Aria sets on the element: <code>data-hovered</code>, <code>data-pressed</code>, <code>data-focus-visible</code>, <code>data-disabled</code>, <code>data-selected</code> and <code>data-open</code>, plus each part&apos;s <code>data-slot</code>.</p>
-        </>}
-        {component.subcomponents.length > 0 && <><h2>Related exports</h2><p>{component.subcomponents.join(', ')}</p></>}
-        {related.length > 0 && <><h2>Related components</h2><ul>{related.map(item => <li key={item.name}>{item.path ? <Link href={item.path}>{item.name} <Icon as={ArrowUpRight} size="sm" /></Link> : item.name}</li>)}</ul></>}
-      </Prose>
+      <ComponentPreview
+        slug={slug}
+        parentSlug={current.parent?.slug}
+        component={component.component}
+        controls={controls}
+        propNames={component.props.map(prop => prop.name)}
+        propDefaults={Object.fromEntries(component.props.flatMap(prop => 'default' in prop && Object.hasOwn(controls, prop.name) ? [[prop.name, prop.default]] : []))}
+        previewPolicy={(component as { previewPolicy?: PreviewPolicy }).previewPolicy}
+        example={hasControls ? undefined : examples[0]}
+        importLine={importLine}
+        importPaths={importPaths}
+      />
+      <div className="component-body">
+        <OnThisPage sections={sections} />
+        <div className="component-sections">
+          {listed.length > 0 && <section id="examples" aria-labelledby="examples-heading" className="doc-section example-blocks">
+            <h2 id="examples-heading">Examples</h2>
+            <ExampleBlocks slug={slug} parentSlug={current.parent?.slug} previewPolicy={(component as { previewPolicy?: PreviewPolicy }).previewPolicy} examples={listed} importLine={importLine} importPaths={importPaths} />
+          </section>}
+          <UseCases component={component.component} use={component.whenToUse} avoid={component.whenNotToUse} pathOf={pathOf} />
+          {component.keyboard.length > 0 && <section id="keyboard" aria-labelledby="keyboard-heading" className="doc-section">
+            <h2 id="keyboard-heading">Keyboard</h2>
+            <KeyboardTable notes={component.keyboard} />
+          </section>}
+          {parts.length > 0 && <section id="anatomy" aria-labelledby="anatomy-heading" className="doc-section">
+            <h2 id="anatomy-heading">Anatomy</h2>
+            <p className="doc-section-lead">{component.component} comes with {parts.length === 1 ? 'one more part' : `${parts.length} more parts`}. Import only what you use.</p>
+            <dl className="anatomy-parts">{parts.map(({ name, entry }) => <div key={name}>
+              <dt>{entry ? <Link href={`/components/${entry.slug}`}>{name}</Link> : name}</dt>
+              {entry && <dd><RegistryText links={false}>{plainLine({ ...entry, isPart: true })}</RegistryText></dd>}
+            </div>)}</dl>
+            <div className="example-code anatomy-import">
+              <div className="example-code-tools"><span>Import</span><CopyCode code={importAll} /></div>
+              <CodeBlock label="Import code">{importAll}</CodeBlock>
+            </div>
+          </section>}
+          {propSections.length > 0 && <section id="props" aria-labelledby="props-heading" className="doc-section">
+            <h2 id="props-heading">Props</h2>
+            {propSections.map(section => <section key={section.id} id={section.id} className="props-group" aria-labelledby={propSections.length > 1 ? `${section.id}-heading` : undefined}>
+              {propSections.length > 1 && <h3 id={`${section.id}-heading`}>{section.label}</h3>}
+              <PropsTable label={propSections.length > 1 ? `Props ${section.label.toLowerCase().replace('kit', 'Kit').replace('react aria', 'React Aria')}` : 'Component props'} rows={section.rows} />
+            </section>)}
+          </section>}
+          {hasNotes && <section id="good-to-know" aria-labelledby="good-to-know-heading" className="doc-section">
+            <h2 id="good-to-know-heading">{notesTitle}</h2>
+            {points.length > 0 && <ul className="doc-points">{points.map(point => <li key={point}><RegistryText pathOf={pathOf}>{point}</RegistryText></li>)}</ul>}
+            {(notes.length > 0 || controlNotes.length > 0 || hasStateAttributes) && <Disclosure title="Details for coding agents" defaultExpanded={false} inset="none"><div className="doc-notes">
+              {notes.map(note => {
+                // "Navigation: …" names its subject first, so a reader can skip to it.
+                const subject = /^[A-Z][\w ]{2,32}(?=: )/.exec(note)?.[0] ?? '';
+                return <p key={note}>{subject && <strong>{subject}</strong>}<RegistryText pathOf={pathOf}>{note.slice(subject.length)}</RegistryText></p>;
+              })}
+              {controlNotes.map(({ name, description }) => <p key={name}><code>{name}</code>: <RegistryText pathOf={pathOf}>{description}</RegistryText></p>)}
+              {hasStateAttributes && <p>To style a state, use the attributes on the element: <code>data-hovered</code>, <code>data-pressed</code>, <code>data-focus-visible</code>, <code>data-disabled</code>, <code>data-selected</code> and <code>data-open</code>. Each part also has a <code>data-slot</code>.</p>}
+            </div></Disclosure>}
+          </section>}
+          {(related.length > 0 || usedIn.length > 0) && <section id="related" aria-labelledby="related-heading" className="doc-section">
+            <h2 id="related-heading">Related</h2>
+            {related.length > 0 && <RelatedComponents components={related} />}
+            {usedIn.length > 0 && <div className="used-in">
+              <h3 id="used-in-examples">See it in a working example</h3>
+              <ul aria-labelledby="used-in-examples">{usedIn.map(example => <li key={example.slug}><Link href={`/examples/${example.slug}`}>{example.title}</Link><span>{example.description}</span></li>)}</ul>
+            </div>}
+          </section>}
+          <ComponentPager prev={around?.prev ?? null} next={around?.next ?? null} />
+        </div>
+      </div>
     </Page>
   </main>;
 }

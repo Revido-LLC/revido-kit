@@ -39,12 +39,13 @@ test('pull requests keep every Kit check, now split across parallel jobs', () =>
   for (const name of ['pr-kit-static','package']) assert.match(job(name),/pnpm check:generated/,name);
   for (const command of ['pnpm typecheck','pnpm --filter @revido-kit/playground build']) assert.ok(job('pr-kit-static').includes(command),command);
   assert.match(job('pr-kit-smoke'),/pnpm smoke/);
-  // Both test jobs are sharded; every shard in the command must be in the matrix or tests silently go unrun.
+  // These jobs are sharded; every shard in the command must be in the matrix or tests silently go unrun.
   const test = job('pr-kit-test');
   // Sharding calls vitest directly (pnpm rejects --shard), so `pnpm test` must stay plain `vitest run`.
   assert.equal(pkg.scripts.test,'vitest run');
   const e2e = job('pr-kit-e2e');
-  for (const [body, command] of [[test,/pnpm exec vitest run --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/],[e2e,/pnpm exec playwright test -c e2e\/playwright\.config\.ts --forbid-only --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/]]) {
+  for (const [body, command] of [[test,/pnpm exec vitest run --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/],[e2e,/pnpm exec playwright test -c e2e\/playwright\.config\.ts --forbid-only --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/],
+    [job('site'),/pnpm --filter @revido-kit\/site exec playwright test --forbid-only --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/]]) {
     const total = Number(command.exec(body)?.[1]);
     const shards = (/shard: \[([^\]]+)\]/.exec(body)?.[1] ?? '').split(',').map(Number);
     assert.ok(total >= 2);
@@ -71,7 +72,9 @@ test('site checks run on an isolated hosted runner and gate Kit checks', () => {
   assert.match(site,/persist-credentials: false/);
   assert.doesNotMatch(site,/secrets\.|environment:|id-token:|boat|celesto/);
   assert.match(site,/pnpm install --frozen-lockfile/);
-  for (const command of ['test','typecheck','build','test:e2e']) assert.match(site,new RegExp(`pnpm --filter @revido-kit/site ${command}`));
+  for (const command of ['test','typecheck','lint','build']) assert.match(site,new RegExp(`pnpm --filter @revido-kit/site ${command}\\n`));
+  // These need one run, not one per shard.
+  for (const command of ['test','typecheck','lint']) assert.ok(site.includes(`- if: matrix.shard == 1\n        run: pnpm --filter @revido-kit/site ${command}\n`),command);
   // Always runs after a push; on a pull request only when the change touches the site or the Kit.
   assert.match(site,/github\.event_name == 'push' \|\| needs\.changes\.outputs\.site == 'true'/);
   assert.match(job('kit-checks'),/needs\.site\.result/);

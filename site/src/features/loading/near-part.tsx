@@ -2,6 +2,7 @@
 
 import {createContext, createElement, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject} from 'react';
 import {atRest} from './at-rest';
+import {focusPlace} from './keep-place';
 import {lazyPart} from './lazy-part';
 import {LoadProblem} from './load-boundary';
 import {clearNotLoaded, tellNotLoaded} from './load-notice';
@@ -29,8 +30,104 @@ function elementAt(root: Element, {tag, name, index, of}: Place): HTMLElement | 
   return same.length === of ? same[index] : undefined;
 }
 
+/** Where the Tab key can stop, in order. Counted among themselves, so the same list can be made of the live part. */
+const STOPS = 'button,input,select,textarea,a[href],[tabindex]';
+function stopsIn(root: Element) {
+  const counts = new Map<string, number>();
+  const stops = [...root.querySelectorAll<HTMLElement>(STOPS)].filter(element => element.tabIndex >= 0 && !element.matches(':disabled')).map(element => {
+    const kind = `${element.localName} ${nameOf(element)}`;
+    const index = counts.get(kind) ?? 0;
+    counts.set(kind, index + 1);
+    return {element, kind, index};
+  });
+  return stops.map(stop => ({...stop, id: `${stop.index} of ${counts.get(stop.kind)} ${stop.kind}`}));
+}
+
+/** What has the focus, and what is around it: the nearest first, beginning with the side somebody came from. */
+interface Focused {place: Place; around: string[]}
+function focusedOf(target: Element, root: Element, from: EventTarget | null): Focused {
+  const stops = stopsIn(root);
+  const isAfter = (element: Node) => Boolean(target.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const others = stops.filter(({element}) => element !== target && !element.contains(target));
+  const before = others.filter(({element}) => !isAfter(element)).reverse();
+  const after = others.filter(({element}) => isAfter(element));
+  const isGoingBack = from instanceof Node && isAfter(from);
+  return {place: placeOf(target, root), around: (isGoingBack ? [...after, ...before] : [...before, ...after]).map(({id}) => id)};
+}
+/** Keeps the focus beside a control that is not there yet, on the side where the next Tab leads to it. */
+function focusBeside(root: HTMLElement, around: string[]): Element | null {
+  const there = new Map(stopsIn(root).map(({id, element}) => [id, element]));
+  for (const id of around) {
+    const element = there.get(id);
+    element?.focus({preventScroll: true});
+    if (element && document.activeElement === element) return element;
+  }
+  focusPlace(root);
+  return document.activeElement;
+}
+
 /** A table measures its room first and draws its rows after that, so a control can arrive later than the part it is in. */
 const PATIENCE = 1000;
+/** On a slow machine that is much later. The focus waits for it this long, as long as nobody uses what it waits on. */
+const FOCUS_PATIENCE = 10_000;
+const canHold = (element: HTMLElement) => element.tabIndex >= 0 || element.hasAttribute('tabindex');
+/** It can no longer hold the focus. The text of a tab stays, but loses its `tabindex`. */
+const isGone = (element: HTMLElement) => !element.isConnected || !canHold(element);
+/**
+ * Gives the focus to the control that had it, and until that is there to one beside it. With the focus nowhere, the next
+ * Tab would begin at the top of the page. A live part can draw itself twice at the start, so this looks for a while.
+ */
+function keepFocus(root: HTMLElement, {place, around}: Focused) {
+  const since = performance.now();
+  const isNowhere = () => !document.activeElement || document.activeElement === document.body;
+  let given: Element | null = null;
+  let isBeside = false;
+  /** What got a `tabindex` from `focusPlace`, which goes again with the focus. */
+  const placed = new Set<Node>([root]);
+  /** Somebody who went on is not called back: the focus is elsewhere, or they took it from something that is still there. */
+  const hasLeft = () => isNowhere() ? given instanceof HTMLElement && (placed.has(given) ? given.isConnected : !isGone(given)) : document.activeElement !== given;
+  const look = () => {
+    if (performance.now() - since > FOCUS_PATIENCE || !root.isConnected || hasLeft()) return stop();
+    if (!isNowhere() && !isBeside) return;
+    const target = elementAt(root, place);
+    // A table gives it to its first row when it comes in from outside. The next look, when the row has it, gets it where it belongs.
+    target?.focus({preventScroll: true});
+    // The text of a tab could take the focus where it was drawn, and can no longer once it has a link of its own.
+    if (target && !canHold(target)) {
+      placed.add(target);
+      focusPlace(target);
+    }
+    isBeside = !target || document.activeElement !== target;
+    given = isBeside && isNowhere() ? focusBeside(root, around) : document.activeElement;
+  };
+  // At first a press was meant for the control that is not there yet, not for the one beside it. A screen reader sends a
+  // click without a key; with a pointer this is over before the click. The presses made up for the live part go through.
+  // After that, and with any other key, somebody uses what has the focus, and it stays there.
+  const hush = (event: KeyboardEvent | MouseEvent) => {
+    if (!isBeside || document.activeElement !== given) return;
+    if ('key' in event ? /^(Tab|Shift|Control|Alt|Meta)$/.test(event.key) : !event.isTrusted || given === root || !given?.contains(event.target as Node)) return;
+    if (performance.now() - since > PATIENCE || 'key' in event && event.key !== 'Enter' && event.key !== ' ') return stop();
+    event.preventDefault();
+    // The Kit's buttons listen to the key itself.
+    event.stopPropagation();
+  };
+  // Its own changes are no news: on something hidden, which takes no focus, they would go on without an end.
+  const watch = new MutationObserver(changes => {if (changes.some(({target, attributeName}) => attributeName !== 'tabindex' || !placed.has(target))) look();});
+  const stop = () => {
+    watch.disconnect();
+    clearTimeout(timer);
+    root.removeEventListener('keydown', hush, true);
+    root.removeEventListener('click', hush, true);
+    window.removeEventListener('pointerdown', stop, true);
+  };
+  const timer = setTimeout(stop, FOCUS_PATIENCE);
+  watch.observe(root, {childList: true, subtree: true, attributes: true, attributeFilter: ['tabindex', 'disabled']});
+  root.addEventListener('keydown', hush, true);
+  root.addEventListener('click', hush, true);
+  // A press on plain text moves the focus nowhere, and nothing else tells that somebody went on.
+  window.addEventListener('pointerdown', stop, true);
+  look();
+}
 /** Gives the controls once all of them are there, or after a while those that are. */
 function whenThere(root: Element, places: Place[], then: (elements: (HTMLElement | undefined)[]) => void) {
   const since = performance.now();
@@ -83,7 +180,7 @@ function replay(acts: {target: HTMLElement | undefined; value?: string}[]) {
  */
 function useHandOver(box: RefObject<HTMLElement | null>) {
   const acts = useRef<Act[]>([]);
-  const focused = useRef<Place | null>(null);
+  const focused = useRef<Focused | null>(null);
   /** A press that has begun and not ended. */
   const held = useRef<Place | null>(null);
   const listen = useCallback((bring: () => void) => {
@@ -107,9 +204,9 @@ function useHandOver(box: RefObject<HTMLElement | null>) {
       else note({place, at: performance.now(), value: target.value});
       bring();
     };
-    const focus = ({target}: Event) => {
+    const focus = ({target, relatedTarget}: FocusEvent) => {
       if (!(target instanceof Element)) return;
-      focused.current = placeOf(target, element);
+      focused.current = focusedOf(target, element, relatedTarget);
       bring();
     };
     const leave = ({target, relatedTarget}: FocusEvent) => {
@@ -120,7 +217,7 @@ function useHandOver(box: RefObject<HTMLElement | null>) {
     const hold = ({target}: Event) => {if (target instanceof Element && !target.closest('a[href]')) held.current = placeOf(target, element);};
     const release = () => {held.current = null;};
     if (document.activeElement && element.contains(document.activeElement)) {
-      focused.current = placeOf(document.activeElement, element);
+      focused.current = focusedOf(document.activeElement, element, null);
       bring();
     }
     const listeners = [['click', press], ['input', write], ['focusin', focus], ['focusout', leave], ['pointerdown', hold]] as [string, EventListener][];
@@ -135,13 +232,10 @@ function useHandOver(box: RefObject<HTMLElement | null>) {
   }, [box]);
   const handOverFocus = useCallback(() => {
     const element = box.current;
-    const place = focused.current;
+    const was = focused.current;
     focused.current = null;
-    if (!element || !place) return;
-    whenThere(element, [place], ([target]) => {
-      // Somebody who went on meanwhile is not called back.
-      if (!document.activeElement || document.activeElement === document.body) target?.focus({preventScroll: true});
-    });
+    if (!element || !was) return;
+    keepFocus(element, was);
   }, [box]);
   const handOver = useCallback(() => {
     const element = box.current;

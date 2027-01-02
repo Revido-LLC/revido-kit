@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import {createElement, useEffect, useState, type ChangeEvent, type ComponentType} from 'react';
+import {createElement, useEffect, useLayoutEffect, useState, type ChangeEvent, type ComponentType} from 'react';
 import {act, cleanup, fireEvent, waitFor} from '@testing-library/react';
 import {hydrateRoot, type Root} from 'react-dom/client';
 import {renderToString} from 'react-dom/server';
@@ -132,11 +132,12 @@ it('moves the focus in the same moment, so no key press falls in between', async
 });
 
 /** As a table that measures its room first: in the browser its controls come a moment later than the part. */
-function Late() {
+function Late({after = 200}: {after?: number}) {
   const [isHere, setHere] = useState(typeof document === 'undefined' || isDrawing);
-  useEffect(() => {const timer = setTimeout(() => setHere(true), 60); return () => clearTimeout(timer);}, []);
+  useEffect(() => {const timer = setTimeout(() => setHere(true), after); return () => clearTimeout(timer);}, [after]);
   return createElement('div', null, createElement('button', {type: 'button'}, 'Another'), isHere ? createElement(Counter) : null);
 }
+const Later = () => createElement(Late, {after: 1300});
 let isDrawing = false;
 
 it('waits for a control that the live part draws a moment later', async () => {
@@ -150,6 +151,155 @@ it('waits for a control that the live part draws a moment later', async () => {
   await arrive();
   await waitFor(() => expect(box.querySelectorAll('button')[1]?.textContent).toBe('Pressed 1'));
   expect(document.activeElement).toBe(box.querySelectorAll('button')[1]);
+});
+
+it('keeps the focus beside a control that comes later, on the side somebody came from', async () => {
+  isDrawing = true;
+  const drawn = serverDrawn(Late);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelectorAll('button')[1]!.focus());
+  await arrive();
+  // Never on the page itself: the next Tab would begin at its top.
+  expect(document.activeElement).toBe(box.querySelectorAll('button')[0]);
+  await waitFor(() => expect(document.activeElement).toBe(box.querySelectorAll('button')[1]));
+});
+
+/** The live part has no button like the one that was drawn. */
+const Renamed = () => createElement('button', {type: 'button'}, typeof document === 'undefined' || isDrawing ? 'Old name' : 'New name');
+
+it('keeps the focus in the part when its control is gone for good', async () => {
+  isDrawing = true;
+  const drawn = serverDrawn(Renamed);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelector('button')!.focus());
+  await arrive();
+  await waitFor(() => expect(box.textContent).toContain('New name'));
+  expect(document.activeElement).not.toBe(document.body);
+  expect(document.activeElement!.contains(box.querySelector('button')) || box.contains(document.activeElement)).toBe(true);
+});
+
+/** As tabs do: the first live drawing is replaced by another one at once. */
+function Twice() {
+  const [isSecond, setSecond] = useState(false);
+  useLayoutEffect(() => setSecond(true), []);
+  return createElement('div', {key: String(isSecond)}, createElement(Counter));
+}
+
+it('keeps the focus when the live part draws itself twice', async () => {
+  const {box, arrive} = await serverDrawn(Twice);
+  act(() => box.querySelector('input')!.focus());
+  await arrive();
+  expect(document.activeElement).toBe(box.querySelector('input'));
+});
+
+/** As the text of a tab with a link in it: it takes the focus as it is drawn, and in the live part the link does. */
+function Panel() {
+  return createElement('div', null, createElement('button', {type: 'button'}, 'Another'), createElement('div', {role: 'tabpanel', 'aria-label': 'Text', tabIndex: isDrawing ? 0 : undefined}, 'Words'));
+}
+async function onPanel() {
+  isDrawing = true;
+  const drawn = serverDrawn(Panel);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelector<HTMLElement>('[role=tabpanel]')!.focus());
+  return {box, arrive};
+}
+
+it('stays on the text of a tab that is no stop any more', async () => {
+  const {box, arrive} = await onPanel();
+  await arrive();
+  const panel = box.querySelector<HTMLElement>('[role=tabpanel]')!;
+  expect(document.activeElement).toBe(panel);
+  // Somebody who leaves it for nothing on the page is not called back.
+  act(() => panel.blur());
+  expect(panel.hasAttribute('tabindex')).toBe(false);
+  panel.parentElement!.append(document.createElement('p'));
+  await settle();
+  expect(document.activeElement).toBe(document.body);
+});
+
+it('does not try again and again on something hidden', async () => {
+  const {box, arrive} = await onPanel();
+  const focus = vi.spyOn(HTMLElement.prototype, 'focus').mockImplementation(() => undefined);
+  await arrive();
+  await settle();
+  // The text, the control beside it and the part itself, and not again after that.
+  expect(focus.mock.calls.length).toBeGreaterThan(0);
+  expect(focus.mock.calls.length).toBeLessThan(8);
+  expect(box.querySelector('[role=tabpanel]')!.hasAttribute('tabindex')).toBe(false);
+  focus.mockRestore();
+});
+
+it('leaves somebody alone who takes the focus away from the part', async () => {
+  const {box, arrive} = await serverDrawn();
+  act(() => box.querySelector('input')!.focus());
+  await arrive();
+  act(() => box.querySelector('input')!.blur());
+  // Something changes in the part itself, which is what it looks at.
+  box.querySelector('input')!.parentElement!.append(document.createElement('p'));
+  await act(() => new Promise(resolve => setTimeout(resolve, 20)));
+  expect(document.activeElement).toBe(document.body);
+});
+
+it('leaves somebody alone who pressed on plain text, also when the part draws itself again', async () => {
+  const {box, arrive} = await serverDrawn();
+  act(() => box.querySelector('input')!.focus());
+  await arrive();
+  const field = box.querySelector('input')!;
+  fireEvent.pointerDown(document.body);
+  act(() => field.blur());
+  field.replaceWith(field.cloneNode());
+  await settle();
+  expect(document.activeElement).toBe(document.body);
+});
+
+it('gives no key press to the control beside the one that comes later', async () => {
+  isDrawing = true;
+  const drawn = serverDrawn(Late);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelectorAll('button')[1]!.focus());
+  await arrive();
+  const beside = box.querySelectorAll('button')[0]!;
+  expect(document.activeElement).toBe(beside);
+  const heard = vi.fn();
+  beside.addEventListener('keydown', heard);
+  // False: the browser makes no click of it.
+  expect(fireEvent.keyDown(beside, {key: 'Enter'})).toBe(false);
+  expect(heard).not.toHaveBeenCalled();
+  expect(fireEvent.keyDown(beside, {key: 'Tab'})).toBe(true);
+  await waitFor(() => expect(document.activeElement).toBe(box.querySelectorAll('button')[1]));
+  expect(fireEvent.keyDown(document.activeElement!, {key: 'Enter'})).toBe(true);
+});
+
+it.each([['another key at once', 'x', 0], ['Enter after a second', 'Enter', 1100]])('leaves somebody alone who uses the control beside it: %s', async (_, key, later) => {
+  isDrawing = true;
+  const drawn = serverDrawn(Later);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelectorAll('button')[1]!.focus());
+  await arrive();
+  const beside = box.querySelectorAll('button')[0]!;
+  expect(document.activeElement).toBe(beside);
+  const clock = vi.spyOn(performance, 'now').mockReturnValue(performance.now() + later);
+  expect(fireEvent.keyDown(beside, {key})).toBe(true);
+  clock.mockRestore();
+  await waitFor(() => expect(box.querySelectorAll('button')).toHaveLength(2), {timeout: 3000});
+  await settle();
+  expect(document.activeElement).toBe(beside);
+});
+
+it('waits for a control that comes much later, as on a slow machine', async () => {
+  isDrawing = true;
+  const drawn = serverDrawn(Later);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelectorAll('button')[1]!.focus());
+  await arrive();
+  await waitFor(() => expect(box.querySelectorAll('button')).toHaveLength(2), {timeout: 3000});
+  await waitFor(() => expect(document.activeElement).toBe(box.querySelectorAll('button')[1]));
 });
 
 it('does not call somebody back who went on meanwhile', async () => {

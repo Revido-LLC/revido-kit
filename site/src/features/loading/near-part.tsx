@@ -70,8 +70,9 @@ function focusBeside(root: HTMLElement, around: string[]): Element | null {
 const PATIENCE = 1000;
 /** On a slow machine that is much later. The focus waits for it this long, as long as nobody uses what it waits on. */
 const FOCUS_PATIENCE = 10_000;
+const canHold = (element: HTMLElement) => element.tabIndex >= 0 || element.hasAttribute('tabindex');
 /** It can no longer hold the focus. The text of a tab stays, but loses its `tabindex`. */
-const isGone = (element: HTMLElement) => !element.isConnected || element.tabIndex < 0 && !element.hasAttribute('tabindex');
+const isGone = (element: HTMLElement) => !element.isConnected || !canHold(element);
 /**
  * Gives the focus to the control that had it, and until that is there to one beside it. With the focus nowhere, the next
  * Tab would begin at the top of the page. A live part can draw itself twice at the start, so this looks for a while.
@@ -89,9 +90,10 @@ function keepFocus(root: HTMLElement, {place, around}: Focused) {
     if (performance.now() - since > FOCUS_PATIENCE || !root.isConnected || hasLeft()) return stop();
     if (!isNowhere() && !isBeside) return;
     const target = elementAt(root, place);
+    // A table gives it to its first row when it comes in from outside. The next look, when the row has it, gets it where it belongs.
     target?.focus({preventScroll: true});
     // The text of a tab could take the focus where it was drawn, and can no longer once it has a link of its own.
-    if (target && document.activeElement !== target && !target.matches(':disabled')) {
+    if (target && !canHold(target)) {
       placed.add(target);
       focusPlace(target);
     }

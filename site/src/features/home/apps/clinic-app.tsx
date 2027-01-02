@@ -61,7 +61,7 @@ export function ClinicApp() {
                   <Select aria-label="Patient" items={PATIENTS} selectedKey={patient} onSelectionChange={key => setPatient(String(key))} />
                 </div>
                 <div className="flex flex-col gap-6 sm:flex-row">
-                  <Calendar className="self-center sm:self-start" aria-label="Day" timeZone={ZONE} value={day} onChange={next => {setDay(next); setSlot(null);}} showFooter={false} />
+                  <Calendar className="sm:self-start" aria-label="Day" timeZone={ZONE} value={day} onChange={next => {setDay(next); setSlot(null);}} showFooter={false} />
                   <TimeSlotPicker className="flex-1" label="Time" timeZone={ZONE} hourCycle={24} slots={weekend ? [] : slotsOn(day)} value={slot} onChange={setSlot}
                     emptyState={<EmptyState headingLevel={4} density="compact" icon={CalendarX} title="Closed on weekends" actionLabel="Next free day" actionVariant="secondary" onAction={() => setDay(day.add({days: day.toDate('UTC').getUTCDay() === 6 ? 2 : 1}))} />} />
                 </div>

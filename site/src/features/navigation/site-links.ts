@@ -14,7 +14,7 @@ export const GITHUB_URL = 'https://github.com/Revido-LLC/revido-kit';
 export const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 /** Sections that left the home page, and where their content lives now, so old links still arrive somewhere useful. */
-const MOVED: Record<string, string> = {'#revos': '/examples', '#builder': '/build', '#brand-studio': '/playground', '#get-started': '/docs', '#coding-agent-walkthrough': '/docs#coding-agents'};
+const MOVED: Record<string, string> = {'#revos': '/examples', '#builder': '/build', '#curated-example': '/build', '#brand-studio': '/playground', '#get-started': '/docs', '#coding-agent-walkthrough': '/docs#coding-agents'};
 
 export function movedSection(pathname: string, hash: string): string | undefined {
   return pathname === '/' && Object.hasOwn(MOVED, hash) ? MOVED[hash] : undefined;

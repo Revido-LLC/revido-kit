@@ -46,7 +46,7 @@ export function Appointments({visits, onOpen, onBook}: {visits: readonly Visit[]
           <TextField label="Reason" placeholder="Shoulder exercises" value={reason} onChange={setReason} />
         </div>
         <div className="flex flex-col gap-6 sm:flex-row">
-          <Calendar className="self-center sm:self-start" aria-label="Day" timeZone={ZONE} value={day} onChange={show} showFooter={false} />
+          <Calendar className="sm:self-start" aria-label="Day" timeZone={ZONE} value={day} onChange={show} showFooter={false} />
           <TimeSlotPicker className="min-w-0 flex-1" label="Time" timeZone={ZONE} hourCycle={24} slots={isWeekend(day) ? [] : freeSlots(day, onDay.map(visit => visit.time))} value={slot} onChange={setSlot}
             emptyState={<EmptyState density="compact" icon={CalendarX} title="Closed on weekends" actionLabel="Go to Monday" actionVariant="secondary" onAction={() => show(day.add({days: day.toDate('UTC').getUTCDay() === 6 ? 2 : 1}))} />} />
         </div>

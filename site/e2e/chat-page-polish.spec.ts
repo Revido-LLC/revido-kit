@@ -1,6 +1,6 @@
 import {expect,test} from '@playwright/test';
 
-test('Rev page polish: the readable column shares its right edge with the composer',async({page})=>{
+test('chat page polish: the readable column shares its right edge with the composer',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/preview/conversation/0');
   const conversation=page.locator('[data-slot="example-canvas"] [data-slot="conversation"]');
@@ -15,7 +15,7 @@ test('Rev page polish: the readable column shares its right edge with the compos
   for(const edge of [widths.footerRight,widths.userRight,widths.answerRight])expect(Math.abs(edge-widths.contentRight)).toBeLessThanOrEqual(1);
 });
 
-test('Rev page polish: five and six column tables fit a 536px body at 1440',async({page})=>{
+test('chat page polish: five and six column tables fit a 536px body at 1440',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/preview/prose/1');
   const prose=page.locator('[data-slot="example-canvas"] [data-slot="prose"]');
@@ -43,7 +43,7 @@ test('Rev page polish: five and six column tables fit a 536px body at 1440',asyn
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
-test('Rev page polish: phone overflow follows notifications and non-Rev accessory has a baseline',async({page})=>{
+test('chat page polish: phone overflow follows notifications and another accessory has a baseline',async({page})=>{
   await page.setViewportSize({width:375,height:812});
   await page.goto('/preview/page-header/0');
   const canvas=page.locator('[data-slot="example-canvas"]');
@@ -65,7 +65,7 @@ test('Rev page polish: phone overflow follows notifications and non-Rev accessor
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
-for (const width of [320, 375]) test(`Rev page polish: questions replace the phone menu at ${width}`,async({page})=>{
+for (const width of [320, 375]) test(`chat page polish: questions replace the phone menu at ${width}`,async({page})=>{
   await page.setViewportSize({width,height:812});
   await page.goto('/preview/page-header/3');
   await page.getByRole('button',{name:'More page actions'}).click();
@@ -84,7 +84,7 @@ for (const width of [320, 375]) test(`Rev page polish: questions replace the pho
   await expect(menu.getByRole('menuitem',{name:'Your questions'})).toBeFocused();
 });
 
-test('Rev page polish: compact and default links are visibly identified in both themes',async({page})=>{
+test('chat page polish: compact and default links are visibly identified in both themes',async({page})=>{
   for (const theme of ['light','dark']) {
     await page.setViewportSize({width:1440,height:900});
     await page.goto('/preview/prose/1');
@@ -101,7 +101,7 @@ test('Rev page polish: compact and default links are visibly identified in both 
   }
 });
 
-test('Rev page polish: on touch, floating actions stay out of the text and a tap shows them, while answer text remains selectable',async({browser})=>{
+test('chat page polish: on touch, floating actions stay out of the text and a tap shows them, while answer text remains selectable',async({browser})=>{
   const context=await browser.newContext({viewport:{width:375,height:812},hasTouch:true,isMobile:true});
   const page=await context.newPage();
   try{
@@ -138,7 +138,7 @@ test('Rev page polish: on touch, floating actions stay out of the text and a tap
   }finally{await context.close();}
 });
 
-test('Rev page polish: grouped time uses the text gutter and desktop actions float clear of text',async({page})=>{
+test('chat page polish: grouped time uses the text gutter and desktop actions float clear of text',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/preview/message/6');
   const group=page.locator('[data-slot="example-canvas"] [data-slot="message-group"]').first();

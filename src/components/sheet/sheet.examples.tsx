@@ -70,7 +70,7 @@ export const { meta, examples } = defineExamples(
       "Permanent navigation — use the sidebar.",
     ],
     keyboard: ["Escape — close", "Tab — cycle focus (trapped when modal)", "Swipe down on the bottom grabber — request close"],
-    tokens: ["popover", "overlay", "shadow-dialog", "drawer-width-sm", "drawer-width-md", "drawer-width-lg", "drawer-width-xl", "drawer-inset", "z-overlay"],
+    tokens: ["popover", "overlay", "shadow-dialog", "drawer-width-sm", "drawer-width-md", "drawer-width-lg", "drawer-width-xl", "drawer-inset", "drawer-flush", "z-overlay"],
     subcomponents: ["SheetHeader", "SheetTitle", "SheetDescription", "SheetBody", "SheetFooter", "SheetClose"],
     related: ["Dialog", "DialogTrigger", "ResizableGroup"],
     controls: {

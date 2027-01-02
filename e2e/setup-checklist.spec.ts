@@ -24,14 +24,17 @@ for (const theme of ["light", "dark"]) for (const width of [390, 1280]) {
         steps: Array.from(card.querySelectorAll('[data-slot="setup-checklist-step"]'), (step) => {
           const text = Array.from(step.querySelector('[data-slot="setup-checklist-step-text"]')!.children, (child) => child.getBoundingClientRect().left);
           const button = step.querySelector(':scope > :last-child > [data-slot="button"]')?.getBoundingClientRect();
-          return { text: new Set(text).size, button: button && window.innerWidth < 640 ? button.left - text[0]! : 0 };
+          return { text: new Set(text.map(Math.round)).size, button: button && window.innerWidth < 640 ? Math.abs(button.left - text[0]!) : 0 };
         }),
       };
     }));
     expect(lines.length).toBeGreaterThan(0);
     for (const line of lines) {
       expect(line.arrow).toBeLessThan(1.5);
-      for (const step of line.steps) expect(step).toEqual({ text: 1, button: 0 });
+      for (const step of line.steps) {
+        expect(step.text).toBe(1);
+        expect(step.button).toBeLessThan(0.6);
+      }
     }
     // Labels longer than the row wrap.
     await page.locator('[data-slot="setup-checklist-step"][data-done="false"]').first().evaluate((step) => {

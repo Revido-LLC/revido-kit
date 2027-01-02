@@ -52,10 +52,10 @@ export function Example() {
     <Breakdown
       aria-label="Order total"
       lines={[
-        { id: "price", label: "Price", value: "€ 100.00" },
-        { id: "vat", label: "VAT", value: "€ 21.00", operator: "plus" },
+        { id: "price", label: "Price", value: "€100.00" },
+        { id: "vat", label: "VAT", value: "€21.00", operator: "plus" },
       ]}
-      result={{ id: "total", label: "Total", value: "€ 121.00" }}
+      result={{ id: "total", label: "Total", value: "€121.00" }}
     />
   );
 }

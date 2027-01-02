@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.44.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.45.0:manifest:1",
   "components": {
     "Accordion": {
       "type": "object",
@@ -1601,13 +1601,22 @@
           "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
           "default": "split"
         },
+        "verticalAlign": {
+          "type": "string",
+          "enum": [
+            "center",
+            "top"
+          ],
+          "description": "Where the title and content stand when the layout is higher than they are, as with `className=\"min-h-dvh\"`.",
+          "default": "center"
+        },
         "aside": {
           "x-kit": "node",
           "description": "Optional supporting content, visible beside the form on wide screens. Only with the `split` layout."
         },
         "footer": {
           "x-kit": "node",
-          "description": "Optional reassurance or legal links below the content."
+          "description": "Optional reassurance or legal links below the content. Stays at the bottom of a layout that is as high as the screen: `className=\"min-h-dvh\"`."
         },
         "children": {
           "x-kit": "node"

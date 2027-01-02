@@ -3,7 +3,7 @@ import type { KitManifest } from "../manifest/types";
 
 // Readable on purpose: package scanners report one long line of JSON as obfuscated code.
 export const manifest: KitManifest = {
-  "kitVersion": "0.44.0",
+  "kitVersion": "0.45.0",
   "schemaVersion": 1,
   "components": [
     {
@@ -1807,8 +1807,17 @@ export const manifest: KitManifest = {
             "description": "`split` (default) puts the title beside the content on wide screens. `centered` keeps both in one column in the middle\nat every width, for a short form without an `aside`.",
             "default": "split"
           },
+          "verticalAlign": {
+            "type": "string",
+            "enum": ["center","top"],
+            "description": "Where the title and content stand when the layout is higher than they are, as with `className=\"min-h-dvh\"`.",
+            "default": "center"
+          },
           "aside": {"x-kit":"node","description":"Optional supporting content, visible beside the form on wide screens. Only with the `split` layout."},
-          "footer": {"x-kit":"node","description":"Optional reassurance or legal links below the content."},
+          "footer": {
+            "x-kit": "node",
+            "description": "Optional reassurance or legal links below the content. Stays at the bottom of a layout that is as high as the screen: `className=\"min-h-dvh\"`."
+          },
           "children": {"x-kit":"node"},
           "className": {
             "type": "string",
@@ -2416,8 +2425,8 @@ export const manifest: KitManifest = {
             "type": "Breakdown",
             "props": {
               "aria-label": "Order total",
-              "lines": [{"id":"price","label":"Price","value":"€ 100.00"},{"id":"vat","label":"VAT","value":"€ 21.00","operator":"plus"}],
-              "result": {"id":"total","label":"Total","value":"€ 121.00"}
+              "lines": [{"id":"price","label":"Price","value":"€100.00"},{"id":"vat","label":"VAT","value":"€21.00","operator":"plus"}],
+              "result": {"id":"total","label":"Total","value":"€121.00"}
             }
           }
         }

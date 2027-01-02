@@ -48,7 +48,7 @@ export interface CollapsibleCardProps extends Omit<HTMLAttributes<HTMLDivElement
   children: ReactNode;
 }
 
-/** The arrow is 8px smaller on each side than its button. The header gives that back at its end, so the arrow itself,
+/** What is drawn of the arrow is 8px smaller on each side than its button (the box of the icon only 5px). The header gives that back at its end, so the arrow itself,
     and not its empty button, stands on the card's edge, above what the body ends with. */
 const ARROW_ON_EDGE = "pe-[calc(var(--card-inset,var(--size-step-6))-var(--size-step-2))]";
 

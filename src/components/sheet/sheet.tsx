@@ -56,15 +56,16 @@ function PresentOverlay(props: ComponentProps<typeof MotionModalOverlay>) {
 }
 
 // Side sheets float: inset from the viewport edges (--drawer-inset) with dialog corners, border and shadow, at every
-// width. `overflow-clip` keeps the rounded corners clean without making the panel a scroll container.
-const FLOATING = "top-[max(var(--drawer-inset),var(--safe-top))] bottom-[calc(var(--keyboard)+max(var(--drawer-inset),var(--safe-bottom)))]";
+// width. With `--drawer-flush: 1` they fill the screen from edge to edge, without corners and border.
+// `overflow-clip` keeps the rounded corners clean without making the panel a scroll container.
+const FLOATING = "panel-insets top-(--panel-top) bottom-[calc(var(--keyboard)+var(--panel-bottom))] overflow-clip rounded-(--panel-radius) border-(length:--panel-line) pt-(--panel-pad-top) pb-(--panel-pad-bottom)";
 const SIDES = {
   right: cn(FLOATING,
   // direction-exception: sheet side names describe physical screen edges
-  "right-[max(var(--drawer-inset),var(--safe-right))] overflow-clip rounded-dialog border"),
+  "right-(--panel-right) pr-(--panel-pad-right)"),
   left: cn(FLOATING,
   // direction-exception: sheet side names describe physical screen edges
-  "left-[max(var(--drawer-inset),var(--safe-left))] overflow-clip rounded-dialog border"),
+  "left-(--panel-left) pl-(--panel-pad-left)"),
   bottom:
   // position-exception: the fill below the edge shows when the sheet is pulled up past its place
   "inset-x-0 bottom-(--keyboard) w-full px-[max(var(--safe-left),var(--safe-right))] pb-(--safe-bottom) rounded-t-dialog border-t after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-(--size-step-10) after:bg-inherit",
@@ -135,6 +136,9 @@ export interface SheetProps {
  * details, long forms, filters. Inside a `KitViewportScope` it covers that region, not the window. Composes with `SheetHeader`, `SheetTitle`,
  * `SheetDescription`, `SheetBody`, `SheetFooter` and `SheetClose`.
  *
+ * A side sheet floats at `--drawer-inset` from the edges of the screen. With `--drawer-flush: 1`, for example only on
+ * phones, it goes from edge to edge: no gap, corners or border.
+ *
  * Animates with `m` from motion/react under the `LazyMotion` that `KitProvider`
  * sets up (or the app's own); reduced motion is also honoured here. Use inside
  * a `DialogTrigger` or control with `isOpen`. Not for short
@@ -180,7 +184,7 @@ export function Sheet({
     side !== "bottom" && WIDTHS[size],
     className,
   );
-  const panelStyle = side === "bottom" ? { maxHeight: `min(${typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}, 100dvh - var(--keyboard) - max(1rem, var(--safe-top))${viewport ? ", 100% - 1rem" : ""})` } : { maxWidth: "calc(100% - 2 * var(--drawer-inset))" };
+  const panelStyle = side === "bottom" ? { maxHeight: `min(${typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight}, 100dvh - var(--keyboard) - max(1rem, var(--safe-top))${viewport ? ", 100% - 1rem" : ""})` } : { maxWidth: "calc(100% - 2 * var(--panel-gap))" };
   if (inline) {
     if (isOpen === false) return null;
     return (

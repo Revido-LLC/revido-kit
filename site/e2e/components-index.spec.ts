@@ -270,12 +270,14 @@ test.describe('components index',()=>{
   expect(problems).toEqual([]);
  });
 
- for(const width of [1024,1280])test(`every name fits its tile at ${width}px`,async({page})=>{
-  await page.setViewportSize({width,height:800});
+ test('no name leaves its tile, from a tablet to a wide screen',async({page})=>{
   await page.goto('http://localhost:3188/components');
   await page.evaluate(()=>document.fonts.ready);
-  const long=await page.locator('.gallery-tile').evaluateAll(tiles=>tiles.filter(tile=>tile.querySelector('.gallery-name strong')!.getBoundingClientRect().right>tile.getBoundingClientRect().right).map(tile=>tile.querySelector('.gallery-name strong')!.textContent));
-  expect(long).toEqual([]);
+  for(const width of [744,768,820,980,1024,1060,1100,1200,1280,1440]){
+   await page.setViewportSize({width,height:800});
+   const long=await page.locator('.gallery-tile').evaluateAll(tiles=>tiles.filter(tile=>tile.querySelector('.gallery-name strong')!.getBoundingClientRect().right>tile.getBoundingClientRect().right).map(tile=>tile.querySelector('.gallery-name strong')!.textContent));
+   expect(long,`${width}px`).toEqual([]);
+  }
  });
 
  test.describe('on a phone',()=>{

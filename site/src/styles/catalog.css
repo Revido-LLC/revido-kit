@@ -113,8 +113,8 @@
 .gallery-stage[data-poster] .gallery-picture{padding:clamp(16px,4vw,48px)}
 .gallery-stage[data-poster][data-crop] .gallery-picture{padding-block-end:0}
 
-/* The smallest desktop: the longest name in the narrowest tile stays on one line. */
-@container catalog (max-width:800px){.gallery-link{padding-inline:0}.gallery-name{font-size:14px;letter-spacing:-.01em}}
+/* On a small desktop a name has the whole width of its tile. One that is still too long breaks between its words (index-card.tsx). */
+@container catalog (max-width:1060px){.gallery-link{padding-inline:0}}
 /* A phone or a small tablet: little tiles, each with its preview at real size (gallery-fit.ts). What is too big for one
    takes the whole width, and the first of a group is large, so every group opens with something to look at. */
 @container catalog (max-width:720px){
@@ -152,7 +152,7 @@
   .gallery-group[data-job] .gallery-row:first-child>.gallery-tile:first-child .gallery-stage{block-size:220px;padding:16px;border-radius:var(--site-round)}
 }
 /* The name and its "Beta" need the whole width of a little tile, and the longest names still fit on one line of a 320px screen. */
-@container catalog (max-width:570px){.gallery-link{padding-inline:0}.gallery-tile:not([data-part]) .gallery-name{letter-spacing:-.01em}}
+@container catalog (max-width:570px){.gallery-tile:not([data-part]) .gallery-name{letter-spacing:-.01em}}
 @container catalog (max-width:350px){.gallery-tile:not([data-part]) .gallery-name{font-size:13px;letter-spacing:-.02em}}
 @container catalog (max-width:440px){.gallery-rows,.related-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* From here an app shows its sidebar, so its picture is as wide as an app with one. */

@@ -126,7 +126,8 @@ test.describe('every component page, as shipped',()=>{
 
  test('a code sample that is rewritten after the page loads still scrolls with the keyboard',async({page})=>{
   // The DataTable sample is replaced once its demo has loaded, while its panel keeps the same width.
-  await page.setViewportSize({width:375,height:812});
+  // So narrow that its longest line never fits, whatever font the computer has for code.
+  await page.setViewportSize({width:320,height:812});
   await page.goto('/components/data-table');
   const code=page.locator('.doc-preview .example-code pre');
   await expect(code).toContainText('Team members',{timeout:30000});

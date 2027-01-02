@@ -3,7 +3,8 @@ import { expectCopied } from './clipboard';
 
 test('the address preview uses the edge country and opens flagged choices on focus', async ({page}) => {
   await page.route('**/api/country', route => route.fulfill({json:{country:'NL'}}));
-  await page.goto('/components/address-fields');
+  // The built site: a dev server that compiles the page for the first time takes most of the time there is.
+  await page.goto('http://localhost:3188/components/address-fields');
   const preview = page.getByRole('region', {name:'Start with the visitor’s country'});
   const country = preview.getByRole('combobox', {name:'Country'});
   // Examples are drawn one after another once the page is idle.

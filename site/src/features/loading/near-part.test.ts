@@ -134,7 +134,7 @@ it('moves the focus in the same moment, so no key press falls in between', async
 /** As a table that measures its room first: in the browser its controls come a moment later than the part. */
 function Late() {
   const [isHere, setHere] = useState(typeof document === 'undefined' || isDrawing);
-  useEffect(() => {const timer = setTimeout(() => setHere(true), 60); return () => clearTimeout(timer);}, []);
+  useEffect(() => {const timer = setTimeout(() => setHere(true), 200); return () => clearTimeout(timer);}, []);
   return createElement('div', null, createElement('button', {type: 'button'}, 'Another'), isHere ? createElement(Counter) : null);
 }
 let isDrawing = false;
@@ -193,14 +193,63 @@ it('keeps the focus when the live part draws itself twice', async () => {
   expect(document.activeElement).toBe(box.querySelector('input'));
 });
 
+/** As the text of a tab: it takes the focus only until it is known that there is something in it to go to. */
+function Panel() {
+  const [isStop, setStop] = useState(true);
+  useLayoutEffect(() => setStop(false), []);
+  return createElement('div', null, createElement('button', {type: 'button'}, 'Another'), createElement('div', {role: 'tabpanel', 'aria-label': 'Text', tabIndex: isStop ? 0 : undefined}, 'Words'));
+}
+
+it('stays on the text of a tab that is no stop any more', async () => {
+  const {box, arrive} = await serverDrawn(Panel);
+  act(() => box.querySelector<HTMLElement>('[role=tabpanel]')!.focus());
+  await arrive();
+  const panel = box.querySelector<HTMLElement>('[role=tabpanel]')!;
+  expect(document.activeElement).toBe(panel);
+  act(() => panel.blur());
+  expect(panel.hasAttribute('tabindex')).toBe(false);
+});
+
 it('leaves somebody alone who takes the focus away from the part', async () => {
   const {box, arrive} = await serverDrawn();
   act(() => box.querySelector('input')!.focus());
   await arrive();
   act(() => box.querySelector('input')!.blur());
-  box.append(document.createElement('p'));
+  // Something changes in the part itself, which is what it looks at.
+  box.querySelector('input')!.parentElement!.append(document.createElement('p'));
   await act(() => new Promise(resolve => setTimeout(resolve, 20)));
   expect(document.activeElement).toBe(document.body);
+});
+
+it('leaves somebody alone who pressed on plain text, also when the part draws itself again', async () => {
+  const {box, arrive} = await serverDrawn();
+  act(() => box.querySelector('input')!.focus());
+  await arrive();
+  const field = box.querySelector('input')!;
+  fireEvent.pointerDown(document.body);
+  act(() => field.blur());
+  field.replaceWith(field.cloneNode());
+  await settle();
+  expect(document.activeElement).toBe(document.body);
+});
+
+it('gives no key press to the control beside the one that comes later', async () => {
+  isDrawing = true;
+  const drawn = serverDrawn(Late);
+  isDrawing = false;
+  const {box, arrive} = await drawn;
+  act(() => box.querySelectorAll('button')[1]!.focus());
+  await arrive();
+  const beside = box.querySelectorAll('button')[0]!;
+  expect(document.activeElement).toBe(beside);
+  const heard = vi.fn();
+  beside.addEventListener('keydown', heard);
+  // False: the browser makes no click of it.
+  expect(fireEvent.keyDown(beside, {key: 'Enter'})).toBe(false);
+  expect(heard).not.toHaveBeenCalled();
+  expect(fireEvent.keyDown(beside, {key: 'Tab'})).toBe(true);
+  await waitFor(() => expect(document.activeElement).toBe(box.querySelectorAll('button')[1]));
+  expect(fireEvent.keyDown(document.activeElement!, {key: 'Enter'})).toBe(true);
 });
 
 it('does not call somebody back who went on meanwhile', async () => {

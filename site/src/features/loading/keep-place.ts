@@ -5,7 +5,10 @@ export function focusPlace(place: HTMLElement) {
   const isOurs = !place.hasAttribute('tabindex');
   if (isOurs) place.tabIndex = -1;
   place.focus({preventScroll: true});
-  if (isOurs) place.addEventListener('blur', () => place.removeAttribute('tabindex'), {once: true});
+  if (!isOurs) return;
+  // Something hidden takes no focus, and then it keeps nothing of this.
+  if (document.activeElement !== place) place.removeAttribute('tabindex');
+  else place.addEventListener('blur', () => place.removeAttribute('tabindex'), {once: true});
 }
 
 /**

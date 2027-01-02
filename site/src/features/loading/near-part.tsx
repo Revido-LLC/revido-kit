@@ -68,28 +68,49 @@ function focusBeside(root: HTMLElement, around: string[]): Element | null {
 
 /** A table measures its room first and draws its rows after that, so a control can arrive later than the part it is in. */
 const PATIENCE = 1000;
+/** It can no longer hold the focus. The text of a tab stays, but loses its `tabindex`. */
+const isGone = (element: HTMLElement) => !element.isConnected || element.tabIndex < 0 && !element.hasAttribute('tabindex');
 /**
  * Gives the focus to the control that had it, and until that is there to one beside it. With the focus nowhere, the next
  * Tab would begin at the top of the page. A live part can draw itself twice at the start, so this looks for a while.
  */
 function keepFocus(root: HTMLElement, {place, around}: Focused) {
+  const until = performance.now() + PATIENCE;
   const isNowhere = () => !document.activeElement || document.activeElement === document.body;
   let given: Element | null = null;
   let isBeside = false;
-  const isGone = (element: Element) => !element.isConnected || element !== root && (element as HTMLElement).tabIndex < 0 && !element.hasAttribute('tabindex');
-  const watch = new MutationObserver(() => look());
+  /** Somebody who went on is not called back: the focus is elsewhere, or they took it from something that is still there. */
+  const hasLeft = () => isNowhere() ? given === root || given instanceof HTMLElement && !isGone(given) : document.activeElement !== given;
   const look = () => {
-    // Somebody who went on meanwhile is not called back.
-    if (isNowhere() ? given && !isGone(given) : document.activeElement !== given) return watch.disconnect();
+    if (performance.now() > until || !root.isConnected || hasLeft()) return stop();
     if (!isNowhere() && !isBeside) return;
     const target = elementAt(root, place);
     target?.focus({preventScroll: true});
+    // The text of a tab could take the focus where it was drawn, and can no longer once it has a link of its own.
+    if (target && document.activeElement !== target && !target.matches(':disabled')) focusPlace(target);
     isBeside = !target || document.activeElement !== target;
     given = isBeside && isNowhere() ? focusBeside(root, around) : document.activeElement;
   };
-  look();
+  // A key press was meant for the control that is not there yet, never for the one beside it.
+  const hush = (event: KeyboardEvent) => {
+    if (!isBeside || document.activeElement !== given || event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    // The Kit's buttons listen to the key itself.
+    event.stopPropagation();
+  };
+  const watch = new MutationObserver(look);
+  const stop = () => {
+    watch.disconnect();
+    clearTimeout(timer);
+    root.removeEventListener('keydown', hush, true);
+    window.removeEventListener('pointerdown', stop, true);
+  };
+  const timer = setTimeout(stop, PATIENCE);
   watch.observe(root, {childList: true, subtree: true, attributes: true, attributeFilter: ['tabindex', 'disabled']});
-  setTimeout(() => watch.disconnect(), PATIENCE);
+  root.addEventListener('keydown', hush, true);
+  // A press on plain text moves the focus nowhere, and nothing else tells that somebody went on.
+  window.addEventListener('pointerdown', stop, true);
+  look();
 }
 /** Gives the controls once all of them are there, or after a while those that are. */
 function whenThere(root: Element, places: Place[], then: (elements: (HTMLElement | undefined)[]) => void) {

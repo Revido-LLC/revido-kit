@@ -132,26 +132,31 @@ test('somebody faster than the home page goes back up with the keyboard and miss
 });
 
 // Each of these is drawn a moment later than its part, or twice: a table measures its room first, and so do tabs.
-for (const [what, selector, name] of [['a column of a table', 'main button', 'Status'], ['a field in a row of a table', 'main button', 'Status of Winter routes'], ['the text of a tab', 'main [role=tabpanel][tabindex]', '']] as const) {
+for (const [what, selector, name] of [['a column of a table', 'main button', 'Status'], ['a field in a row of a table', 'main button', 'Status of Winter routes'], ['the text of a tab', 'main [role=tabpanel]', '']] as const) {
   test(`the focus on ${what} stays on the page while the home page goes live`, async ({page}) => {
     await page.addInitScript(([selector, name]) => {
       addEventListener('DOMContentLoaded', () => {
-        const drawn = [...document.querySelectorAll<HTMLElement>(selector)].find(element => !name || (element.getAttribute('aria-label') ?? element.textContent) === name)!;
+        const isIt = (element: Element) => element.matches(selector) && (!name || (element.getAttribute('aria-label') ?? element.textContent) === name);
+        const drawn = [...document.querySelectorAll<HTMLElement>(selector)].find(isIt)!;
         drawn.focus({preventScroll: true});
-        const seen = {had: document.activeElement === drawn, isLive: false, lost: 0};
+        const seen = {had: document.activeElement === drawn, isLive: false, lost: 0, isOnIt: false};
         Object.assign(window, {seen});
         const look = () => {
           seen.isLive ||= !drawn.isConnected;
           if (document.activeElement === document.body) seen.lost += 1;
+          // The same one in the live part, not only something near it.
+          seen.isOnIt = isIt(document.activeElement!) && document.activeElement !== drawn;
           requestAnimationFrame(look);
         };
         look();
       });
     }, [selector, name] as const);
     await page.goto('/');
-    await expect.poll(() => page.evaluate(() => (window as unknown as {seen: object}).seen)).toMatchObject({had: true, isLive: true});
-    await page.waitForTimeout(1200);
-    expect(await page.evaluate(() => (window as unknown as {seen: object}).seen)).toEqual({had: true, isLive: true, lost: 0});
+    const seen = () => page.evaluate(() => (window as unknown as {seen: object}).seen);
+    await expect.poll(seen, {timeout: 15_000}).toEqual({had: true, isLive: true, lost: 0, isOnIt: true});
+    // Longer than a part is looked after.
+    await page.waitForTimeout(1500);
+    expect(await seen()).toEqual({had: true, isLive: true, lost: 0, isOnIt: true});
   });
 }
 

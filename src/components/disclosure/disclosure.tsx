@@ -1,8 +1,9 @@
 "use client";
 
+import type { Complete, NeedsHandler } from "../../lib/complete-props";
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown, Inbox, Plus, type LucideIcon } from "lucide-react";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode, type ReactElement } from "react";
 import { Button as AriaButton, Disclosure as AriaDisclosure, DisclosurePanel, Heading } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { collapsiblePanel } from "../../lib/collapsible-panel";
@@ -79,6 +80,7 @@ export interface DisclosureProps {
  * stacked compact EmptyState with a secondary add button; compact density renders
  * one muted rail line. Pass emptyState=null while an inline draft owns the body.
  */
+export function Disclosure<P extends DisclosureProps>(props: Complete<P, DisclosureProps, NeedsHandler<P, "isExpanded", "onExpandedChange", "defaultExpanded">>): ReactElement | null;
 export function Disclosure({
   title,
   count,

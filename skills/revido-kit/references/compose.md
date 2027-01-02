@@ -54,7 +54,10 @@ if (!result.ok) console.error(result.errors);
 - Defaults: 500 elements, depth 32, 1 MB, and a timeout per compose decision.
 - Errors carry `path`, `code`, `message`, optional `expected` and the owning
   `elementId`.
-- Validation checks JSON shape and graph only; apps authorize actions and
+- `incomplete` means a part that cannot do its work: a field without a name, state without its handler, a list
+  without an empty state, a dialog without a title. `expected` names the prop to add.
+  Fix it before you save the page; `KitRenderer` still shows a saved page that has it.
+- Otherwise validation checks JSON shape and graph only; apps authorize actions and
   supply bound data.
 
 ## Render

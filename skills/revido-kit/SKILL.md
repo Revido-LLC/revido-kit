@@ -125,8 +125,8 @@ For `@revido/kit/compose` `PageSpec` JSON specs, use flat element maps with regi
 
 After an update of the Kit, first run `npx @revido/kit upgrade` on a clean git tree and read what it changed: it makes the repairs that have one answer.
 
-1. Run `npx @revido/kit check`. It lists what does not follow the Kit, with file, line and fix, and fails on anything new. Fix every new finding; also run it on the files you changed with `--all`. Never raise `kit-baseline.json` by hand, and never add an `eslint-disable` comment to get past it: only when no prop or part of the Kit fits, with the reason in the comment. After fixing old findings, run it with `--save`.
-2. Run TypeScript check (`tsc --noEmit`).
+1. Run `npx @revido/kit check`. It lists what does not follow the Kit, with file, line and fix, and fails on anything new. Fix every new finding; also run it on the files you changed with `--all`. Never raise `kit-baseline.json` by hand, and never add an `eslint-disable` comment to get past it: only when no prop or part of the Kit fits, with the reason after `--` in the comment (without it the comment is a finding too). After fixing old findings, run it with `--save`.
+2. Run TypeScript check (`tsc --noEmit`). The types refuse a field without a name, state without its handler and a prop that does nothing; the error says what to add. Never get past it with `as any` or `@ts-expect-error`.
 3. Run the project's tests, then complete the main interaction in a browser at desktop and phone widths.
 4. Verify light and dark themes render with no console errors.
 

@@ -258,7 +258,7 @@ describe("DatePicker", () => {
   it("uses the empty label only for an empty ghost field", () => {
     const { rerender } = render(<DatePicker label="QA due" emptyLabel="Set QA due" />);
     expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
-    rerender(<DatePicker label="QA due" variant="ghost" emptyLabel="Set QA due" displayFormat="month-day" value={parseDate("2026-10-09")} />);
+    rerender(<DatePicker label="QA due" variant="ghost" emptyLabel="Set QA due" displayFormat="month-day" value={parseDate("2026-10-09")} onChange={() => {}} />);
     expect(document.querySelector('[data-slot="date-display"]')).toHaveTextContent("Oct 9th, 2026");
     expect(screen.queryByText("Set QA due")).toBeNull();
   });
@@ -315,7 +315,7 @@ describe("DateRangePicker", () => {
   it("shows two months in a wide panel and one month in a narrow drawer, so the calendar is never clipped", () => {
     const range = { start: parseDate("2026-10-01"), end: parseDate("2026-10-31") };
     const open = (width: number) => {
-      render(<ModalPortalContext.Provider value={{ host: null, width, padding: undefined }}><DateRangePicker label="Period" value={range} /></ModalPortalContext.Provider>);
+      render(<ModalPortalContext.Provider value={{ host: null, width, padding: undefined }}><DateRangePicker label="Period" value={range} onChange={() => {}} /></ModalPortalContext.Provider>);
       fireEvent.click(screen.getByRole("button"));
       const months = within(screen.getByRole("dialog")).getAllByRole("grid").length;
       cleanup();

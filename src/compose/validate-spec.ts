@@ -1,6 +1,7 @@
 import type { Candidate, JSONSchema7, KitManifest, RuntimeManifest, RuntimeManifestComponent } from "../manifest/types";
 import { ariaValueMatches, blockedPropReason } from "../manifest/prop-policy";
 import { jsonSafetyErrors, validateSchema } from "../manifest/validate-schema";
+import { missingNeeds } from "./needs";
 import type { PageSpec, SpecElement, SpecLimits, SpecValidation, SpecValidationError } from "./types";
 
 const record = (input: unknown): input is Record<string, unknown> => input !== null && typeof input === "object" && !Array.isArray(input);
@@ -92,6 +93,17 @@ export function validateSpec(manifest: RuntimeManifest, input: unknown, options:
     for (const error of errors.slice(errorStart)) error.elementId = id;
   }
   currentElementId = undefined;
+  for (const [id, value] of Object.entries(elements)) {
+    const component = record(value) && typeof value.type === "string" ? components.get(value.type) : undefined;
+    if (!component || !record(value) || !record(value.props)) continue;
+    // Something below it has not arrived yet, so what is missing may still come.
+    const below = [...reachable(graph, id)];
+    if (below.some((each) => !Object.hasOwn(elements, each))) continue;
+    const held = [value.props, value.slots, value.on, Array.isArray(value.children) && value.children.length ? { children: true } : undefined].filter(record);
+    const { props } = value;
+    const parts = { has: (name: string) => held.some((each) => Object.hasOwn(each, name)), filled: (name: string) => Array.isArray(props[name]) && props[name].length > 0, inside: below.map((each) => String((elements[each] as { type?: unknown }).type)) };
+    errors.push(...missingNeeds(component, parts, `elements.${id}`).map((error) => ({ ...error, elementId: id })));
+  }
   for (const [id, count] of parents) if (count > 1) fail(`elements.${id}`, "multiple_parents", `Element ${id} appears ${count} times; give each rendered instance its own id.`, undefined, id);
   const visited = new Set<string>();
   const active = new Set<string>();
@@ -106,6 +118,18 @@ export function validateSpec(manifest: RuntimeManifest, input: unknown, options:
   walk(input.root, 1);
   for (const id of ids) if (!visited.has(id)) fail(`elements.${id}`, "orphan", `Element ${id} is unreachable; attach it to the root graph or remove it.`, undefined, id);
   return errors.length ? { ok: false, errors } : { ok: true };
+}
+
+/** Every element below this one. */
+function reachable(graph: ReadonlyMap<string, string[]>, id: string): Set<string> {
+  const found = new Set<string>();
+  const next = [...(graph.get(id) ?? [])];
+  for (let each = next.pop(); each !== undefined; each = next.pop()) {
+    if (found.has(each)) continue;
+    found.add(each);
+    next.push(...(graph.get(each) ?? []));
+  }
+  return found;
 }
 
 function validateProps(component: RuntimeManifestComponent, props: Record<string, unknown>, element: Record<string, unknown>, path: string, errors: SpecValidationError[], allowBindings: boolean) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useEffect, useMemo, useRef, useState, type ChangeEvent, type FocusEvent, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useMemo, useRef, useState, type ChangeEvent, type FocusEvent, type ReactNode, type Ref, type ReactElement } from "react";
 import { useObjectRef } from "react-aria";
 import {
   FormContext,
@@ -10,6 +10,7 @@ import {
   useLocale,
   useSlottedContext,
 } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsName } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { fieldInputTouch } from "../../lib/control-styles";
 import type { ControlShape, ControlVariant } from "../../lib/control-styles";
@@ -144,6 +145,7 @@ function currencyFormat(locale: string, currency: string | undefined) {
  * Use for prices, totals, budgets and wages. For quantities with − / + buttons or percentages use NumberField; to
  * show an amount use Amount. Works in native forms (`name`) and with React Hook Form (`Controller`).
  */
+export function CurrencyField<P extends CurrencyFieldProps>(props: Complete<P, CurrencyFieldProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement | null;
 export function CurrencyField({
   ref,
   className,

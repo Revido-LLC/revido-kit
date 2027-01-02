@@ -8930,7 +8930,17 @@ export const manifest: KitManifest = {
           "element": {
             "type": "DialogTrigger",
             "props": {},
-            "children": [{"type":"Button","props":{"variant":"outline","children":"Open"}},{"type":"Dialog","props":{"size":"lg","children":"…"}}]
+            "children": [
+              {"type":"Button","props":{"variant":"outline","children":"Open"}},
+              {
+                "type": "Dialog",
+                "props": {"size":"lg"},
+                "children": [
+                  {"type":"DialogHeader","props":{},"children":[{"type":"DialogTitle","props":{"children":"Edit project"}}]},
+                  {"type":"DialogBody","props":{"children":"…"}}
+                ]
+              }
+            ]
           }
         },
         {
@@ -9018,6 +9028,25 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
+          "id": "dialog-body/sizes",
+          "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
+          "element": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              {"type":"Button","props":{"variant":"outline","children":"Open"}},
+              {
+                "type": "Dialog",
+                "props": {"size":"lg"},
+                "children": [
+                  {"type":"DialogHeader","props":{},"children":[{"type":"DialogTitle","props":{"children":"Edit project"}}]},
+                  {"type":"DialogBody","props":{"children":"…"}}
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "dialog-body/invoice-details",
           "description": "Compose these parts when people read a record and then return to the page.",
           "element": {
@@ -9046,7 +9075,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Parent example does not contain DialogBody.","Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop isOpen is not a literal or binding.","Parent example does not contain DialogBody."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -9373,6 +9402,25 @@ export const manifest: KitManifest = {
       "actions": [],
       "candidates": [
         {
+          "id": "dialog-header/sizes",
+          "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
+          "element": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              {"type":"Button","props":{"variant":"outline","children":"Open"}},
+              {
+                "type": "Dialog",
+                "props": {"size":"lg"},
+                "children": [
+                  {"type":"DialogHeader","props":{},"children":[{"type":"DialogTitle","props":{"children":"Edit project"}}]},
+                  {"type":"DialogBody","props":{"children":"…"}}
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "dialog-header/invoice-details",
           "description": "Compose these parts when people read a record and then return to the page.",
           "element": {
@@ -9420,7 +9468,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Parent example does not contain DialogHeader.","Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -9452,6 +9500,25 @@ export const manifest: KitManifest = {
       "events": [],
       "actions": [],
       "candidates": [
+        {
+          "id": "dialog-title/sizes",
+          "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
+          "element": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              {"type":"Button","props":{"variant":"outline","children":"Open"}},
+              {
+                "type": "Dialog",
+                "props": {"size":"lg"},
+                "children": [
+                  {"type":"DialogHeader","props":{},"children":[{"type":"DialogTitle","props":{"children":"Edit project"}}]},
+                  {"type":"DialogBody","props":{"children":"…"}}
+                ]
+              }
+            ]
+          }
+        },
         {
           "id": "dialog-title/invoice-details",
           "description": "Compose these parts when people read a record and then return to the page.",
@@ -9500,7 +9567,7 @@ export const manifest: KitManifest = {
         }
       ],
       "readiness": "composable",
-      "readinessReasons": ["Parent example does not contain DialogTitle.","Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
+      "readinessReasons": ["Example requires local variables, functions or state.","Prop isOpen is not a literal or binding."],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
     },
     {
@@ -9529,7 +9596,17 @@ export const manifest: KitManifest = {
           "element": {
             "type": "DialogTrigger",
             "props": {},
-            "children": [{"type":"Button","props":{"variant":"outline","children":"Open"}},{"type":"Dialog","props":{"size":"lg","children":"…"}}]
+            "children": [
+              {"type":"Button","props":{"variant":"outline","children":"Open"}},
+              {
+                "type": "Dialog",
+                "props": {"size":"lg"},
+                "children": [
+                  {"type":"DialogHeader","props":{},"children":[{"type":"DialogTitle","props":{"children":"Edit project"}}]},
+                  {"type":"DialogBody","props":{"children":"…"}}
+                ]
+              }
+            ]
           }
         },
         {
@@ -26784,7 +26861,17 @@ export const manifest: KitManifest = {
           "element": {
             "type": "DialogTrigger",
             "props": {},
-            "children": [{"type":"Button","props":{"variant":"outline","children":"Filters"}},{"type":"Sheet","props":{"side":"left","size":"sm","children":"…"}}]
+            "children": [
+              {"type":"Button","props":{"variant":"outline","children":"Filters"}},
+              {
+                "type": "Sheet",
+                "props": {"side":"left","size":"sm"},
+                "children": [
+                  {"type":"SheetHeader","props":{},"children":[{"type":"SheetTitle","props":{"children":"Filters"}}]},
+                  {"type":"SheetBody","props":{"children":"…"}}
+                ]
+              }
+            ]
           }
         },
         {
@@ -26903,6 +26990,25 @@ export const manifest: KitManifest = {
           }
         },
         {
+          "id": "sheet-body/sides",
+          "description": "Right is the default; bottom suits mobile-first flows.",
+          "element": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              {"type":"Button","props":{"variant":"outline","children":"Filters"}},
+              {
+                "type": "Sheet",
+                "props": {"side":"left","size":"sm"},
+                "children": [
+                  {"type":"SheetHeader","props":{},"children":[{"type":"SheetTitle","props":{"children":"Filters"}}]},
+                  {"type":"SheetBody","props":{"children":"…"}}
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "sheet-body/edit-record",
           "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
           "element": {
@@ -26948,7 +27054,6 @@ export const manifest: KitManifest = {
       "readinessReasons": [
         "Prop onRequestClose is not settable; use component events/actions.",
         "Prop fields is not a literal or binding.",
-        "Parent example does not contain SheetBody.",
         "Prop isOpen is not a literal or binding."
       ],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
@@ -27401,6 +27506,25 @@ export const manifest: KitManifest = {
           }
         },
         {
+          "id": "sheet-header/sides",
+          "description": "Right is the default; bottom suits mobile-first flows.",
+          "element": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              {"type":"Button","props":{"variant":"outline","children":"Filters"}},
+              {
+                "type": "Sheet",
+                "props": {"side":"left","size":"sm"},
+                "children": [
+                  {"type":"SheetHeader","props":{},"children":[{"type":"SheetTitle","props":{"children":"Filters"}}]},
+                  {"type":"SheetBody","props":{"children":"…"}}
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "sheet-header/edit-record",
           "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
           "element": {
@@ -27446,7 +27570,6 @@ export const manifest: KitManifest = {
       "readinessReasons": [
         "Prop onRequestClose is not settable; use component events/actions.",
         "Prop fields is not a literal or binding.",
-        "Parent example does not contain SheetHeader.",
         "Prop isOpen is not a literal or binding."
       ],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]
@@ -27512,6 +27635,25 @@ export const manifest: KitManifest = {
           }
         },
         {
+          "id": "sheet-title/sides",
+          "description": "Right is the default; bottom suits mobile-first flows.",
+          "element": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              {"type":"Button","props":{"variant":"outline","children":"Filters"}},
+              {
+                "type": "Sheet",
+                "props": {"side":"left","size":"sm"},
+                "children": [
+                  {"type":"SheetHeader","props":{},"children":[{"type":"SheetTitle","props":{"children":"Filters"}}]},
+                  {"type":"SheetBody","props":{"children":"…"}}
+                ]
+              }
+            ]
+          }
+        },
+        {
           "id": "sheet-title/edit-record",
           "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
           "element": {
@@ -27557,7 +27699,6 @@ export const manifest: KitManifest = {
       "readinessReasons": [
         "Prop onRequestClose is not settable; use component events/actions.",
         "Prop fields is not a literal or binding.",
-        "Parent example does not contain SheetTitle.",
         "Prop isOpen is not a literal or binding."
       ],
       "unsupported": [{"prop":"$inherits","reason":"Inherited handlers and DOM escape hatches are not settable; wire events in the app."}]

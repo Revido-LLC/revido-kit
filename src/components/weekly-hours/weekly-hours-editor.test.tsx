@@ -127,11 +127,11 @@ describe("WeeklyHoursEditor", () => {
 
   it("leaves the focus alone when the app does not take the change", () => {
     const value = [{ ...MONDAY, end: "12:00" }];
-    const { rerender } = render(<I18nProvider locale="en-GB"><WeeklyHoursEditor label="Opening hours" value={value} /></I18nProvider>);
+    const { rerender } = render(<I18nProvider locale="en-GB"><WeeklyHoursEditor label="Opening hours" value={value} onChange={() => {}} /></I18nProvider>);
     const add = screen.getByRole("button", { name: "Add hours on Monday" });
     press(add);
     act(() => add.blur());
-    rerender(<I18nProvider locale="en-GB"><WeeklyHoursEditor label="Opening hours" value={[...value, { ...MONDAY, start: "13:00" }, { ...MONDAY, start: "18:00", end: "19:00" }]} /></I18nProvider>);
+    rerender(<I18nProvider locale="en-GB"><WeeklyHoursEditor label="Opening hours" value={[...value, { ...MONDAY, start: "13:00" }, { ...MONDAY, start: "18:00", end: "19:00" }]} onChange={() => {}} /></I18nProvider>);
     expect(document.body).toHaveFocus();
   });
 });

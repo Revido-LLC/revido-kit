@@ -1,7 +1,6 @@
 "use client";
 
-import {
-  useEffect,
+import { useEffect,
   useId,
   useLayoutEffect,
   useRef,
@@ -11,8 +10,8 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
-  type Ref,
-} from "react";
+  type Ref, type ReactElement } from "react";
+import type { Complete, NeedsHandler, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { controlInputVariants, type ControlVariant } from "../../lib/control-styles";
 import { useKitMessages } from "../../providers/kit-messages";
@@ -74,6 +73,7 @@ const boxSize = {
  * Use for short fixed-length numeric codes (4–8 digits). Not for passwords,
  * PINs that must stay hidden, or variable-length references (use TextField).
  */
+export function OneTimeCodeField<P extends OneTimeCodeFieldProps>(props: Complete<P, OneTimeCodeFieldProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement | null;
 export function OneTimeCodeField({
   ref,
   length = 6,

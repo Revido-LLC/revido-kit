@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode, Ref } from "react";
+import type { ReactNode, Ref, ReactElement } from "react";
 import {
   Slider as AriaSlider,
   SliderOutput,
@@ -8,6 +8,7 @@ import {
   SliderTrack,
   type SliderProps as AriaSliderProps,
 } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsName } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { FieldLabel } from "../field/field";
 
@@ -68,6 +69,7 @@ const toArray = (value: SliderValue) => (Array.isArray(value) ? value : [value])
  * `onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so
  * `components/ui/slider` can re-export it.
  */
+export function Slider<P extends SliderProps>(props: Complete<P, SliderProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement | null;
 export function Slider({
   ref,
   className,

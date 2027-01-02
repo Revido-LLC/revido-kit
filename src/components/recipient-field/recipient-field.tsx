@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode, Ref } from "react";
+import type { ReactNode, Ref, ReactElement } from "react";
+import type { Complete, NeedsHandler, NeedsName } from "../../lib/complete-props";
 import { useControllableState } from "../../hooks/use-controllable-state";
 import type { FieldChromeProps } from "../field/field";
 import { RecipientLine } from "./recipient-line";
@@ -61,6 +62,7 @@ const NONE: Recipient[] = [];
  * Use it for one list of recipients. For To, Cc and Bcc use RecipientFields, for keywords TagField, and for people
  * from a fixed list MultiComboBox.
  */
+export function RecipientField<P extends RecipientFieldProps>(props: Complete<P, RecipientFieldProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement | null;
 export function RecipientField({ ref, value: controlled, defaultValue = NONE, onChange, maxRecipients, ...props }: RecipientFieldProps) {
   const [value, setValue] = useControllableState({ value: controlled, defaultValue, onChange });
   return (

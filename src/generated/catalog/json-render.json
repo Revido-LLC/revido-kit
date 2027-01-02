@@ -42558,7 +42558,29 @@
           "element-2": {
             "type": "Dialog",
             "props": {
-              "size": "lg",
+              "size": "lg"
+            },
+            "children": [
+              "element-3",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Edit project"
+            }
+          },
+          "element-5": {
+            "type": "DialogBody",
+            "props": {
               "children": "…"
             }
           }
@@ -42694,6 +42716,61 @@
             "type": "Button",
             "props": {
               "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dialog-body/sizes",
+      "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
+      "spec": {
+        "kitVersion": "0.45.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Open"
+            }
+          },
+          "element-2": {
+            "type": "Dialog",
+            "props": {
+              "size": "lg"
+            },
+            "children": [
+              "element-3",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Edit project"
+            }
+          },
+          "element-5": {
+            "type": "DialogBody",
+            "props": {
+              "children": "…"
             }
           }
         }
@@ -43176,6 +43253,61 @@
       }
     },
     {
+      "id": "dialog-header/sizes",
+      "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
+      "spec": {
+        "kitVersion": "0.45.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Open"
+            }
+          },
+          "element-2": {
+            "type": "Dialog",
+            "props": {
+              "size": "lg"
+            },
+            "children": [
+              "element-3",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Edit project"
+            }
+          },
+          "element-5": {
+            "type": "DialogBody",
+            "props": {
+              "children": "…"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "dialog-header/invoice-details",
       "description": "Compose these parts when people read a record and then return to the page.",
       "spec": {
@@ -43304,6 +43436,61 @@
             "type": "Button",
             "props": {
               "children": "Archive"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dialog-title/sizes",
+      "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
+      "spec": {
+        "kitVersion": "0.45.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Open"
+            }
+          },
+          "element-2": {
+            "type": "Dialog",
+            "props": {
+              "size": "lg"
+            },
+            "children": [
+              "element-3",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Edit project"
+            }
+          },
+          "element-5": {
+            "type": "DialogBody",
+            "props": {
+              "children": "…"
             }
           }
         }
@@ -43469,7 +43656,29 @@
           "element-2": {
             "type": "Dialog",
             "props": {
-              "size": "lg",
+              "size": "lg"
+            },
+            "children": [
+              "element-3",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "DialogHeader",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "DialogTitle",
+            "props": {
+              "children": "Edit project"
+            }
+          },
+          "element-5": {
+            "type": "DialogBody",
+            "props": {
               "children": "…"
             }
           }
@@ -51383,7 +51592,29 @@
             "type": "Sheet",
             "props": {
               "side": "left",
-              "size": "sm",
+              "size": "sm"
+            },
+            "children": [
+              "element-3",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Filters"
+            }
+          },
+          "element-5": {
+            "type": "SheetBody",
+            "props": {
               "children": "…"
             }
           }
@@ -51619,6 +51850,62 @@
             "props": {
               "type": "submit",
               "children": "Create client"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sheet-body/sides",
+      "description": "Right is the default; bottom suits mobile-first flows.",
+      "spec": {
+        "kitVersion": "0.45.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Filters"
+            }
+          },
+          "element-2": {
+            "type": "Sheet",
+            "props": {
+              "side": "left",
+              "size": "sm"
+            },
+            "children": [
+              "element-3",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Filters"
+            }
+          },
+          "element-5": {
+            "type": "SheetBody",
+            "props": {
+              "children": "…"
             }
           }
         }
@@ -52561,6 +52848,62 @@
       }
     },
     {
+      "id": "sheet-header/sides",
+      "description": "Right is the default; bottom suits mobile-first flows.",
+      "spec": {
+        "kitVersion": "0.45.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Filters"
+            }
+          },
+          "element-2": {
+            "type": "Sheet",
+            "props": {
+              "side": "left",
+              "size": "sm"
+            },
+            "children": [
+              "element-3",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Filters"
+            }
+          },
+          "element-5": {
+            "type": "SheetBody",
+            "props": {
+              "children": "…"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "sheet-header/edit-record",
       "description": "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       "spec": {
@@ -52789,6 +53132,62 @@
             "props": {
               "type": "submit",
               "children": "Create client"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sheet-title/sides",
+      "description": "Right is the default; bottom suits mobile-first flows.",
+      "spec": {
+        "kitVersion": "0.45.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "DialogTrigger",
+            "props": {},
+            "children": [
+              "element-1",
+              "element-2"
+            ]
+          },
+          "element-1": {
+            "type": "Button",
+            "props": {
+              "variant": "outline",
+              "children": "Filters"
+            }
+          },
+          "element-2": {
+            "type": "Sheet",
+            "props": {
+              "side": "left",
+              "size": "sm"
+            },
+            "children": [
+              "element-3",
+              "element-5"
+            ]
+          },
+          "element-3": {
+            "type": "SheetHeader",
+            "props": {},
+            "children": [
+              "element-4"
+            ]
+          },
+          "element-4": {
+            "type": "SheetTitle",
+            "props": {
+              "children": "Filters"
+            }
+          },
+          "element-5": {
+            "type": "SheetBody",
+            "props": {
+              "children": "…"
             }
           }
         }

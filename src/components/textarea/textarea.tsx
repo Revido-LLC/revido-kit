@@ -1,4 +1,5 @@
-import type { ComponentProps, CSSProperties } from "react";
+import type { ComponentProps, CSSProperties, ReactElement } from "react";
+import type { Complete, NeedsHandler } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 
@@ -18,6 +19,7 @@ export type TextareaProps = ComponentProps<"textarea"> & {
  *
  * For new forms with a label and validation, use `<TextField multiline>`.
  */
+export function Textarea<P extends TextareaProps>(props: Complete<P, TextareaProps, NeedsHandler<P, "value", "onChange", "defaultValue">>): ReactElement | null;
 export function Textarea({ className, rows, size = "md", variant = "default", style, ...props }: TextareaProps) {
   return (
     <textarea

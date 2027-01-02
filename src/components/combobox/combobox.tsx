@@ -1,8 +1,9 @@
 "use client";
 
+import type { Complete, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown } from "lucide-react";
-import { useContext, useEffect, useRef, useState, type ContextType, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useRef, useState, type ContextType, type KeyboardEvent, type ReactNode, type Ref, type ReactElement } from "react";
 import {
   Button as AriaButton,
   ComboBox as AriaComboBox,
@@ -167,6 +168,7 @@ export interface ComboBoxProps
  * Use to pick one record from a long or searchable list (clients, people,
  * projects). For short fixed lists use Select; for free text use TextField.
  */
+export function ComboBox<P extends ComboBoxProps>(props: Complete<P, ComboBoxProps, NeedsName<P> & NeedsInvalid<P>>): ReactElement | null;
 export function ComboBox({
   ref,
   className,

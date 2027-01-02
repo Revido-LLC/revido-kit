@@ -10,7 +10,7 @@ import { AgentBridge, kit, useAgentTarget } from "../agent/bridge";
 import { KitRenderer } from "./renderer";
 import { componentMap } from "./component-map";
 import { editorComponentMap } from "./editor-component-map";
-import { specFromCandidate } from "./validate-spec";
+import { specFromCandidate, validateSpec } from "./validate-spec";
 import type { PageSpec, SpecAction, SpecElement } from "./types";
 
 afterEach(cleanup);
@@ -43,6 +43,13 @@ describe("KitRenderer", () => {
     expect(screen.getByRole("button", { name: "Next results" })).not.toBeDisabled();
     expect(screen.getByText("20 gaps in this window")).toBeInTheDocument();
   });
+  it("still shows a saved page with a part that validateSpec refuses for what it misses", () => {
+    const spec = page({ root: { type: "TextField", props: { placeholder: "Search" } } }, "root", publishedManifest);
+    expect(validateSpec(publishedManifest, spec)).toMatchObject({ ok: false, errors: [{ code: "incomplete" }] });
+    render(<KitRenderer manifest={publishedManifest} spec={spec} />);
+    expect(screen.getByPlaceholderText("Search")).toBeInTheDocument();
+  });
+
   it("renders draft status from the published component registry", () => {
     render(<KitRenderer manifest={publishedManifest} spec={{ kitVersion: publishedManifest.kitVersion, schemaVersion: 1, root: "draft", elements: { draft: { type: "DraftStatus", props: { status: "offline" } } } }} />);
     expect(screen.getByRole("status")).toHaveTextContent("Offline · retrying");

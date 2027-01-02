@@ -151,6 +151,24 @@ export default [
     expect(some.setup.join("\n")).toMatch(/: own-icon-size\.$/);
   });
 
+  it("asks for the reason of an exception, and leaves the findings that ESLint was told to accept", async () => {
+    const line = "export const A = () => <button />;\n";
+    const silent = "// eslint-disable-next-line no-restricted-syntax\n";
+    const config = 'import parser from "@typescript-eslint/parser";\nimport { kitEslint } from "@revido/kit/eslint";\nexport default [{ files: ["**/*.tsx"], languageOptions: { parser, parserOptions: { ecmaFeatures: { jsx: true } } } }, ...kitEslint()];\n';
+    const dir = app({ "eslint.config.mjs": config, "src/main.tsx": MAIN, "src/a.tsx": silent + line, "src/b.tsx": silent.replace("\n", " -- the bare element is the point here\n") + line });
+    const found = await data(dir);
+    expect(found.findings.map(({ file, rule }) => `${file} ${rule}`)).toEqual(["src/a.tsx silent-exception"]);
+    expect(found.findings[0]!.message).toMatch(/^No reason: .* It says: /);
+    expect(found).toMatchObject({ excused: 1, passed: false });
+    expect(found.setup.join("\n")).not.toContain("silent-exception");
+  });
+
+  it("says when the build does not run it", async () => {
+    const scripts = (build: string) => JSON.stringify({ name: "app", dependencies: { "@revido/kit": "0.0.0" }, scripts: { build } });
+    expect((await data(app({ "package.json": scripts("vite build"), "src/main.tsx": MAIN }))).setup.join("\n")).toContain("The build does not run this check");
+    expect((await data(app({ "package.json": scripts("revido check && vite build"), "src/main.tsx": MAIN }))).setup.join("\n")).not.toContain("The build does not run");
+  });
+
   it("counts findings that a comment allows, and fails on a file it cannot read", async () => {
     const dir = app({ "src/main.tsx": MAIN, "src/a.tsx": '// eslint-disable-next-line no-restricted-syntax -- the bare element is the point here\nexport const A = () => <button />;\n' });
     expect((await data(dir)).excused).toBe(1);
@@ -248,6 +266,8 @@ export const Old = ({ rows }: { rows: string[] }) => (
     expect(readFileSync(join(dir, "src/old.tsx"), "utf8")).toBe(NEW);
     expect(out).toContain("Repaired 5 places in 1 file(s):");
     expect(out).toContain("Left for you: 2 places that need words or a choice: arbitrary-size 1, own-heading 1.");
+    expect(out).toContain("keep today's and stop new ones: `revido check --save`");
+    expect(out).toContain("npx eslint . --suppress-rule revido-kit/no-own-part --suppress-rule better-tailwindcss/no-restricted-classes`");
     expect((await upgrade(dir)).out).toContain("Nothing the Kit's rules can repair by themselves.");
   });
 

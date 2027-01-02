@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { addImport, addKitLint, lintStep, providerStep, scriptStep } from "./setup";
+import { addImport, addKitLint, lintStep, providerStep, scriptStep, buildRunsCheck } from "./setup";
 
 const temps: string[] = [];
 afterEach(() => {
@@ -125,6 +125,26 @@ describe("scriptStep", () => {
     const text = '{\r\n  "files": ["a", "b"],\r\n  "scripts": {\r\n    "dev": "vite"\r\n  }\r\n}\r\n';
     expect(scriptStep(folder({ "package.json": text }))?.edit?.content).toBe(text.replace('"vite"', '"vite",\r\n    "kit:check": "revido check"'));
     expect(scriptStep(folder({ "package.json": "{}\n" }))?.edit?.content).toBe('{\n  "scripts": {\n    "kit:check": "revido check"\n  }\n}\n');
+  });
+
+  it("lets the build stop on a screen that does not follow the Kit", () => {
+    const text = '{\n  "scripts": {\n    "build": "next build",\n    "dev": "next dev"\n  }\n}\n';
+    const step = scriptStep(folder({ "package.json": text }));
+    expect(step?.edit?.content).toBe(text.replace('"next build"', '"revido check && next build"').replace('"next dev"', '"next dev",\n    "kit:check": "revido check"'));
+    expect(step?.manual).toContain("check --save");
+    // An app that an earlier Kit set up has the script, but builds without it.
+    const before = folder({ "package.json": '{ "scripts": { "build": "vite build", "kit:check": "revido check" } }\n' });
+    expect(buildRunsCheck(before)).toBe(false);
+    expect(JSON.parse(scriptStep(before)!.edit!.content)).toEqual({ scripts: { build: "revido check && vite build", "kit:check": "revido check" } });
+  });
+
+  it("sees a build that runs the check by another name", () => {
+    for (const scripts of [{ build: "revido check && vite build" }, { build: "pnpm kit:check && vite build", "kit:check": "revido check" }, { prebuild: "npm run lint", lint: "eslint . && revido check", build: "next build" }, { dev: "vite", "kit:check": "revido check" }]) {
+      const dir = folder({ "package.json": JSON.stringify({ scripts }) });
+      expect(buildRunsCheck(dir), JSON.stringify(scripts)).toBe(true);
+      expect(scriptStep(dir)?.edit, JSON.stringify(scripts)).toBeUndefined();
+    }
+    expect(buildRunsCheck(folder({ "package.json": '{ "scripts": { "build": "pnpm kit:check-all", "kit:check": "revido check", "kit:check-all": "pnpm build" } }' }))).toBe(false);
   });
 
   it("keeps a script of that name", () => {

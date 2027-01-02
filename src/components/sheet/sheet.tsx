@@ -2,8 +2,7 @@
 
 import { AnimatePresence, useIsPresent, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import {
-  useContext,
+import { useContext,
   useEffect,
   useRef,
   useState,
@@ -11,8 +10,7 @@ import {
   type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
-  type RefObject,
-} from "react";
+  type RefObject, type ReactElement } from "react";
 import { createPortal } from "react-dom";
 import { useUNSAFE_PortalContext } from "react-aria/PortalProvider";
 import {
@@ -21,6 +19,7 @@ import {
   OverlayTriggerStateContext,
   type DialogRenderProps,
 } from "react-aria-components";
+import type { Complete, NeedsOpenHandler } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { surfaceTier } from "../../lib/surface-styles";
 import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
@@ -146,6 +145,7 @@ export interface SheetProps {
  */
 const markModal = (element: HTMLElement | null) => element?.setAttribute("aria-modal", "true");
 
+export function Sheet<P extends SheetProps>(props: Pick<SheetProps, "children"> & Complete<P, SheetProps, NeedsOpenHandler<P>>): ReactElement | null;
 export function Sheet({
   children,
   side = "right",

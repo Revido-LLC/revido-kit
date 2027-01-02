@@ -16,6 +16,7 @@ export const CHECK_FAMILIES = [
   { id: "spacing", label: "Spacing", advice: "Use the parent's gap, then padding. No margins." },
   { id: "sizes", label: "Sizes and layers", advice: "Use the size scale and the Kit's z tiers instead of values in brackets." },
   { id: "conflicts", label: "Conflicting classes", advice: "Keep one of the classes that set the same thing." },
+  { id: "exceptions", label: "Exceptions without a reason", advice: "Follow the rule, or say why not: eslint-disable-next-line <rule> -- <reason>." },
 ] as const satisfies readonly CheckFamily[];
 
 export type CheckFamilyId = (typeof CHECK_FAMILIES)[number]["id"];
@@ -23,7 +24,7 @@ export type CheckFamilyId = (typeof CHECK_FAMILIES)[number]["id"];
 export interface CheckRule {
   id: string;
   family: CheckFamilyId;
-  /** The ESLint rules that report it. */
+  /** The ESLint rules that report it; none when the check finds it itself. */
   eslint: readonly string[];
   /** How the message starts, for ESLint rules that an app can also use for itself. */
   message?: string;
@@ -63,6 +64,7 @@ export const CHECK_RULES = [
   { id: "arbitrary-size", family: "sizes", eslint: CLASSES, message: "Arbitrary size" },
   { id: "arbitrary-layer", family: "sizes", eslint: CLASSES, message: "Arbitrary z-index." },
   { id: "class-conflict", family: "conflicts", eslint: ["better-tailwindcss/no-conflicting-classes"] },
+  { id: "silent-exception", family: "exceptions", eslint: [] },
 ] as const satisfies readonly CheckRule[];
 
 export type CheckRuleId = (typeof CHECK_RULES)[number]["id"];

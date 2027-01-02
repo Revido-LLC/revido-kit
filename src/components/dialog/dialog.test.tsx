@@ -100,7 +100,7 @@ describe("Dialog", () => {
 
   it("can be controlled without a trigger and top-aligned", () => {
     render(
-      <Dialog isOpen placement="top" aria-label="Search">
+      <Dialog isOpen onOpenChange={() => {}} placement="top" aria-label="Search">
         <DialogBody>Results</DialogBody>
       </Dialog>,
     );
@@ -110,7 +110,7 @@ describe("Dialog", () => {
 
   it("supports full size for near-fullscreen surfaces", () => {
     render(
-      <Dialog isOpen size="full" aria-label="Expanded record">
+      <Dialog isOpen onOpenChange={() => {}} size="full" aria-label="Expanded record">
         <DialogBody>Record</DialogBody>
       </Dialog>,
     );

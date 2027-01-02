@@ -106,6 +106,33 @@ describe("validateSpec", () => {
     expect(result).toMatchObject({ ok: false, errors: expect.arrayContaining([expect.objectContaining({ path: "elements.a.on.onClick", code: "unknown_event", elementId: "a" })]) });
     if (!result.ok) expect(result.errors.filter((error) => error.elementId === "a.on.onClick")).toEqual([]);
   });
+  it("refuses a part that cannot work, like the types and the lint rule do", () => {
+    const missing = (elements: Parameters<typeof page>[0]) => {
+      const result = validateSpec(manifest, page(elements));
+      return result.ok ? [] : result.errors.filter(({ code }) => code === "incomplete").map(({ path }) => path);
+    };
+    const press = { action: "tabs.select", args: { key: "a" }, target: { view: "tabs" } };
+    expect(missing({ root: { type: "TextField", props: { placeholder: "Search" } } })).toEqual(["elements.root.props.label"]);
+    expect(missing({ root: { type: "TextField", props: { label: "Name" } } })).toEqual([]);
+    expect(missing({ root: { type: "Checkbox", props: {} } })).toEqual(["elements.root.props.children"]);
+    expect(missing({ root: { type: "Switch", props: { children: "Send", isSelected: true } } })).toEqual(["elements.root.props.isSelected"]);
+    expect(missing({ root: { type: "Switch", props: { children: "Send", isSelected: true }, on: { onChange: press } } })).toEqual([]);
+    expect(missing({ root: { type: "TextField", props: { label: "Name", errorMessage: "Enter a name." } } })).toEqual(["elements.root.props.isInvalid"]);
+    expect(missing({ root: { type: "Button", props: { children: "Save", disabledReason: "Not yet" } } })).toEqual(["elements.root.props.disabled"]);
+    const table = { "aria-label": "People", columns: [{ accessorKey: "name", header: "Name" }] };
+    expect(missing({ root: { type: "DataTable", props: { ...table, data: { $data: "people" } } } })).toEqual(["elements.root.props.emptyState"]);
+    expect(missing({ root: { type: "DataTable", props: { ...table, data: [{ name: "Anna" }] } } })).toEqual([]);
+  });
+  it("waits for what is still to come below a dialog", () => {
+    const dialog = { root: { type: "Dialog", props: {}, children: ["header"] }, header: { type: "DialogHeader", props: {}, children: ["title"] } };
+    const codesOf = (elements: Parameters<typeof page>[0]) => {
+      const result = validateSpec(manifest, page(elements));
+      return result.ok ? [] : result.errors.map(({ code }) => code);
+    };
+    expect(codesOf(dialog)).not.toContain("incomplete");
+    expect(codesOf({ ...dialog, title: { type: "DialogTitle", props: { children: "Edit" } } })).not.toContain("incomplete");
+    expect(codesOf({ ...dialog, title: { type: "Badge", props: { children: "Edit" } } })).toContain("incomplete");
+  });
   it("validates all published composable candidates without a readiness exception", () => {
     const failures: { candidate: string; errors: unknown }[] = [];
     for (const component of manifest.components) for (const candidate of component.candidates.filter((item) => !item.unsupported)) {

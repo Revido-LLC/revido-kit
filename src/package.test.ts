@@ -255,26 +255,26 @@ describe("kitEslint", () => {
   describe("no-kit-restyle", () => {
     const DEFAULT_SOURCES = ["@revido/kit", "@revido/kit/next", "@revido-llc/kit", "@revido-llc/kit/next"];
 
-    it("enables the rule as a warning by default, with no strict entry", () => {
+    it("enables the rule as an error by default, with no strict entry", () => {
       const rules = kitEslint()[0]!.rules;
-      expect(rules["revido-kit/no-kit-restyle"]).toEqual(["warn", { importSources: DEFAULT_SOURCES, except: [] }]);
+      expect(rules["revido-kit/no-kit-restyle"]).toEqual(["error", { importSources: DEFAULT_SOURCES, except: [] }]);
       expect(rules["revido-kit/no-kit-restyle-strict"]).toBeUndefined();
     });
 
-    it("asks for gaps instead of margins, as a warning unless the app says otherwise", () => {
-      expect(kitEslint()[0]!.rules["revido-kit/no-margin"]).toBe("warn");
-      expect(kitEslint({ margins: "error" })[0]!.rules["revido-kit/no-margin"]).toBe("error");
+    it("asks for gaps instead of margins, as an error unless the app says otherwise", () => {
+      expect(kitEslint()[0]!.rules["revido-kit/no-margin"]).toBe("error");
+      expect(kitEslint({ margins: "warn" })[0]!.rules["revido-kit/no-margin"]).toBe("warn");
     });
 
     it("asks for the Kit's own parts, except the ones the app keeps", () => {
-      expect(kitEslint()[0]!.rules["revido-kit/no-own-part"]).toEqual(["warn", { importSources: DEFAULT_SOURCES, except: [] }]);
+      expect(kitEslint()[0]!.rules["revido-kit/no-own-part"]).toEqual(["error", { importSources: DEFAULT_SOURCES, except: [] }]);
       expect(kitEslint({ ownParts: "error", allowOwnParts: ["heading"] })[0]!.rules["revido-kit/no-own-part"]).toEqual(["error", { importSources: DEFAULT_SOURCES, except: ["heading"] }]);
       expect(kitEslint({ ownParts: "off" })[0]!.rules["revido-kit/no-own-part"]).toBe("off");
     });
 
-    it("warns about parts that cannot work, unless the app says otherwise", () => {
-      expect(kitEslint()[0]!.rules["revido-kit/no-misuse"]).toEqual(["warn", { importSources: DEFAULT_SOURCES }]);
-      expect(kitEslint({ misuse: "error" })[0]!.rules["revido-kit/no-misuse"]).toEqual(["error", { importSources: DEFAULT_SOURCES }]);
+    it("refuses parts that cannot work, unless the app says otherwise", () => {
+      expect(kitEslint()[0]!.rules["revido-kit/no-misuse"]).toEqual(["error", { importSources: DEFAULT_SOURCES }]);
+      expect(kitEslint({ misuse: "warn" })[0]!.rules["revido-kit/no-misuse"]).toEqual(["warn", { importSources: DEFAULT_SOURCES }]);
       expect(kitEslint({ misuse: "off" })[0]!.rules["revido-kit/no-misuse"]).toBe("off");
     });
 
@@ -300,7 +300,7 @@ describe("kitEslint", () => {
     it("keeps strict components at error regardless of restyle severity", () => {
       const sources = DEFAULT_SOURCES;
       const rules = kitEslint({ strictRestyle: ["Card"] })[0]!.rules;
-      expect(rules["revido-kit/no-kit-restyle"]).toEqual(["warn", { importSources: sources, except: ["Card"] }]);
+      expect(rules["revido-kit/no-kit-restyle"]).toEqual(["error", { importSources: sources, except: ["Card"] }]);
       expect(rules["revido-kit/no-kit-restyle-strict"]).toEqual(["error", { importSources: sources, only: ["Card"] }]);
     });
 
@@ -332,10 +332,10 @@ describe("kitEslint", () => {
       const [result] = await eslint.lintText(code, { filePath: "x.jsx" });
       const hits = result!.messages.filter((m) => m.ruleId === "revido-kit/no-kit-restyle");
       expect(hits).toHaveLength(1);
-      expect(hits[0]!.severity).toBe(1);
+      expect(hits[0]!.severity).toBe(2);
     });
 
-    it("reports strict components as errors and others as warnings end to end", async () => {
+    it("reports strict components under their own rule, and every restyle as an error, end to end", async () => {
       const eslint = new ESLint({
         overrideConfigFile: true,
         overrideConfig: [
@@ -355,7 +355,7 @@ describe("kitEslint", () => {
       const msgs = result!.messages.filter((m) => m.ruleId?.startsWith("revido-kit/"));
       expect(msgs.map((m) => [m.ruleId, m.severity])).toEqual([
         ["revido-kit/no-kit-restyle-strict", 2],
-        ["revido-kit/no-kit-restyle", 1],
+        ["revido-kit/no-kit-restyle", 2],
       ]);
     });
 

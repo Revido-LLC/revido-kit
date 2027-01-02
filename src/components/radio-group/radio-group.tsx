@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type ReactNode, type Ref } from "react";
+import { createContext, useContext, type ReactNode, type Ref, type ReactElement } from "react";
 import {
   RadioButton,
   LabelContext,
@@ -11,6 +11,7 @@ import {
   type RadioGroupProps as AriaRadioGroupProps,
   type RadioRenderProps,
 } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import {
   FieldDescription,
@@ -100,6 +101,7 @@ export interface RadioGroupProps
  * On touch screens the options of a group with a label or description stand further apart, and each is 44px high to
  * press. In a plain group they stay where the app puts them and reach 4px above and below themselves.
  */
+export function RadioGroup<P extends RadioGroupProps>(props: Complete<P, RadioGroupProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement | null;
 export function RadioGroup({
   ref,
   className,

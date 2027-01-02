@@ -11,24 +11,24 @@ export interface KitEslintOptions {
   uiImportHint?: string;
   /** Where fix instructions point for token docs. */
   docsHint?: string;
-  /** Severity of no-kit-restyle (default "warn"); "off" does not disable strictRestyle components. */
+  /** Severity of no-kit-restyle (default "error"); "off" does not disable strictRestyle components. */
   restyle?: "warn" | "error" | "off";
   /**
-   * Severity of `revido-kit/no-margin` (default "warn"). Space comes from the parent's `gap-*` and from padding; a margin
+   * Severity of `revido-kit/no-margin` (default "error"). Space comes from the parent's `gap-*` and from padding; a margin
    * needs a `spacing-exception: <reason>` comment on its line or the line above.
    */
   margins?: "warn" | "error" | "off";
-  /** Severity of `revido-kit/no-cut-off-button` (default "warn"): a Button is one line high, so several lines need `height="content"`. */
+  /** Severity of `revido-kit/no-cut-off-button` (default "error"): a Button is one line high, so several lines need `height="content"`. */
   cutOffButtons?: "warn" | "error" | "off";
   /**
-   * Severity of `revido-kit/no-own-part` (default "warn"): headings, dates, status colors, confirms, people and icon
+   * Severity of `revido-kit/no-own-part` (default "error"): headings, dates, status colors, confirms, people and icon
    * sizes come from their Kit part (SectionHeading, DateText, defineStatuses, useConfirm, PersonName, Icon).
    */
   ownParts?: "warn" | "error" | "off";
   /** Parts this app may write itself, for example `["date"]` with a calendar of its own. */
   allowOwnParts?: ("heading" | "date" | "status" | "confirm" | "person" | "icon-size")[];
   /**
-   * Severity of `revido-kit/no-misuse` (default "warn"): a field without a name, a list without an empty state, a
+   * Severity of `revido-kit/no-misuse` (default "error"): a field without a name, a list without an empty state, a
    * control without the handler that changes it, and a prop that does nothing where it stands.
    */
   misuse?: "warn" | "error" | "off";

@@ -1,7 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, type ChangeEvent, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { useEffect, useId, useMemo, useRef, type ChangeEvent, type HTMLAttributes, type ReactNode, type Ref, type ReactElement } from "react";
 import { filterDOMProps } from "react-aria/filterDOMProps";
 import { useNumberField } from "react-aria/useNumberField";
 import {
@@ -23,6 +23,7 @@ import {
   useLocale,
   useSlottedContext,
 } from "react-aria-components";
+import type { Complete, NeedsHandler, NeedsInvalid, NeedsName } from "../../lib/complete-props";
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, controlLargeAffordance, fieldTouchRoom, fieldInputTouch, type ControlShape, type ControlVariant } from "../../lib/control-styles";
 import { cachedNumberFormat } from "../../lib/intl-formatters";
@@ -94,6 +95,7 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
  * for money, `{ style: "percent" }` for rates. Not for IDs, phone numbers or
  * codes (use a text input) and not for rough values (use Slider).
  */
+export function NumberField<P extends NumberFieldProps>(props: Complete<P, NumberFieldProps, NeedsName<P> & NeedsHandler<P, "value", "onChange", "defaultValue"> & NeedsInvalid<P>>): ReactElement | null;
 export function NumberField({
   ref,
   className,

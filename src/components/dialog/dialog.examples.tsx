@@ -97,7 +97,10 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<DialogTrigger>
   <Button variant="outline">Open</Button>
-  <Dialog size="lg">…</Dialog>
+  <Dialog size="lg">
+    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>
+    <DialogBody>…</DialogBody>
+  </Dialog>
 </DialogTrigger>`,
     },
     {

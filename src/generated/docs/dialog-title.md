@@ -35,7 +35,7 @@ See [Dialog](https://kit.revido.co/components/dialog.md) for the complete compos
 
 ## Examples
 
-### Invoice details
+### Sizes
 
 Shows DialogTitle in the Dialog pattern. Use it when composing that part of Dialog.
 
@@ -43,16 +43,10 @@ Usage fragment · Supply the application values shown below.
 
 ```tsx
 <DialogTrigger>
-  <Button variant="outline">View invoice</Button>
-  <Dialog>
-    <DialogHeader>
-      <DialogTitle>Invoice INV-204</DialogTitle>
-      <DialogDescription>Sent to Harbor Studio on October 1.</DialogDescription>
-    </DialogHeader>
-    <DialogBody>Design work, due on October 31.</DialogBody>
-    <DialogFooter>
-      <DialogClose>Close</DialogClose>
-    </DialogFooter>
+  <Button variant="outline">Open</Button>
+  <Dialog size="lg">
+    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>
+    <DialogBody>…</DialogBody>
   </Dialog>
 </DialogTrigger>
 ```
@@ -106,6 +100,7 @@ Usage fragment · Supply the application values shown below.
 
 ## Candidates
 
+- `dialog-title/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
 - `dialog-title/invoice-details` — Compose these parts when people read a record and then return to the page.
 - `dialog-title/open-in-the-page` — `inline` draws the dialog where you write it, for docs, previews and tests. It covers nothing and does not take the focus.
 

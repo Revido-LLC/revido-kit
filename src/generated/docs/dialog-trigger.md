@@ -44,7 +44,10 @@ Usage fragment · Supply the application values shown below.
 ```tsx
 <DialogTrigger>
   <Button variant="outline">Open</Button>
-  <Dialog size="lg">…</Dialog>
+  <Dialog size="lg">
+    <DialogHeader><DialogTitle>Edit project</DialogTitle></DialogHeader>
+    <DialogBody>…</DialogBody>
+  </Dialog>
 </DialogTrigger>
 ```
 

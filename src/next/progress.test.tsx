@@ -112,9 +112,9 @@ describe("NextTopProgressBar behind an overlay that is open on page load", () =>
   // The bar sits in a Suspense boundary, which React hydrates after the rest of the page. An overlay makes
   // the page behind it inert before that, so the server HTML must hold no bar element to put `inert` on.
   it.each<[string, ReactNode]>([
-    ["full-width Peek", <Peek key="peek" isOpen aria-label="Record">Details</Peek>],
-    ["Sheet", <Sheet key="sheet" isOpen aria-label="Record">Details</Sheet>],
-    ["Dialog", <Dialog key="dialog" isOpen aria-label="Record">Details</Dialog>],
+    ["full-width Peek", <Peek key="peek" isOpen onOpenChange={() => {}} aria-label="Record">Details</Peek>],
+    ["Sheet", <Sheet key="sheet" isOpen onOpenChange={() => {}} aria-label="Record">Details</Sheet>],
+    ["Dialog", <Dialog key="dialog" isOpen onOpenChange={() => {}} aria-label="Record">Details</Dialog>],
   ])("hydrates without a warning behind a %s, and the page is inert as soon as it opens", async (_name, overlay) => {
     vi.useRealTimers();
     // jsdom has no layout: report every box as wide as the viewport, which makes the Peek full width.

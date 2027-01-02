@@ -34,7 +34,7 @@ export function readBaseline(cwd: string): Baseline | undefined {
   } catch {
     data = undefined;
   }
-  const isValid = isRecord(data) && Array.isArray(data.rules) && isRecord(data.files)
+  const isValid = isRecord(data) && typeof data.kit === "string" && Array.isArray(data.rules) && isRecord(data.files)
     && Object.values(data.files).every((rules) => isRecord(rules) && Object.values(rules).every((count) => Number.isInteger(count) && (count as number) > 0));
   if (!isValid) throw new Error(`${BASELINE_FILE} is damaged. Restore it from git; do not write a new one, or old findings get lost.`);
   return data as unknown as Baseline;

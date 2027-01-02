@@ -206,7 +206,7 @@ const SCRIPT_NAME = "kit:check";
 
 type Scripts = Record<string, string>;
 
-/** `revido check` itself, and not a longer name or a comment about it. */
+/** `revido check` itself, and not a longer name. */
 const CALLS_CHECK = /(?:^|[\s/&|;("'])(?:revido|@revido\/kit(?:@\S+)?) check(?![\w:-])/;
 const callsScript = (script: string, name: string) => {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
